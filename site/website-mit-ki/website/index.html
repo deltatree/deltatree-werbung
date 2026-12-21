@@ -253,6 +253,41 @@
 </div>
 </section>
 
+<section id="alles-ki">
+<div class="wrap">
+<div class="sect-head reveal">
+<p class="kicker">Ohne Team</p>
+<h2>Alles macht die KI, auch die Updates.</h2>
+<p>Du willst nichts selbst pflegen? Dann brauchst du weder Git-Werkstatt noch Formular im Browser. Du sagst deiner KI, was neu ist. Sie baut die Seite, ändert Texte und hält die Technik aktuell. Auch diese drei Prompts haben wir in unserer Produktion mit einer frischen KI getestet, am Beispiel der erfundenen „Bäckerei Morgenrot“.</p>
+</div>
+<div class="howto">
+<article class="card reveal">
+<h3>1. KI-Zugang anlegen</h3>
+<p style="margin:0">Genau wie oben in Schritt 1, mit deiner Domain. Der Zugang hat ein Ablaufdatum. Ist er abgelaufen, legst du für den nächsten Auftrag einen neuen an.</p>
+</article>
+<article class="card reveal">
+<h3>2. Prompt: Website bauen, ohne Team</h3>
+<div class="prompt-box"><div class="label">Prompt 5</div><button class="copy" type="button" data-copy="pw5">Kopieren</button>
+<pre class="prompt" id="pw5">Lies die Datei dtadmin-ai-access.md und halte dich an jede Regel darin. Baue eine einfache Website für meine Bäckerei „Morgenrot“ unter firma.de: Startseite, Öffnungszeiten (Mo–Fr 6 bis 18 Uhr, Sa 6 bis 13 Uhr) und Kontakt. Ich pflege nichts selbst im Browser: Alle Änderungen und Updates machst später du, auf meinen Auftrag. Bewahre den Quelltext in diesem Ordner auf. Sag mir, wenn sie live ist.</pre></div>
+<p class="note" style="margin:0">Im Test war die Seite kurz darauf live, mit HTTPS. Was die KI nicht wusste, hat sie nicht erfunden: Nach Adresse und Telefon hat sie gefragt. Den Bauplan der Seite legt sie in deinem Ordner ab. Hebe ihn gut auf, deine KI braucht ihn für jede spätere Änderung.</p>
+</article>
+<article class="card reveal">
+<h3>3. Prompt: Inhalte ändern</h3>
+<div class="prompt-box"><div class="label">Prompt 6</div><button class="copy" type="button" data-copy="pw6">Kopieren</button>
+<pre class="prompt" id="pw6">Ab Januar haben wir samstags bis 14 Uhr offen. Schreib auf die Startseite eine Neuigkeit: „Ab 2. Januar: Dinkel-Vollkornbrot neu im Sortiment“. Zeig mir vorher in einfachen Worten, was sich ändert, und schalte es erst live, wenn ich „passt“ sage.</pre></div>
+<p class="note" style="margin:0">Die KI zeigt dir vorher und nachher, Zeile für Zeile. Ist etwas unklar, fragt sie nach, im Test etwa: „Ab welchem Samstag genau?“ Erst nach deinem „passt“ geht die Änderung live, und die KI prüft sie auf der echten Seite.</p>
+</article>
+<article class="card reveal">
+<h3>4. Prompt: Sicherheitsupdates</h3>
+<div class="prompt-box"><div class="label">Prompt 7</div><button class="copy" type="button" data-copy="pw7">Kopieren</button>
+<pre class="prompt" id="pw7">Halte die Technik meiner Website aktuell. Prüfe, ob es Sicherheitsupdates gibt, für alles, worauf die Seite aufbaut. Spiel sie ein und prüfe danach, dass die Seite läuft. Ändert sich dadurch etwas, das man auf der Seite sieht, frag mich vorher. Sag mir zum Schluss in einfachen Worten, was du gemacht hast.</pre></div>
+<p class="note" style="margin:0">Im Test fand die KI eine veraltete Grundlage mit bekannten Sicherheitslücken. Sie stellte auf eine aktuelle um und verglich danach jeden Buchstaben der Seite: alles gleich. Die Seite war die ganze Zeit erreichbar. Gib diesen Auftrag etwa einmal im Monat.</p>
+</article>
+</div>
+<p class="note reveal">Was DTAdmin von selbst erledigt: Server, HTTPS-Zertifikat und tägliche Sicherung. Was deine KI auf deinen Auftrag erledigt: Inhalte und die Updates der Technik in deiner Seite.</p>
+</div>
+</section>
+
 <section>
 <div class="wrap">
 <div class="sect-head reveal">
@@ -265,6 +300,7 @@
 <details><summary>Kann die KI etwas anderes in meinem Konto ändern?</summary><div>Nein. Der KI-Zugang gilt nur für deine Domain. Datenbanken, Abrechnung oder andere Domains lehnt DTAdmin ab.</div></details>
 <details><summary>Wo laufen Website und Git-Werkstatt?</summary><div>Auf DeltaTree-Servern in der EU, mit HTTPS und täglicher Sicherung. Eine Web-Firewall ist zuschaltbar.</div></details>
 <details><summary>Geht das auch ohne KI?</summary><div>Ja. Alle Schritte gehen auch von Hand. Die KI spart dir nur Zeit.</div></details>
+<details><summary>Wer spielt die Updates ein, wenn alles die KI macht?</summary><div>Deine KI, auf deinen Auftrag. Server und HTTPS-Zertifikat halten wir aktuell. Die Technik in deiner Seite aktualisiert deine KI mit Prompt 7, am besten einmal im Monat.</div></details>
 </div>
 <div class="cta-band reveal">
 <div>
