@@ -61,6 +61,35 @@
     setTimeout(() => { b.textContent = "Kopieren"; }, 2500);
   }));
 
+  // Kurze Schritt-Videos: laufen nur im Blickfeld, lassen sich anhalten und respektieren „weniger Bewegung“.
+  const ruhig = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const sicht = new IntersectionObserver((entries) => {
+    for (const e of entries) {
+      const v = e.target;
+      if (e.isIntersecting && !v.dataset.halt) v.play().catch(() => {});
+      else v.pause();
+    }
+  }, { threshold: 0.35 });
+  document.querySelectorAll("video[data-schleife]").forEach((v) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "schleife";
+    const zeige = () => {
+      b.textContent = v.paused ? "Abspielen" : "Anhalten";
+      b.setAttribute("aria-label", b.textContent + ": " + v.getAttribute("aria-label"));
+    };
+    if (ruhig) v.dataset.halt = "1";
+    b.addEventListener("click", () => {
+      if (v.paused) { delete v.dataset.halt; v.play().catch(() => {}); }
+      else { v.dataset.halt = "1"; v.pause(); }
+    });
+    v.addEventListener("play", zeige);
+    v.addEventListener("pause", zeige);
+    v.after(b);
+    zeige();
+    sicht.observe(v);
+  });
+
   // Live-Status, nur wenn die Seite den Block enthält.
   if (!document.getElementById("row-app")) return;
   const pill = (id, state, label) => {

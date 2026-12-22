@@ -2,7 +2,7 @@
 # add_header je location: Ein add_header im location-Block hebt die Sicherheitsköpfe des Servers auf.
 map $uri $cache_control {
     default                                  "no-cache";
-    ~*\.(png|jpe?g|webp|svg|ico)$            "public, max-age=604800";
+    ~*\.(png|jpe?g|webp|svg|ico|mp4)$            "public, max-age=604800";
 }
 
 # Eine Hauptadresse (SEO): www.deltatree.de leitet dauerhaft auf deltatree.de, mit Pfad.
