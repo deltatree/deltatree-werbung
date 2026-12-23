@@ -109,3 +109,16 @@ pre.prompt{margin:0;white-space:pre-wrap;word-break:break-word;font-family:var(-
 @media (max-width:860px){.idee-start,.idee-schritte .journey-step{grid-template-columns:minmax(0,1fr)}.wandel{grid-template-columns:1fr 1fr}.wandel blockquote{grid-column:1/-1;grid-row:1}}
 .idee-schritte .cta-row{margin-top:18px}
 .idee-schritte .prompt-box .copy{position:static;display:block;margin:0 0 10px;min-height:44px;padding:0 20px;font-size:15px}
+/* /idee/ – zwei Wege: Chat-KI und Coding-Assistent. */
+.wege{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,2.4vw,28px)}
+.wege .card{color:inherit;text-decoration:none;display:flex;flex-direction:column}
+.wege .card h3{font-size:clamp(21px,2.4vw,27px)}
+.wege .more{margin-top:auto;padding-top:14px;font-weight:700;color:var(--brand-200)}
+.idee-gross{margin-top:clamp(40px,6vw,72px);gap:clamp(36px,5vw,64px)}
+.idee-gross .journey-step{grid-template-columns:minmax(0,820px)}
+.idee-gross .prompt{white-space:pre-wrap;overflow-wrap:anywhere}
+.idee-gross + .cta-row{margin-top:clamp(32px,5vw,56px)}
+@media (max-width:860px){.wege{grid-template-columns:1fr}}
+.gross-hinweis{margin:18px 0 0;padding:14px 18px;border-left:4px solid var(--brand-400);border-radius:0 var(--r-md) var(--r-md) 0;background:color-mix(in oklab,var(--brand-400) 12%,transparent);font-size:17px;line-height:1.5}
+.gross-hinweis a{color:var(--brand-200)}
+[data-theme=light] .wege .more,[data-theme=light] .gross-hinweis a{color:var(--brand-600)}
