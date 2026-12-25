@@ -319,6 +319,178 @@ Es gilt deutsches Recht. Verbraucher behalten den Schutz der zwingenden Vorschri
 
 Will DeltaTree diese AGB ändern, schickt DeltaTree dem Kunden die neue Fassung per E-Mail und hebt die Änderungen hervor. Die neue Fassung gilt für den Kunden erst, wenn er ihr im Portal oder per E-Mail zustimmt. Stimmt er nicht zu, gilt die bisherige Fassung weiter. Änderungen, die ausschließlich zugunsten des Kunden wirken, gelten ohne Zustimmung. Bucht ein Bestandskunde eine neue Leistung, gilt die dann aktuelle Fassung nur für die neue Leistung. Für eine Änderung der Preise gilt dasselbe Verfahren wie für eine Änderung der AGB. Stimmt der Kunde einem neuen Preis nicht zu, gilt der bisherige Preis weiter; DeltaTree kann den Vertrag dann nach § 7 kündigen.
 
+<!-- https://deltatree.de/apps/ -->
+
+Apps
+
+# Apps von DeltaTree.
+
+Hier findest du alle Apps von DeltaTree, jede mit Hilfe und Datenschutzerklärung.
+
+[iPhone, iPad und Apple TV Kritzelwelt Eure Zeichnungen leben. Malt etwas, macht ein Foto und schaut zu, wie es am Fernseher losläuft. Kritzelwelt ansehen →](https://deltatree.de/apps/kritzelwelt/)
+
+<!-- https://deltatree.de/apps/kritzelwelt/ -->
+
+[Apps](https://deltatree.de/apps/)
+
+# Kritzelwelt. Eure Zeichnungen leben.
+
+Ihr malt. Kritzelwelt macht daraus eine Figur, die läuft, fliegt oder schwimmt. Malt einen Hund, einen Fisch oder etwas, das es noch nie gab. Schon spaziert eure Zeichnung durch eine Welt auf dem großen Bild.
+
+Kritzelwelt ist noch nicht im App Store.
+
+So geht es
+
+## Vom Blatt auf den Fernseher.
+
+1.
+
+### Großes Bild starten
+
+Startet Kritzelwelt am Apple TV, iPad oder an einem Fernseher, den ihr mit dem iPhone verbindet. Scannt dann den Code am großen Bild.
+
+2.
+
+### Malen
+
+Fotografiert eure Zeichnung oder malt direkt auf dem iPhone.
+
+3.
+
+### Lenken
+
+Lenkt eure Figur. Alle kommen nacheinander dran.
+
+Das steckt drin
+
+## Elf Welten und eure eigenen.
+
+- Aus der Zeichnung wird ein runder Körper, der sich bewegt.
+- Elf Welten, vom Wald bis zum Weltraum.
+- Macht aus einem eigenen Foto eine Welt.
+- Sagt euren Figuren, was sie tun sollen: „Der Hund soll sich hinlegen.“
+- Tag, Abend oder Nacht: Gestaltet Licht und Boden selbst.
+
+Gut zu wissen
+
+## Eure Bilder bleiben bei euch.
+
+- **Bilder:** Zeichnungen und Fotos bleiben auf euren Geräten und in eurem WLAN. Das Erkennen läuft auf dem iPhone. Ihr braucht kein Konto.
+- **Kosten:** Alle Funktionen sind kostenlos. Erwachsene sehen ab und zu eine Anzeige. „Werbefrei für immer“ ist ein einmaliger Kauf, kein Abo. Spielt jemand mit Freischaltung mit, ist die ganze Runde werbefrei.
+- **Geräte:** Jeder Mitspieler braucht ein iPhone oder iPad mit der App. Alle Geräte müssen im selben WLAN sein.
+- **Apple Intelligence:** Freie Sätze und das beste Erkennen brauchen Apple Intelligence. Ohne sie rät die App nach der Form und versteht einfache Sätze.
+
+[Hilfe und Kontakt](https://deltatree.de/apps/kritzelwelt/hilfe/) · [Datenschutzerklärung der App](https://deltatree.de/apps/kritzelwelt/datenschutz/)
+
+<!-- https://deltatree.de/apps/kritzelwelt/datenschutz/ -->
+
+# Datenschutzerklärung für Kritzelwelt
+
+## Kurz gesagt
+
+- Zeichnungen und Fotos bleiben auf euren Geräten und in eurem WLAN.
+- Es gibt kein Konto. Die App schickt uns keine Daten. Nur wenn ihr uns schreibt, erhalten wir eure Nachricht.
+- Nur die kostenlose Fassung zeigt Werbung, und nur Personen, die sich als erwachsen angeben. Dafür erhält Google Daten.
+- Wer freischaltet, sieht keine Werbung mehr.
+
+## Wer verantwortlich ist
+
+DeltaTree, Inhaber: Alexander Widak
+Kapellenstraße 26, 76698 Ubstadt-Weiher, Deutschland
+Telefon: [+49 7253 9212921](tel:+4972539212921)
+E-Mail: [info@deltatree.de](mailto:info@deltatree.de)
+
+## Was auf dem Gerät bleibt
+
+| Daten | Wozu | Wie lange |
+| --- | --- | --- |
+| Zeichnungen, Fotos, Namen der Figuren und Welten | Damit ihr weiterspielen könnt | Bis ihr sie oder die App löscht |
+| Name, Adresse und Zugangscode bekannter großer Bilder | Damit das Verbinden schneller geht | Bis ihr den Eintrag oder die App löscht |
+| „Erwachsen“ oder „nicht erwachsen“ | Damit Kinder keine Werbung sehen | Bis ihr die App löscht |
+
+Das Geburtsjahr speichern wir nicht. Sichert ihr euer Gerät bei Apple, können diese Daten Teil eurer Sicherung sein.
+
+## Kamera
+
+Die Kamera nimmt nur auf, wenn ihr eine Zeichnung fotografiert oder den Code scannt. Das Erkennen und Freistellen läuft auf dem Gerät.
+
+## Euer WLAN
+
+Das iPhone schickt Figuren, ihre Namen, Welten und Steuerbefehle an das große Bild. Diese Übertragung ist nicht verschlüsselt. Nutzt die App darum nur in einem WLAN, dem ihr vertraut. Figuren am großen Bild verschwinden, wenn die App dort endet.
+
+## Werbung von Google
+
+Anbieter ist Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland. Der Dienst heißt AdMob.
+
+Er startet erst, wenn alles davon zutrifft: Die Person hat sich als erwachsen angegeben. Niemand in der Runde hat freigeschaltet. Ein Auftritt ist zu Ende. Zuerst erscheint, wo nötig, Googles Frage nach der Einwilligung.
+
+Google kann dabei laut eigener Angabe erheben:
+
+- die Internet-Adresse des Geräts und daraus den ungefähren Ort
+- Kennungen des Geräts oder der App
+- wie ihr mit Anzeigen und App umgeht, etwa Tippen und Starten
+- Absturzberichte und Angaben zur Geschwindigkeit
+
+Wir fordern nur Anzeigen an, die nicht auf die Person zugeschnitten sind. Die Werbe-Kennung von Apple fragen wir nicht ab. Zeichnungen und Fotos erhält Google nicht.
+
+Rechtsgrundlage ist eure Einwilligung (Art. 6 Abs. 1 lit. a DSGVO, § 25 Abs. 1 TDDDG). Ihr könnt sie jederzeit ändern: auf der Startseite unter „Datenschutz bei Anzeigen“. Google kann Daten auch in den USA verarbeiten. Mehr dazu: [https://policies.google.com/privacy](https://policies.google.com/privacy)
+
+## Kauf
+
+Den Kauf wickelt Apple ab. Wir erfahren weder Namen noch Zahlungsdaten. Die App fragt Apple nur, ob freigeschaltet ist. Das iPhone meldet dem großen Bild im WLAN, dass die Runde werbefrei ist.
+
+## Kontakt
+
+Schreibt ihr uns eine E-Mail, erhalten wir eure Adresse und den Inhalt. Wir nutzen beides nur, um zu antworten und das Problem zu lösen. Rechtsgrundlage ist unser berechtigtes Interesse, Anfragen zu beantworten (Art. 6 Abs. 1 lit. f DSGVO). Geht es um euren Kauf, ist es der Vertrag (Art. 6 Abs. 1 lit. b DSGVO). Wir löschen die Nachricht sechs Monate nach der letzten Antwort, außer ein Gesetz verlangt eine längere Aufbewahrung.
+
+## Kinder
+
+Wer sich als minderjährig angibt, sieht keine Werbung. Für diese Person startet der Werbedienst nicht. Vor dem Kauf steht eine Aufgabe für Erwachsene.
+
+## Eure Rechte
+
+Ihr könnt Auskunft, Berichtigung, Löschung, Einschränkung und Übertragung eurer Daten verlangen und der Verarbeitung widersprechen. Eine Einwilligung könnt ihr für die Zukunft widerrufen. Zeichnungen löscht ihr direkt in der App, denn wir haben sie nicht. Für E-Mails an uns genügt eine Nachricht. Ihr könnt euch bei einer Datenschutzbehörde beschweren, zum Beispiel bei der eures Wohnorts.
+
+## Änderungen
+
+Ändert sich die App, passen wir diesen Text an. Stand: 25.12.2026
+
+<!-- https://deltatree.de/apps/kritzelwelt/hilfe/ -->
+
+# Hilfe zu Kritzelwelt
+
+## Schreibt uns
+
+E-Mail: [info@deltatree.de](mailto:info@deltatree.de?subject=Hilfe%20zu%20Kritzelwelt)
+
+Nennt bitte eure Geräte und was ihr gesehen habt. Schickt keine Passwörter. Wie wir mit eurer Nachricht umgehen, steht in der [Datenschutzerklärung](https://deltatree.de/apps/kritzelwelt/datenschutz/).
+
+## Das iPhone findet das große Bild nicht
+
+- Alle Geräte müssen im selben WLAN sein.
+- Kritzelwelt muss am großen Bild geöffnet sein. Scannt dann den Code, der dort steht.
+- Zum Scannen braucht die App die Kamera. Erlaubt sie in den Einstellungen des iPhones.
+
+## Die Zeichnung wird falsch erkannt
+
+Das beste Erkennen braucht Apple Intelligence. Ohne sie rät die App nach der Form.
+
+## Die Figur versteht einen Satz nicht
+
+Freie Sätze brauchen Apple Intelligence. Ohne sie helfen einfache Sätze, zum Beispiel: „Der Hund soll sich hinlegen.“
+
+## Werbung und Kauf
+
+- „Werbefrei für immer“ ist ein einmaliger Kauf, kein Abo. Spielt jemand mit Freischaltung mit, ist die ganze Runde werbefrei.
+- Den Kauf wickelt Apple ab. Eine Erstattung beantragt ihr bei Apple unter [reportaproblem.apple.com](https://reportaproblem.apple.com).
+- Eure Einwilligung zu Anzeigen ändert ihr auf der Startseite der App unter „Datenschutz bei Anzeigen“.
+
+## Zeichnungen löschen
+
+Zeichnungen und Fotos liegen nur auf euren Geräten. Ihr löscht sie direkt in der App. Löscht ihr die App, sind sie auf diesem Gerät auch weg.
+
+Zurück zu [Kritzelwelt](https://deltatree.de/apps/kritzelwelt/)
+
 <!-- https://deltatree.de/auftragsverarbeitung/ -->
 
 # Vertrag zur Auftragsverarbeitung
