@@ -105,12 +105,19 @@ function rechne(items) {
     if (!Array.isArray(items) || !items.length || items.length > 20) throw new Error('items braucht 1 bis 20 Einträge');
     let monat = 0;
     let jahr = 0;
-    const zeilen = items.map((i) => {
+    const summe = {}; // gleiche Pakete zusammenfassen
+    items.forEach((i) => {
         if (!i || typeof i.name !== 'string') throw new Error('Jeder Eintrag braucht name aus list_prices');
         const menge = i.quantity === undefined ? 1 : i.quantity;
         if (!Number.isInteger(menge) || menge < 1 || menge > 100) throw new Error('quantity muss eine ganze Zahl von 1 bis 100 sein');
         const p = finde(i.name);
         if (!p) throw new Error('Unbekanntes Paket. Gültige Namen: ' + inhalt().preise.map((x) => x.name).join(', '));
+        summe[p.name] = { p: p, menge: (summe[p.name] ? summe[p.name].menge : 0) + menge };
+        if (summe[p.name].menge > 100) throw new Error('Höchstens 100 Stück je Paket');
+    });
+    const zeilen = Object.keys(summe).map((n) => {
+        const p = summe[n].p;
+        const menge = summe[n].menge;
         const cent = Math.round(p.monthly * 100) * menge;
         if (p.type === 'domain') jahr += cent * 12; else monat += cent;
         return { name: p.name, quantity: menge, price: (p.type === 'domain' ? cent * 12 : cent) / 100, per: p.type === 'domain' ? 'Jahr' : 'Monat' };
@@ -235,7 +242,7 @@ function identitaet(r) {
     const ende = Date.now() + TAG;
     try {
         speicher().set('i:' + abdruck(a), JSON.stringify({ wer: wer, ende: ende }), TAG);
-        speicher().set('m:' + wer, JSON.stringify({ ende: ende, zugaenge: [], zettel: [] }), TAG);
+        speicher().set('m:' + wer, JSON.stringify({ a: abdruck(a), ende: ende, zugaenge: [], zettel: [] }), TAG);
     } catch (e) {
         return antwort(r, 503, { error: 'temporarily_unavailable' }, { 'Retry-After': '600' });
     }
@@ -262,6 +269,12 @@ function aendere(wer, wie) {
         const e = wie(akte);
         if (!s.has('m:' + wer)) return false;
         s.set('m:' + wer, JSON.stringify(akte), rest(akte.ende));
+        // Kam die Abmeldung genau jetzt? Sie löscht die Akte zuerst mit i:, darum hier noch einmal aufräumen.
+        if (akte.a && !s.has('i:' + akte.a)) {
+            s.delete('m:' + wer);
+            akte.zugaenge.forEach((z) => { s.delete('t:' + z[0]); s.delete('r:' + z[1]); });
+            return false;
+        }
         return e === undefined ? true : e;
     } finally {
         s.delete('l:' + wer);
@@ -301,14 +314,15 @@ function zugang(r) {
     const gewollt = f.scope ? f.scope.slice(0, 200).split(' ') : hoechstens;
     if (gewollt.some((x) => hoechstens.indexOf(x) < 0)) return antwort(r, 400, { error: 'invalid_scope' });
     const rechte = RECHTE.filter((x) => gewollt.indexOf(x) >= 0);
-    // Erst hier einlösen, damit ein Tippfehler die Verlängerung nicht verbraucht. delete() gelingt genau einmal.
-    if (alt && !speicher().delete(alt)) return antwort(r, 400, { error: 'invalid_grant' });
     const t = zufall('dtt_');
     const e = zufall('dtr_');
     const eintrag = JSON.stringify({ a: a, wer: wer.wer, rechte: rechte });
     let gut = false;
+    let verbraucht = false;
     try {
         gut = aendere(wer.wer, (akte) => {
+            // Erst in der Sperre einlösen: Ein Tippfehler oder ein belegter Speicher verbraucht die Verlängerung nicht.
+            if (alt && !speicher().delete(alt)) { verbraucht = true; return false; }
             akte.zugaenge.push([abdruck(t), abdruck(e)]);
             while (akte.zugaenge.length > ZUGAENGE) {
                 const weg = akte.zugaenge.shift();
@@ -319,6 +333,7 @@ function zugang(r) {
             speicher().set('r:' + abdruck(e), eintrag, rest(wer.ende));
         });
     } catch (x) { /* Speicher voll */ }
+    if (verbraucht) return antwort(r, 400, { error: 'invalid_grant' });
     if (!gut) return antwort(r, 503, { error: 'temporarily_unavailable' }, { 'Retry-After': '5' });
     return antwort(r, 200, { access_token: t, token_type: 'Bearer', expires_in: Math.round(Math.min(STUNDE, rest(wer.ende)) / 1000), refresh_token: e, scope: rechte.join(' ') });
 }
@@ -359,7 +374,10 @@ const nachricht = (text, daten) => ({ messageId: zufall('n_'), role: 'ROLE_AGENT
 function als_task(z) {
     const t = { id: z.id, contextId: z.kontext, status: { state: z.stand, timestamp: z.zeit } };
     if (z.stand === 'TASK_STATE_INPUT_REQUIRED') t.status.message = nachricht('Welche Pakete? Zum Beispiel: 1x DTCloud Mini, 1x .de-Domain. Namen liefert „Preise“.');
-    if (z.paket) t.artifacts = [{ artifactId: 'paket', name: 'Merkzettel', parts: [{ text: paket_text(z.paket), mediaType: 'text/markdown' }, { data: z.paket, mediaType: 'application/json' }] }];
+    if (z.items) {
+        const p = rechne(z.items.map((i) => ({ name: i[0], quantity: i[1] })));
+        t.artifacts = [{ artifactId: 'paket', name: 'Merkzettel', parts: [{ text: paket_text(p), mediaType: 'text/markdown' }, { data: p, mediaType: 'application/json' }] }];
+    }
     return t;
 }
 
@@ -445,8 +463,8 @@ function a2a(r) {
                         z = { id: zufall('z_'), kontext: zufall('k_') };
                         akte.zettel.push(z);
                     }
-                    if (paket) z.paket = paket;
-                    z.stand = z.paket ? 'TASK_STATE_COMPLETED' : 'TASK_STATE_INPUT_REQUIRED';
+                    if (paket) z.items = paket.items.map((i) => [i.name, i.quantity]);
+                    z.stand = z.items ? 'TASK_STATE_COMPLETED' : 'TASK_STATE_INPUT_REQUIRED';
                     z.zeit = jetzt();
                 });
             } catch (x) { /* Speicher voll */ }
@@ -475,14 +493,19 @@ function a2a(r) {
         if (!z) return antwort(r, 200, fehler(id, -32001, 'Diesen Merkzettel gibt es nicht'));
         if (b.method === 'CancelTask') {
             let neu;
-            const gut = aendere(ich.wer, (akte) => {
-                neu = akte.zettel.find((x) => x.id === z.id);
-                if (!neu || neu.stand !== 'TASK_STATE_INPUT_REQUIRED') return false;
-                neu.stand = 'TASK_STATE_CANCELED';
-                neu.zeit = jetzt();
-                return true;
-            });
-            if (!gut) return antwort(r, 200, fehler(id, -32002, 'Der Merkzettel ist schon abgeschlossen'));
+            let fertig = false;
+            let gut = false;
+            try {
+                gut = aendere(ich.wer, (akte) => {
+                    neu = akte.zettel.find((x) => x.id === z.id);
+                    if (!neu || neu.stand !== 'TASK_STATE_INPUT_REQUIRED') { fertig = true; return false; }
+                    neu.stand = 'TASK_STATE_CANCELED';
+                    neu.zeit = jetzt();
+                    return true;
+                });
+            } catch (x) { /* Speicher voll */ }
+            if (fertig) return antwort(r, 200, fehler(id, -32002, 'Der Merkzettel ist schon abgeschlossen'));
+            if (!gut) return antwort(r, 200, fehler(id, -32603, 'Gerade nicht gespeichert. Bitte noch einmal versuchen.'));
             return antwort(r, 200, erfolg(id, als_task(neu)));
         }
         return antwort(r, 200, erfolg(id, als_task(z)));

@@ -227,6 +227,17 @@ class Merkzettel(unittest.TestCase):
             frage("1" + luecke + "y " + namen)
         self.assertLess(time.time() - ab, 1.0)
 
+    def test_langer_absender_bremst_nicht(self):
+        ab = time.time()
+        for kopf in ("a" * 7900 + ", 5.5.5.2", "1:" * 3900 + " 1.2.3.4", "a:" * 3900):
+            ruf("/.well-known/search?q=preise", X_Forwarded_For=kopf)
+        self.assertLess(time.time() - ab, 0.6)
+
+    def test_gleiche_pakete_werden_zusammengefasst(self):
+        p = werkzeug("calculate_package", items=[{"name": "DTCloud Mini"}] * 20)["structuredContent"]["items"]
+        self.assertEqual([(i["name"], i["quantity"]) for i in p], [("DTCloud Mini", 20)])
+        self.assertTrue(werkzeug("calculate_package", items=[{"name": "DTCloud Mini", "quantity": 60}] * 2)["isError"])
+
     def test_doppelte_rechte_fuellen_nichts(self):
         a = json.loads(ruf("/agent/identity", '{"type":"anonymous"}')[2])["identity_assertion"]
         g = {"grant_type": "urn:ietf:params:oauth:grant-type:jwt-bearer", "assertion": a}
@@ -255,7 +266,7 @@ class Merkzettel(unittest.TestCase):
         self.assertEqual(ruf("/.well-known/search?q=preise")[1].get_all("Cache-Control"), ["no-store"])
 
     def test_grenze_laesst_sich_nicht_umgehen(self):
-        for name, wer in (("ohne Kopf", lambda i: ""), ("vorn gefälscht", lambda i: f"1.2.3.{i}, 203.0.113.77"), ("IPv6 aus einem Netz", lambda i: f"2001:db8:1:2:{i:x}::1")):
+        for name, wer in (("ohne Kopf", lambda i: ""), ("vorn gefälscht", lambda i: f"1.2.3.{i}, 203.0.113.77"), ("IPv6 aus einem Netz", lambda i: f"2001:db8:1:2:{i:x}::1"), ("IPv6 verkürzt", lambda i: f"2a01:4f8:7::{i:x}")):
             codes = [ruf("/agent/identity", '{"type":"anonymous"}', X_Forwarded_For=wer(i))[0] for i in range(12)]
             self.assertIn(429, codes, name)
 

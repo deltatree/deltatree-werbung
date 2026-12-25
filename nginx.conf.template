@@ -17,11 +17,13 @@ js_shared_dict_zone zone=agenten:4M timeout=24h;
 js_set $will_md auskunft.will_md;
 
 # Grenzen je Absender. Traefik setzt X-Forwarded-For selbst, ein Besucher kann es nicht fälschen.
-# Es zählt der letzte Wert (den hängt unser Eingang an); IPv6 je /64-Netz; ohne Kopf die Adresse der Verbindung.
+# Es zählt der letzte Wert (den hängt unser Eingang an); IPv6 je /64-Netz (verkürzt: je /48);
+# ohne Kopf die Adresse der Verbindung. Feste Höchstlängen: Ein langer Kopf darf die Prüfung nicht ausbremsen.
 map $http_x_forwarded_for $absender {
     default                                         $binary_remote_addr;
-    "~*(?<netz6>(?:[0-9a-f]{1,4}:){4})[0-9a-f:]+\s*$" $netz6;
-    "~(?<letzter>[^,\s]+)\s*$"                      $letzter;
+    "~*(?<netz6>(?:[0-9a-f]{1,4}:){4})[0-9a-f:]{1,30}$" $netz6;
+    "~*(?<netz4>(?:[0-9a-f]{1,4}:){2,3}):[0-9a-f:]{1,30}$" $netz4;
+    "~(?<letzter>[^,\s]{1,45})$"                      $letzter;
 }
 limit_req_zone $absender zone=fragen:2m rate=120r/m;
 limit_req_zone $absender zone=anmelden:2m rate=10r/m;
@@ -54,6 +56,7 @@ map $uri $je_wunsch { default "Accept"; "~*\.(png|jpe?g|webp|svg|ico|mp4|css|js)
 server {
     listen 8080;
     server_name www.deltatree.de;
+    access_log /var/log/nginx/access.log ohne_frage;
     server_tokens off;
     # HSTS wie im Hauptserver (Entscheid 2026-11-21), auch auf der Umleitung.
     add_header Strict-Transport-Security "max-age=15552000" always;
