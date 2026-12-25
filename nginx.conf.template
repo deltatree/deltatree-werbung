@@ -167,6 +167,10 @@ server {
     location = /pricing.md { return 301 /preise/index.md; }
     location ~ ^/pricing/?$ { return 301 /preise/; }
     location ~ ^/developers/?$ { return 301 /ki-agenten/; }
+    # Die App hieß bis 25.12.2026 „Tensio“. Die Testversionen 1 bis 8 verlinken noch die alten Adressen.
+    location ~ ^/apps/tensio/?$ { return 301 /apps/kontralo/; }
+    location ~ ^/apps/tensio/(datenschutz|hilfe)/?$ { return 301 /apps/kontralo/$1/; }
+    location ~ ^/apps/tensio/(index\.md|(?:datenschutz|hilfe)/index\.md)$ { return 301 /apps/kontralo/$1; }
 
     location / {
         try_files $md_datei $uri $uri/ =404;

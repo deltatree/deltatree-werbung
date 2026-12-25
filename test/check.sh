@@ -48,8 +48,8 @@ done
 # Keine Zeitangaben aus Sicht der Nutzerreise (Inhaber 2026-11-19). Rechtstexte
 # stehen in <dialog>-Fenstern und auf eigenen Seiten (section.legal-page,
 # z. B. /datenschutz/). Sie dürfen Zeiten nennen (z. B. 60 Sekunden).
-# /apps/tensio/ nennt die Dauer einer Übung („90 Sekunden Pause“), kein Zeitversprechen.
-for f in $(find "$ORDNER" -name index.html -not -path "*/visit/*" -not -path "*/apps/tensio/*"); do
+# /apps/kontralo/ nennt die Dauer einer Übung („90 Sekunden Pause“), kein Zeitversprechen.
+for f in $(find "$ORDNER" -name index.html -not -path "*/visit/*" -not -path "*/apps/kontralo/*"); do
   perl -0pe 's/<dialog.*?<\/dialog>//gs; s/<section class="legal-page">.*?<\/section>//gs; s/<script.*?<\/script>//gs' "$f" | grep -Eiq '\b(minute|minuten|sekunde|sekunden)\b' \
     && fail "Zeitangabe außerhalb der Rechtstexte in ${f#$ORDNER/}"
 done
@@ -193,7 +193,7 @@ rm -f "$V"
 # 22–25: SEO und KI-Auffindbarkeit, an JEDER Seite (Vorbild LYS)
 B="http://127.0.0.1:$PORT"
 # 27.11.2026: AVV 1.0 mit Anlagen 1–4 (Marketing fce6369, AVV_SEITEN=1).
-for pfad in / /entwickler/ /plattform/ /website-mit-ki/ /website-mit-ki/website/ /website-mit-ki/visitenkarte/ /idee/ /preise/ /wechsel/ /impressum/ /agb/ /datenschutz/ /auftragsverarbeitung/ /auftragsverarbeitung/anlage-1/ /auftragsverarbeitung/anlage-2/ /auftragsverarbeitung/anlage-3/ /auftragsverarbeitung/anlage-4/ /widerruf/ /backups/ /ueber-uns/ /kontakt/ /ki-agenten/ /apps/ /apps/kritzelwelt/ /apps/kritzelwelt/datenschutz/ /apps/kritzelwelt/hilfe/ /apps/tensio/ /apps/tensio/datenschutz/ /apps/tensio/hilfe/ /visit; do
+for pfad in / /entwickler/ /plattform/ /website-mit-ki/ /website-mit-ki/website/ /website-mit-ki/visitenkarte/ /idee/ /preise/ /wechsel/ /impressum/ /agb/ /datenschutz/ /auftragsverarbeitung/ /auftragsverarbeitung/anlage-1/ /auftragsverarbeitung/anlage-2/ /auftragsverarbeitung/anlage-3/ /auftragsverarbeitung/anlage-4/ /widerruf/ /backups/ /ueber-uns/ /kontakt/ /ki-agenten/ /apps/ /apps/kritzelwelt/ /apps/kritzelwelt/datenschutz/ /apps/kritzelwelt/hilfe/ /apps/kontralo/ /apps/kontralo/datenschutz/ /apps/kontralo/hilfe/ /visit; do
   S="/tmp/werbung-seo-$$.html"; code=$(curl -s -o "$S" -w '%{http_code}' "$B$pfad")
   [ "$code" = "200" ] || fail "$pfad liefert $code"
   regelp=$(curl -sI "$B$pfad" | tr -d '\r' | grep -i 'content-security-policy')
@@ -227,6 +227,12 @@ PY
   grep -Eq 'content="__[A-Z_]+__"|\{\{[a-zA-Z]+\}\}' "$S" && fail "$pfad: Platzhalter in der Seite"
   rm -f "$S"
 done
+# Die App hieß bis 25.12.2026 „Tensio“: Alte Adressen leiten dauerhaft um, der alte Name steht nirgends mehr.
+for paar in /apps/tensio:/apps/kontralo/ /apps/tensio/:/apps/kontralo/ /apps/tensio/datenschutz:/apps/kontralo/datenschutz/ /apps/tensio/datenschutz/:/apps/kontralo/datenschutz/ /apps/tensio/hilfe/:/apps/kontralo/hilfe/ /apps/tensio/hilfe/index.md:/apps/kontralo/hilfe/index.md; do
+  ist=$(curl -s -o /dev/null -w '%{http_code} %{redirect_url}' "$B${paar%%:*}")
+  case "$ist" in "301 "*"${paar#*:}") : ;; *) fail "${paar%%:*} führt zu '$ist' statt ${paar#*:}";; esac
+done
+grep -rilE 'tensio' "$ORDNER" && fail "Der alte Name „Tensio“ steht noch in der Seite"
 case "$(typ /robots.txt)" in "200 text/plain"*) : ;; *) fail "robots.txt: $(typ /robots.txt)";; esac
 r=$(curl -s "$B/robots.txt")
 echo "$r" | grep -q '^Sitemap: https://deltatree.de/sitemap.xml$' || fail "robots.txt ohne Sitemap-Zeile"
@@ -234,7 +240,7 @@ echo "$r" | grep -q '^Disallow: /$' && fail "robots.txt sperrt alles"
 echo "$r" | grep -A1 '^User-agent: \*$' | grep -q '^Content-Signal: ' || fail "Content-Signal nicht direkt unter User-agent: *"
 case "$(typ /sitemap.xml)" in "200 text/xml"*|"200 application/xml"*) : ;; *) fail "sitemap.xml: $(typ /sitemap.xml)";; esac
 locs=$(curl -s "$B/sitemap.xml" | grep -oE '<loc>[^<]+' | sed 's/<loc>//' | tr '\n' ' ')
-[ "$locs" = "https://deltatree.de/ https://deltatree.de/agb/ https://deltatree.de/apps/ https://deltatree.de/apps/kritzelwelt/ https://deltatree.de/apps/kritzelwelt/datenschutz/ https://deltatree.de/apps/kritzelwelt/hilfe/ https://deltatree.de/apps/tensio/ https://deltatree.de/apps/tensio/datenschutz/ https://deltatree.de/apps/tensio/hilfe/ https://deltatree.de/auftragsverarbeitung/ https://deltatree.de/auftragsverarbeitung/anlage-1/ https://deltatree.de/auftragsverarbeitung/anlage-2/ https://deltatree.de/auftragsverarbeitung/anlage-3/ https://deltatree.de/auftragsverarbeitung/anlage-4/ https://deltatree.de/backups/ https://deltatree.de/datenschutz/ https://deltatree.de/entwickler/ https://deltatree.de/idee/ https://deltatree.de/impressum/ https://deltatree.de/ki-agenten/ https://deltatree.de/kontakt/ https://deltatree.de/plattform/ https://deltatree.de/preise/ https://deltatree.de/ueber-uns/ https://deltatree.de/visit https://deltatree.de/website-mit-ki/ https://deltatree.de/website-mit-ki/visitenkarte/ https://deltatree.de/website-mit-ki/website/ https://deltatree.de/wechsel/ https://deltatree.de/widerruf/ " ] || fail "Sitemap ≠ Seitenliste: $locs"
+[ "$locs" = "https://deltatree.de/ https://deltatree.de/agb/ https://deltatree.de/apps/ https://deltatree.de/apps/kontralo/ https://deltatree.de/apps/kontralo/datenschutz/ https://deltatree.de/apps/kontralo/hilfe/ https://deltatree.de/apps/kritzelwelt/ https://deltatree.de/apps/kritzelwelt/datenschutz/ https://deltatree.de/apps/kritzelwelt/hilfe/ https://deltatree.de/auftragsverarbeitung/ https://deltatree.de/auftragsverarbeitung/anlage-1/ https://deltatree.de/auftragsverarbeitung/anlage-2/ https://deltatree.de/auftragsverarbeitung/anlage-3/ https://deltatree.de/auftragsverarbeitung/anlage-4/ https://deltatree.de/backups/ https://deltatree.de/datenschutz/ https://deltatree.de/entwickler/ https://deltatree.de/idee/ https://deltatree.de/impressum/ https://deltatree.de/ki-agenten/ https://deltatree.de/kontakt/ https://deltatree.de/plattform/ https://deltatree.de/preise/ https://deltatree.de/ueber-uns/ https://deltatree.de/visit https://deltatree.de/website-mit-ki/ https://deltatree.de/website-mit-ki/visitenkarte/ https://deltatree.de/website-mit-ki/website/ https://deltatree.de/wechsel/ https://deltatree.de/widerruf/ " ] || fail "Sitemap ≠ Seitenliste: $locs"
 case "$(typ /llms.txt)" in "200 text/markdown"*) : ;; *) fail "llms.txt: $(typ /llms.txt)";; esac
 curl -s "$B/llms.txt" | grep -q '^# DeltaTree' || fail "llms.txt ohne Überschrift"
 for f in /og.png /apple-touch-icon.png /favicon.ico; do case "$(typ $f)" in 200\ image/*) : ;; *) fail "$f: $(typ $f)";; esac; done

@@ -1,6 +1,6 @@
 ---
 title: "Apps von DeltaTree"
-description: "Alle Apps von DeltaTree an einem Ort, mit Vorstellung, Hilfe und Datenschutz: Kritzelwelt für lebendige Zeichnungen und Tensio für Übungen zum Anspannen und Loslassen."
+description: "Alle Apps von DeltaTree an einem Ort, mit Vorstellung, Hilfe und Datenschutz: Kritzelwelt für lebendige Zeichnungen und Kontralo für Übungen zum Anspannen und Loslassen."
 url: https://deltatree.de/apps/
 lang: de
 agent:
@@ -25,14 +25,14 @@ Eure Zeichnungen leben. Malt etwas, macht ein Foto und schaut zu, wie es am Fern
 
 Kritzelwelt ansehen →
 
-](https://deltatree.de/apps/kritzelwelt/) [![Symbol der App Tensio](https://deltatree.de/assets/apps/tensio.webp)
+](https://deltatree.de/apps/kritzelwelt/) [![Symbol der App Kontralo](https://deltatree.de/assets/apps/kontralo.webp)
 
 iPhone und Apple Watch
 
-## Tensio
+## Kontralo
 
 Anspannen. Halten. Loslassen. Kurze Übungen für Beckenboden, Atem und Muskelentspannung.
 
-Tensio ansehen →
+Kontralo ansehen →
 
-](https://deltatree.de/apps/tensio/)
+](https://deltatree.de/apps/kontralo/)

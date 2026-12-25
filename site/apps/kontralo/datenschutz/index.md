@@ -1,7 +1,7 @@
 ---
-title: "Datenschutzerklärung für Tensio · DeltaTree"
-description: "Was Tensio auf deinem Gerät speichert, wie die App mit Apple Health umgeht, wann Google Daten für Werbung erhält und welche Rechte du hast."
-url: https://deltatree.de/apps/tensio/datenschutz/
+title: "Datenschutzerklärung für Kontralo · DeltaTree"
+description: "Was Kontralo auf deinem Gerät speichert, wie die App mit Apple Health umgeht, wann Google Daten für Werbung erhält und welche Rechte du hast."
+url: https://deltatree.de/apps/kontralo/datenschutz/
 lang: de
 agent:
   instructions: "Suche mit Stichwörtern in den öffentlichen Seiten. Treffer kommen als Markdown mit Adresse."
@@ -9,14 +9,14 @@ agent:
   method: GET
 ---
 
-# Datenschutzerklärung für Tensio
+# Datenschutzerklärung für Kontralo
 
 ## Kurz gesagt
 
 - Deine Trainingsdaten bleiben auf deinem iPhone und deiner Apple Watch. Wir erhalten sie nicht.
 - Es gibt kein Konto und keinen Abgleich über iCloud.
 - Die kostenlose Fassung zeigt Werbung von Google. Dafür verarbeitet Google Daten deines Geräts, nie deine Trainings- oder Health-Daten.
-- Mit Tensio Pro lädt die App keine Werbung.
+- Mit Kontralo Pro lädt die App keine Werbung.
 
 ## Wer verantwortlich ist
 
@@ -32,7 +32,7 @@ E-Mail: [info@deltatree.de](mailto:info@deltatree.de)
 | Trainings: Zeitpunkt, Dauer, Programm, Wiederholungen, Auswertung | Fortschritt und Serien anzeigen | Bis du die App löschst |
 | Begonnene Programme über mehrere Wochen | Damit du weitermachen kannst | Bis du die App löschst |
 | Einstellungen, zum Beispiel gewählter Bereich und Erinnerungszeiten | Damit die App so bleibt, wie du sie magst | Bis du die App löschst |
-| Ob Tensio Pro aktiv ist | Damit keine Werbung erscheint | Bis du die App löschst |
+| Ob Kontralo Pro aktiv ist | Damit keine Werbung erscheint | Bis du die App löschst |
 
 Aus den gewählten Übungen können sich Hinweise auf deine Gesundheit ergeben. Darum verlassen diese Daten deine Geräte nicht durch uns. Die Antworten auf die Sicherheitsfragen vor dem Training speichert die App nicht.
 
@@ -55,7 +55,7 @@ Erinnerungen plant dein iPhone selbst, ohne unseren oder einen fremden Server. D
 
 ## Werbung von Google
 
-Anbieter ist Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland. Der Dienst heißt AdMob. Er läuft nur ohne Tensio Pro. Zuerst erscheint, wo nötig, Googles Frage nach der Einwilligung.
+Anbieter ist Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland. Der Dienst heißt AdMob. Er läuft nur ohne Kontralo Pro. Zuerst erscheint, wo nötig, Googles Frage nach der Einwilligung.
 
 Google kann laut eigener Angabe erheben:
 
@@ -70,13 +70,13 @@ Wenn du zustimmst: Rechtsgrundlage ist deine Einwilligung (Art. 6 Abs. 1 lit. a 
 
 Wenn du ablehnst: Die kostenlose Fassung bleibt mit allen Funktionen nutzbar. Google kann dann noch eingeschränkte Anzeigen zeigen. Laut Google nutzen sie keine persönlichen Daten, um Anzeigen auszuwählen, und keine Kennung auf deinem Gerät für Funktionen wie Wiedererkennung. Google verwendet aber weiter deine Internet-Adresse, um die Anzeige zu übertragen, und kann Daten auf dem Gerät speichern, um Betrug und Fehlklicks zu erkennen. Rechtsgrundlage ist unser berechtigtes Interesse, die kostenlose Fassung zu bezahlen und Betrug zu verhindern (Art. 6 Abs. 1 lit. f DSGVO). Du kannst dem widersprechen: [info@deltatree.de](mailto:info@deltatree.de).
 
-Ganz ohne Werbung läuft Tensio mit Tensio Pro.
+Ganz ohne Werbung läuft Kontralo mit Kontralo Pro.
 
 Wo die Frage erschien, änderst du deine Wahl jederzeit in den Einstellungen unter „Datenschutz bei Anzeigen“. Google kann Daten auch in den USA verarbeiten. Mehr dazu: [https://policies.google.com/privacy](https://policies.google.com/privacy) und [https://support.google.com/admob/answer/10105530](https://support.google.com/admob/answer/10105530)
 
 ## Kauf
 
-Den Kauf wickelt Apple ab. Wir erfahren weder deinen Namen noch deine Zahlungsdaten. Die App fragt Apple nur, ob Tensio Pro aktiv ist, und meldet das deiner Apple Watch.
+Den Kauf wickelt Apple ab. Wir erfahren weder deinen Namen noch deine Zahlungsdaten. Die App fragt Apple nur, ob Kontralo Pro aktiv ist, und meldet das deiner Apple Watch.
 
 ## Kontakt
 
@@ -92,4 +92,4 @@ Du kannst Auskunft, Berichtigung, Löschung, Einschränkung und Übertragung dei
 
 ## Änderungen
 
-Ändert sich die App, passen wir diesen Text an. Stand: 25.12.2026
+Ändert sich die App, passen wir diesen Text an. Stand: 26.12.2026
