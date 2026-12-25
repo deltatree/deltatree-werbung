@@ -3,7 +3,7 @@
  "info": {
   "title": "DeltaTree Auskunft",
   "version": "1.0.0",
-  "description": "Öffentliche Auskunft über DeltaTree und DTAdmin. Nur lesend, ohne Anmeldung, höchstens 120 Anfragen je Minute.",
+  "description": "Öffentliche Auskunft über DeltaTree und DTAdmin. Nur lesend, ohne Anmeldung. Auf Dauer 120 Anfragen je Minute, kurz auch mehr; zusammen mit Suche, MCP und A2A.",
   "contact": {
    "name": "DeltaTree",
    "url": "https://deltatree.de/kontakt/",
@@ -92,7 +92,14 @@
       }
      },
      "429": {
-      "description": "Zu viele Anfragen, siehe Retry-After"
+      "description": "Zu viele Anfragen, siehe Retry-After",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
      }
     }
    }
@@ -162,7 +169,14 @@
       }
      },
      "429": {
-      "description": "Zu viele Anfragen, siehe Retry-After"
+      "description": "Zu viele Anfragen, siehe Retry-After",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
      }
     }
    }
@@ -267,7 +281,14 @@
       }
      },
      "429": {
-      "description": "Zu viele Anfragen, siehe Retry-After"
+      "description": "Zu viele Anfragen, siehe Retry-After",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
      }
     }
    }
@@ -373,7 +394,14 @@
       }
      },
      "429": {
-      "description": "Zu viele Anfragen, siehe Retry-After"
+      "description": "Zu viele Anfragen, siehe Retry-After",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
      }
     }
    }

@@ -149,6 +149,16 @@ class Auskunft(unittest.TestCase):
             self.assertEqual(set(json.loads(t)["error"]), {"code", "message", "hint"}, weg)
         s, h, t = ruf("/api/v1/prices", "{}")
         self.assertEqual((s, h["Allow"], json.loads(t)["error"]["code"]), (405, "GET, HEAD", "method_not_allowed"))
+        s, h, t = ruf("/api/v1/prices?type=geheimwort", "x" * 70000)
+        self.assertEqual((s, h.get_content_type(), json.loads(t)["error"]["code"]), (413, "application/json", "too_large"))
+        for weg in ("/api/v1/", "/api/v1/x.png", "/api/v1/prices"):
+            h = ruf(weg)[1]
+            self.assertEqual((h.get_all("Cache-Control"), h["Link"]), (["no-store"], None), weg)
+            self.assertEqual(h["X-Content-Type-Options"], "nosniff")
+        antworten = [ruf("/api/v1/prices", X_Forwarded_For="203.0.113.77") for _ in range(90)]
+        voll = [a for a in antworten if a[0] == 429]
+        self.assertTrue(voll)
+        self.assertEqual((voll[0][1].get_content_type(), voll[0][1]["Retry-After"], json.loads(voll[0][2])["error"]["code"]), ("application/json", "10", "rate_limited"))
         self.assertNotIn("xyzzy<b>", ruf("/api/v1/package?item=xyzzy%3Cb%3E")[2])
         self.assertEqual(ruf("/.well-known/search")[0], 400)
         self.assertNotIn("<script", ruf("/.well-known/search?q=%3Cscript%3E")[2])

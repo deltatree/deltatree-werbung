@@ -2,7 +2,7 @@
 # add_header je location: Ein add_header im location-Block hebt die Sicherheitsköpfe des Servers auf.
 map $uri $cache_control {
     default                                  "no-cache";
-    ~^/(mcp|a2a|agent/|oauth2/|\.well-known/search) "";  # setzt agenten.js selbst
+    ~^/(api/|mcp|a2a|agent/|oauth2/|\.well-known/search) "";  # setzt agenten.js selbst
     ~*\.(png|jpe?g|webp|svg|ico|mp4)$            "public, max-age=604800";
 }
 
@@ -47,6 +47,7 @@ map $will_md $md_visit { default ""; 1 /visit/index.md; }
 map $will_md $fehlerseite { default /404.html; 1 /404.md; }
 map $uri $verweise {
     default "";
+    "~^/api/" "";
     "~^(?<ort>[a-z0-9/_-]*/)(index\.(html|md))?$" '<${ort}index.md>; rel="alternate"; type="text/markdown", </.well-known/api-catalog>; rel="api-catalog", </.well-known/ai-catalog.json>; rel="ai-catalog", </.well-known/mcp/server-card.json>; rel="service-desc"; type="application/mcp-server-card+json", </llms.txt>; rel="service-doc"; type="text/markdown", </.well-known/agent-skills/index.json>; rel="describedby"; type="application/json", </.well-known/agent-card.json>; rel="service-desc"; type="application/a2a-agent-card+json"';
 }
 map $uri $signal { default ""; "~\.(md|txt)$" "search=yes, ai-input=yes, ai-train=yes"; }
@@ -148,8 +149,11 @@ server {
     location = /.well-known/ai-catalog.json { types { } default_type application/ai-catalog+json; }
     location ~ ^/\.well-known/oauth- { types { } default_type application/json; }
 
-    location = /.well-known/search { if ($keine_auskunft) { return 404; } limit_req zone=fragen burst=60 nodelay; js_content auskunft.suchseite; }
-    location ^~ /api/ { if ($keine_auskunft) { return 404; } limit_req zone=fragen burst=60 nodelay; js_content auskunft.api; }
+    # error_log crit: Sonst stünde bei einem zu großen Rumpf die ganze Anfragezeile samt Suchfrage im Fehlerprotokoll.
+    location = /.well-known/search { error_log /var/log/nginx/error.log crit; if ($keine_auskunft) { return 404; } limit_req zone=fragen burst=60 nodelay; js_content auskunft.suchseite; }
+    location @api_429 { default_type application/json; return 429 '{"error":{"code":"rate_limited","message":"Zu viele Anfragen.","hint":"Warte so lange, wie Retry-After nennt."}}\n'; }
+    location @api_413 { default_type application/json; return 413 '{"error":{"code":"too_large","message":"Die Anfrage ist zu groß.","hint":"Rufe die Adresse mit GET und ohne Rumpf auf."}}\n'; }
+    location ^~ /api/ { error_log /var/log/nginx/error.log crit; error_page 429 @api_429; error_page 413 @api_413; if ($keine_auskunft) { return 404; } limit_req zone=fragen burst=60 nodelay; js_content auskunft.api; }
     location = /mcp { if ($keine_auskunft) { return 404; } limit_req zone=fragen burst=60 nodelay; js_content auskunft.mcp; }
     location = /a2a { if ($keine_auskunft) { return 404; } limit_req zone=fragen burst=60 nodelay; js_content auskunft.a2a; }
     location = /agent/identity { if ($keine_auskunft) { return 404; } limit_req zone=anmelden burst=5 nodelay; js_content auskunft.identitaet; }
