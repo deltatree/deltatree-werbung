@@ -105,7 +105,7 @@ class Seiten(unittest.TestCase):
             self.assertIn(ruf(u.removeprefix(SITE))[0], (200, 405), u)
 
     def test_englische_adressen(self):
-        for p, z in (("/about", "/ueber-uns/"), ("/contact/", "/kontakt/"), ("/privacy", "/datenschutz/"), ("/developers", "/ki-agenten/")):
+        for p, z in (("/about", "/ueber-uns/"), ("/contact/", "/kontakt/"), ("/privacy", "/datenschutz/"), ("/developers", "/ki-agenten/"), ("/pricing", "/preise/"), ("/pricing.md", "/preise/index.md")):
             s, h, _ = ruf(p)
             self.assertEqual((s, h["Location"]), (301, z))
 

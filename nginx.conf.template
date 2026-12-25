@@ -159,6 +159,8 @@ server {
     location ~ ^/about/?$ { return 301 /ueber-uns/; }
     location ~ ^/contact/?$ { return 301 /kontakt/; }
     location ~ ^/privacy/?$ { return 301 /datenschutz/; }
+    location = /pricing.md { return 301 /preise/index.md; }
+    location ~ ^/pricing/?$ { return 301 /preise/; }
     location ~ ^/developers/?$ { return 301 /ki-agenten/; }
 
     location / {
