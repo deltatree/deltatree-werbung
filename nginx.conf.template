@@ -2,13 +2,61 @@
 # add_header je location: Ein add_header im location-Block hebt die Sicherheitsköpfe des Servers auf.
 map $uri $cache_control {
     default                                  "no-cache";
+    ~^/(mcp|a2a|agent/|oauth2/|\.well-known/search) "";  # setzt agenten.js selbst
     ~*\.(png|jpe?g|webp|svg|ico|mp4)$            "public, max-age=604800";
 }
+
+types { text/markdown md; }
+charset utf-8;
+charset_types text/markdown;
+
+# Auskunft für KI-Agenten (agenten.js, Spec agenten-bereitschaft in dtadmin). Merkzettel liegen nur in dieser Zone.
+js_path /etc/nginx/;
+js_import auskunft from agenten.js;
+js_shared_dict_zone zone=agenten:4M timeout=24h;
+js_set $will_md auskunft.will_md;
+
+# Grenzen je Absender. Traefik setzt X-Forwarded-For selbst, ein Besucher kann es nicht fälschen.
+# Es zählt der letzte Wert (den hängt unser Eingang an); IPv6 je /64-Netz (verkürzt: je /48);
+# ohne Kopf die Adresse der Verbindung. Feste Höchstlängen: Ein langer Kopf darf die Prüfung nicht ausbremsen.
+map $http_x_forwarded_for $absender {
+    default                                         $binary_remote_addr;
+    "~*(?<netz6>(?:[0-9a-f]{1,4}:){4})[0-9a-f:]{1,30}$" $netz6;
+    "~*(?<netz4>(?:[0-9a-f]{1,4}:){2,3}):[0-9a-f:]{1,30}$" $netz4;
+    "~(?<letzter>[^,\s]{1,45})$"                      $letzter;
+}
+limit_req_zone $absender zone=fragen:2m rate=120r/m;
+limit_req_zone $absender zone=anmelden:2m rate=10r/m;
+limit_req_status 429;
+limit_req_log_level info;  # sonst stünde die Suchfrage bei 429 im Fehlerprotokoll
+
+# Das Protokoll nennt die Seite, nie was hinter dem Fragezeichen steht (Suchfragen).
+map $request_uri $weg { default $request_uri; "~^(?<ohne>[^?]*)\?" $ohne; }
+log_format ohne_frage '$remote_addr - $remote_user [$time_local] "$request_method $weg $server_protocol" $status $body_bytes_sent "$http_referer" "$http_user_agent" "$http_x_forwarded_for"';
+
+# Die Auskunft gibt es nur auf deltatree.de. Dasselbe Abbild läuft auch unter anderen Domains.
+map $host $keine_auskunft { default 1; deltatree.de ""; }
+map $status $spaeter { default ""; 429 "10"; }
+
+# Wer Markdown lieber mag als HTML, bekommt index.md derselben Seite.
+map "$will_md:$uri" $md_datei {
+    default "";
+    "~^1:(?<ordner>.*/)(index\.html)?$" "${ordner}index.md";
+}
+map $will_md $md_visit { default ""; 1 /visit/index.md; }
+map $will_md $fehlerseite { default /404.html; 1 /404.md; }
+map $uri $verweise {
+    default "";
+    "~^(?<ort>[a-z0-9/_-]*/)(index\.(html|md))?$" '<${ort}index.md>; rel="alternate"; type="text/markdown", </.well-known/api-catalog>; rel="api-catalog", </.well-known/ai-catalog.json>; rel="ai-catalog", </.well-known/mcp/server-card.json>; rel="service-desc"; type="application/mcp-server-card+json", </llms.txt>; rel="service-doc"; type="text/markdown", </.well-known/agent-skills/index.json>; rel="describedby"; type="application/json", </.well-known/agent-card.json>; rel="service-desc"; type="application/a2a-agent-card+json"';
+}
+map $uri $signal { default ""; "~\.(md|txt)$" "search=yes, ai-input=yes, ai-train=yes"; }
+map $uri $je_wunsch { default "Accept"; "~*\.(png|jpe?g|webp|svg|ico|mp4|css|js)$" ""; }
 
 # Eine Hauptadresse (SEO): www.deltatree.de leitet dauerhaft auf deltatree.de, mit Pfad.
 server {
     listen 8080;
     server_name www.deltatree.de;
+    access_log /var/log/nginx/access.log ohne_frage;
     server_tokens off;
     # HSTS wie im Hauptserver (Entscheid 2026-11-21), auch auf der Umleitung.
     add_header Strict-Transport-Security "max-age=15552000" always;
@@ -20,6 +68,7 @@ server {
     listen 8080 default_server;
     server_name _;
     root /usr/share/nginx/html;
+    access_log /var/log/nginx/access.log ohne_frage;
     index index.html;
     server_tokens off;
 
@@ -31,7 +80,8 @@ server {
     # Liegen .gz-Fassungen neben einer Datei, gehen sie direkt raus; sonst packt nginx.
     gzip_static on;
     gzip on;
-    gzip_types text/html text/css application/javascript image/svg+xml application/xml text/plain;
+    gzip_proxied any;
+    gzip_types text/markdown application/json text/css application/javascript image/svg+xml application/xml text/plain;
 
     add_header X-Content-Type-Options nosniff always;
     add_header Referrer-Policy strict-origin-when-cross-origin always;
@@ -51,6 +101,21 @@ server {
     add_header Content-Security-Policy "default-src 'self'; script-src __SCRIPT_SRC__; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://dtadmin-frontend.capps.dtcloud.de https://dtadmin-backend.capps.dtcloud.de; form-action 'none'; base-uri 'none'; frame-ancestors 'none'" always;
     # Nur auf Serverebene: ein add_header im location-Block hebt diese hier auf.
     add_header Cache-Control $cache_control always;
+    add_header Vary $je_wunsch always;
+    add_header Link $verweise always;
+    add_header Content-Signal $signal always;
+    add_header Retry-After $spaeter always;
+
+    # Kleine Anfragen genügen; njs liest den Rumpf nur aus dem Arbeitsspeicher.
+    client_max_body_size 64k;
+    client_body_buffer_size 64k;
+    client_body_in_single_buffer on;
+
+    error_page 404 $fehlerseite;
+    # Ordner ohne Seite sind keine Seite: 404 statt 403
+    error_page 403 =404 $fehlerseite;
+    location = /404.html { internal; }
+    location = /404.md { internal; }
 
     location = /healthz { access_log off; return 200 "ok\n"; }
 
@@ -64,7 +129,8 @@ server {
     location = /agb.html         { return 301 /#agb; }
 
     # Digitale Visitenkarte (SPEC 17–21). Feste Adresse: Der gedruckte QR-Code zeigt auf /visit.
-    location = /visit { try_files /visit/index.html =404; }
+    location = /visit { try_files ${md_visit} /visit/index.html =404; }
+
     location = /visit/ { return 301 /visit; }
     # Neue Seite seit 2026-11-19: Die alten Anwendungsfälle leiten dauerhaft weiter.
     location ~ ^/usecases/?$ { return 301 /website-mit-ki/; }
@@ -77,7 +143,25 @@ server {
     # Für KI-Assistenten (llmstxt.org): Markdown. robots.txt und sitemap.xml liefert nginx mit Standardtyp.
     location = /llms.txt { types { } default_type "text/markdown; charset=utf-8"; }
 
+    location = /llms-full.txt { types { } default_type "text/markdown; charset=utf-8"; }
+    location = /.well-known/api-catalog { types { } default_type 'application/linkset+json; profile="https://www.rfc-editor.org/info/rfc9727"'; }
+    location = /.well-known/ai-catalog.json { types { } default_type application/ai-catalog+json; }
+    location ~ ^/\.well-known/oauth- { types { } default_type application/json; }
+
+    location = /.well-known/search { if ($keine_auskunft) { return 404; } limit_req zone=fragen burst=60 nodelay; js_content auskunft.suchseite; }
+    location = /mcp { if ($keine_auskunft) { return 404; } limit_req zone=fragen burst=60 nodelay; js_content auskunft.mcp; }
+    location = /a2a { if ($keine_auskunft) { return 404; } limit_req zone=fragen burst=60 nodelay; js_content auskunft.a2a; }
+    location = /agent/identity { if ($keine_auskunft) { return 404; } limit_req zone=anmelden burst=5 nodelay; js_content auskunft.identitaet; }
+    location = /oauth2/token { if ($keine_auskunft) { return 404; } limit_req zone=anmelden burst=30 nodelay; js_content auskunft.zugang; }
+    location = /oauth2/revoke { if ($keine_auskunft) { return 404; } limit_req zone=fragen burst=60 nodelay; js_content auskunft.abmelden; }
+
+    # Übliche englische Adressen führen zur vorhandenen Seite.
+    location ~ ^/about/?$ { return 301 /ueber-uns/; }
+    location ~ ^/contact/?$ { return 301 /kontakt/; }
+    location ~ ^/privacy/?$ { return 301 /datenschutz/; }
+    location ~ ^/developers/?$ { return 301 /ki-agenten/; }
+
     location / {
-        try_files $uri $uri/ /index.html;
+        try_files $md_datei $uri $uri/ =404;
     }
 }

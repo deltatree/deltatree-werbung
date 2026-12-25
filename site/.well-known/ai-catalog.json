@@ -1,0 +1,32 @@
+{
+ "specVersion": "1.0",
+ "host": {
+  "displayName": "DeltaTree",
+  "identifier": "https://deltatree.de",
+  "url": "https://deltatree.de"
+ },
+ "entries": [
+  {
+   "identifier": "urn:air:deltatree.de:server:auskunft",
+   "displayName": "DeltaTree Auskunft (MCP)",
+   "description": "Öffentliche Auskunft über DeltaTree und DTAdmin: Seiten durchsuchen und lesen, Preise nennen, Pakete ausrechnen. Nur lesend.",
+   "type": "application/mcp-server-card+json",
+   "url": "https://deltatree.de/.well-known/mcp/server-card.json",
+   "representativeQueries": [
+    "Was kostet Hosting bei DeltaTree?",
+    "Wie ziehe ich eine Domain zu DeltaTree um?"
+   ]
+  },
+  {
+   "identifier": "urn:air:deltatree.de:agent:auskunft",
+   "displayName": "DeltaTree Auskunft (A2A)",
+   "description": "Öffentliche Auskunft über DeltaTree und DTAdmin: Seiten durchsuchen und lesen, Preise nennen, Pakete ausrechnen. Nur lesend. Mit Merkzettel.",
+   "type": "application/a2a-agent-card+json",
+   "url": "https://deltatree.de/.well-known/agent-card.json",
+   "representativeQueries": [
+    "Stelle ein Paket aus Hosting und Domain zusammen und merke es dir.",
+    "Setze meinen Merkzettel fort und rechne eine Domain dazu."
+   ]
+  }
+ ]
+}

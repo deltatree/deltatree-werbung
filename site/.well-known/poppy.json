@@ -1,0 +1,24 @@
+{
+ "protocol_version": "1.0",
+ "organization": {
+  "name": "DeltaTree",
+  "domain": "deltatree.de"
+ },
+ "web": {},
+ "apis": [
+  {
+   "type": "mcp",
+   "url": "https://deltatree.de/mcp",
+   "description": "Öffentliche Auskunft über DeltaTree und DTAdmin: Seiten durchsuchen und lesen, Preise nennen, Pakete ausrechnen. Nur lesend."
+  }
+ ],
+ "agent": {
+  "protocols": [
+   {
+    "type": "a2a",
+    "endpoint": "https://deltatree.de/a2a",
+    "description": "Auskunft und Merkzettel für Pakete"
+   }
+  ]
+ }
+}

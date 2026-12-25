@@ -1,0 +1,10 @@
+{
+ "site": "https://deltatree.de",
+ "llms": "https://deltatree.de/llms.txt",
+ "search": "https://deltatree.de/.well-known/search?q={query}",
+ "mcp": "https://deltatree.de/mcp",
+ "a2a": "https://deltatree.de/.well-known/agent-card.json",
+ "auth": "https://deltatree.de/auth.md",
+ "skills": "https://deltatree.de/.well-known/agent-skills/index.json",
+ "apiCatalog": "https://deltatree.de/.well-known/api-catalog"
+}

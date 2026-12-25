@@ -18,19 +18,58 @@
 
   // Rechtstexte als Dialog, auch über #impressum, #agb, #datenschutz, #av, #widerruf.
   const legal = ["impressum", "agb", "datenschutz", "av", "widerruf"];
-  const open = (id) => document.getElementById("m-" + id)?.showModal();
-  document.querySelectorAll("[data-modal]").forEach((b) => b.addEventListener("click", () => open(b.dataset.modal)));
+  // Der Text kommt erst beim Öffnen. Klappt das nicht, öffnet sich die eigene Seite des Rechtstextes.
+  const seite = { impressum: "/impressum/", agb: "/agb/", datenschutz: "/datenschutz/", av: "/auftragsverarbeitung/", widerruf: "/widerruf/" };
+  const open = async (id) => {
+    let d = document.getElementById("m-" + id);
+    if (!d) {
+      document.documentElement.style.cursor = "progress"; // langsames Netz: zeigen, dass etwas geschieht
+      try {
+        const a = await fetch(`/assets/rechtstexte/${id}.html`, { cache: "no-cache", signal: AbortSignal.timeout(6000) });
+        if (!a.ok) throw new Error(a.status);
+        d = new DOMParser().parseFromString(await a.text(), "text/html").querySelector("dialog");
+        d.setAttribute("aria-label", d.querySelector("h3").textContent);
+        if (!document.getElementById("m-" + id)) document.body.append(d);
+        d = document.getElementById("m-" + id);
+        schliessbar(d);
+      } catch {
+        if (location.hash.slice(1) === id) location.replace(seite[id]); // sonst führte „Zurück“ gleich wieder hierher
+        else location.href = seite[id];
+        return;
+      } finally {
+        document.documentElement.style.cursor = "";
+      }
+    }
+    if (!d.open) d.showModal();
+  };
+  const schliessbar = (d) => {
+    d.querySelectorAll("[data-close]").forEach((b) => b.addEventListener("click", () => d.close()));
+    d.addEventListener("click", (ev) => {
+      if (ev.target !== d) return;
+      const r = d.getBoundingClientRect();
+      if (ev.clientX < r.left || ev.clientX > r.right || ev.clientY < r.top || ev.clientY > r.bottom) d.close();
+    });
+  };
+  document.querySelectorAll("[data-modal]").forEach((b) => b.addEventListener("click", (ev) => {
+    if (ev.ctrlKey || ev.metaKey || ev.shiftKey) return; // neuer Tab bleibt möglich
+    ev.preventDefault();
+    open(b.dataset.modal);
+  }));
   document.querySelectorAll('a[href^="#"]').forEach((a) => {
     const id = a.getAttribute("href").slice(1);
     if (legal.includes(id)) a.addEventListener("click", (ev) => { ev.preventDefault(); open(id); });
   });
   if (legal.includes(location.hash.slice(1))) open(location.hash.slice(1));
-  document.querySelectorAll("dialog [data-close]").forEach((b) => b.addEventListener("click", () => b.closest("dialog").close()));
-  document.querySelectorAll("dialog").forEach((d) => d.addEventListener("click", (ev) => {
-    if (ev.target !== d) return;
-    const r = d.getBoundingClientRect();
-    if (ev.clientX < r.left || ev.clientX > r.right || ev.clientY < r.top || ev.clientY > r.bottom) d.close();
-  }));
+
+  // Breite Tabellen und Befehle lassen sich auf dem Handy seitlich schieben, auch mit der Tastatur.
+  const schiebbar = () => document.querySelectorAll(".table-scroll, main pre").forEach((el, nr) => {
+    if (el.scrollWidth <= el.clientWidth) return;
+    el.tabIndex = 0;
+    el.setAttribute("role", "region");
+    el.setAttribute("aria-label", el.tagName === "PRE" ? `Befehl ${nr + 1}, seitlich verschiebbar` : `Tabelle ${nr + 1}, seitlich verschiebbar`);
+  });
+  schiebbar();
+  addEventListener("resize", schiebbar);
 
   // Kontaktformular öffnet nur das Mail-Programm.
   document.getElementById("contact-form")?.addEventListener("submit", (ev) => {
@@ -115,7 +154,7 @@
     pill("row-api", "check", "prüfe…");
     await Promise.all([
       probe("https://dtadmin-frontend.capps.dtcloud.de/", "row-app"),
-      probe("https://dtadmin-backend.capps.dtcloud.de/health", "row-api"),
+      probe("https://dtadmin-backend.capps.dtcloud.de/actuator/health", "row-api"),
     ]);
     const hc = document.getElementById("hc");
     if (hc) hc.textContent = new Date().toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
