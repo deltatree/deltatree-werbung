@@ -233,6 +233,8 @@ for paar in /apps/tensio:/apps/kontralo/ /apps/tensio/:/apps/kontralo/ /apps/ten
   case "$ist" in "301 "*"${paar#*:}") : ;; *) fail "${paar%%:*} führt zu '$ist' statt ${paar#*:}";; esac
 done
 grep -rilE 'tensio' "$ORDNER" && fail "Der alte Name „Tensio“ steht noch in der Seite"
+case "$(typ /app-ads.txt)" in "200 text/plain"*) : ;; *) fail "app-ads.txt: $(typ /app-ads.txt)";; esac
+[ "$(curl -s "$B/app-ads.txt")" = "google.com, pub-6167008605856731, DIRECT, f08c47fec0942fa0" ] || fail "app-ads.txt hat falschen Inhalt"
 case "$(typ /robots.txt)" in "200 text/plain"*) : ;; *) fail "robots.txt: $(typ /robots.txt)";; esac
 r=$(curl -s "$B/robots.txt")
 echo "$r" | grep -q '^Sitemap: https://deltatree.de/sitemap.xml$' || fail "robots.txt ohne Sitemap-Zeile"
