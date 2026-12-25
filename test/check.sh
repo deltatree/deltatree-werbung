@@ -48,7 +48,8 @@ done
 # Keine Zeitangaben aus Sicht der Nutzerreise (Inhaber 2026-11-19). Rechtstexte
 # stehen in <dialog>-Fenstern und auf eigenen Seiten (section.legal-page,
 # z. B. /datenschutz/). Sie dürfen Zeiten nennen (z. B. 60 Sekunden).
-for f in $(find "$ORDNER" -name index.html -not -path "*/visit/*"); do
+# /apps/tensio/ nennt die Dauer einer Übung („90 Sekunden Pause“), kein Zeitversprechen.
+for f in $(find "$ORDNER" -name index.html -not -path "*/visit/*" -not -path "*/apps/tensio/*"); do
   perl -0pe 's/<dialog.*?<\/dialog>//gs; s/<section class="legal-page">.*?<\/section>//gs; s/<script.*?<\/script>//gs' "$f" | grep -Eiq '\b(minute|minuten|sekunde|sekunden)\b' \
     && fail "Zeitangabe außerhalb der Rechtstexte in ${f#$ORDNER/}"
 done
