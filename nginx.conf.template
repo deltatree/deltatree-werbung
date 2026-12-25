@@ -2,6 +2,7 @@
 # add_header je location: Ein add_header im location-Block hebt die Sicherheitsköpfe des Servers auf.
 map $uri $cache_control {
     default                                  "no-cache";
+    ~^/(mcp|a2a|agent/|oauth2/|\.well-known/search) "";  # setzt agenten.js selbst
     ~*\.(png|jpe?g|webp|svg|ico|mp4)$            "public, max-age=604800";
 }
 
@@ -16,9 +17,23 @@ js_shared_dict_zone zone=agenten:4M timeout=24h;
 js_set $will_md auskunft.will_md;
 
 # Grenzen je Absender. Traefik setzt X-Forwarded-For selbst, ein Besucher kann es nicht fälschen.
-limit_req_zone $http_x_forwarded_for zone=fragen:2m rate=120r/m;
-limit_req_zone $http_x_forwarded_for zone=anmelden:2m rate=10r/m;
+# Es zählt der letzte Wert (den hängt unser Eingang an); IPv6 je /64-Netz; ohne Kopf die Adresse der Verbindung.
+map $http_x_forwarded_for $absender {
+    default                                         $binary_remote_addr;
+    "~*(?<netz6>(?:[0-9a-f]{1,4}:){4})[0-9a-f:]+\s*$" $netz6;
+    "~(?<letzter>[^,\s]+)\s*$"                      $letzter;
+}
+limit_req_zone $absender zone=fragen:2m rate=120r/m;
+limit_req_zone $absender zone=anmelden:2m rate=10r/m;
 limit_req_status 429;
+limit_req_log_level info;  # sonst stünde die Suchfrage bei 429 im Fehlerprotokoll
+
+# Das Protokoll nennt die Seite, nie was hinter dem Fragezeichen steht (Suchfragen).
+map $request_uri $weg { default $request_uri; "~^(?<ohne>[^?]*)\?" $ohne; }
+log_format ohne_frage '$remote_addr - $remote_user [$time_local] "$request_method $weg $server_protocol" $status $body_bytes_sent "$http_referer" "$http_user_agent" "$http_x_forwarded_for"';
+
+# Die Auskunft gibt es nur auf deltatree.de. Dasselbe Abbild läuft auch unter anderen Domains.
+map $host $keine_auskunft { default 1; deltatree.de ""; }
 map $status $spaeter { default ""; 429 "10"; }
 
 # Wer Markdown lieber mag als HTML, bekommt index.md derselben Seite.
@@ -30,7 +45,7 @@ map $will_md $md_visit { default ""; 1 /visit/index.md; }
 map $will_md $fehlerseite { default /404.html; 1 /404.md; }
 map $uri $verweise {
     default "";
-    "~^(?<ort>.*/)(index\.(html|md))?$" '<${ort}index.md>; rel="alternate"; type="text/markdown", </.well-known/api-catalog>; rel="api-catalog", </.well-known/ai-catalog.json>; rel="ai-catalog", </.well-known/mcp/server-card.json>; rel="service-desc"; type="application/mcp-server-card+json", </llms.txt>; rel="service-doc"; type="text/markdown", </.well-known/agent-skills/index.json>; rel="describedby"; type="application/json", </.well-known/agent-card.json>; rel="service-desc"; type="application/a2a-agent-card+json"';
+    "~^(?<ort>[a-z0-9/_-]*/)(index\.(html|md))?$" '<${ort}index.md>; rel="alternate"; type="text/markdown", </.well-known/api-catalog>; rel="api-catalog", </.well-known/ai-catalog.json>; rel="ai-catalog", </.well-known/mcp/server-card.json>; rel="service-desc"; type="application/mcp-server-card+json", </llms.txt>; rel="service-doc"; type="text/markdown", </.well-known/agent-skills/index.json>; rel="describedby"; type="application/json", </.well-known/agent-card.json>; rel="service-desc"; type="application/a2a-agent-card+json"';
 }
 map $uri $signal { default ""; "~\.(md|txt)$" "search=yes, ai-input=yes, ai-train=yes"; }
 map $uri $je_wunsch { default "Accept"; "~*\.(png|jpe?g|webp|svg|ico|mp4|css|js)$" ""; }
@@ -50,6 +65,7 @@ server {
     listen 8080 default_server;
     server_name _;
     root /usr/share/nginx/html;
+    access_log /var/log/nginx/access.log ohne_frage;
     index index.html;
     server_tokens off;
 
@@ -127,12 +143,12 @@ server {
     location = /.well-known/ai-catalog.json { types { } default_type application/ai-catalog+json; }
     location ~ ^/\.well-known/oauth- { types { } default_type application/json; }
 
-    location = /.well-known/search { limit_req zone=fragen burst=60 nodelay; js_content auskunft.suchseite; }
-    location = /mcp { limit_req zone=fragen burst=60 nodelay; js_content auskunft.mcp; }
-    location = /a2a { limit_req zone=fragen burst=60 nodelay; js_content auskunft.a2a; }
-    location = /agent/identity { limit_req zone=anmelden burst=5 nodelay; js_content auskunft.identitaet; }
-    location = /oauth2/token { limit_req zone=fragen burst=60 nodelay; js_content auskunft.zugang; }
-    location = /oauth2/revoke { limit_req zone=fragen burst=60 nodelay; js_content auskunft.abmelden; }
+    location = /.well-known/search { if ($keine_auskunft) { return 404; } limit_req zone=fragen burst=60 nodelay; js_content auskunft.suchseite; }
+    location = /mcp { if ($keine_auskunft) { return 404; } limit_req zone=fragen burst=60 nodelay; js_content auskunft.mcp; }
+    location = /a2a { if ($keine_auskunft) { return 404; } limit_req zone=fragen burst=60 nodelay; js_content auskunft.a2a; }
+    location = /agent/identity { if ($keine_auskunft) { return 404; } limit_req zone=anmelden burst=5 nodelay; js_content auskunft.identitaet; }
+    location = /oauth2/token { if ($keine_auskunft) { return 404; } limit_req zone=anmelden burst=30 nodelay; js_content auskunft.zugang; }
+    location = /oauth2/revoke { if ($keine_auskunft) { return 404; } limit_req zone=fragen burst=60 nodelay; js_content auskunft.abmelden; }
 
     # Übliche englische Adressen führen zur vorhandenen Seite.
     location ~ ^/about/?$ { return 301 /ueber-uns/; }

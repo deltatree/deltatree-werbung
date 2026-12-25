@@ -2,7 +2,7 @@
 (async () => {
   "use strict";
   const kontext = document.modelContext || navigator.modelContext;
-  if (!kontext?.registerTool) return;
+  if (!kontext?.registerTool || location.hostname !== "deltatree.de") return; // andere Domains haben keine Auskunft
   const ruf = async (method, params) => {
     const a = await fetch("/mcp", { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json, text/event-stream" },
       body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }) });

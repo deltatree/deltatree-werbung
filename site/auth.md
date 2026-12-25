@@ -29,4 +29,4 @@ Alles liegt nur im Arbeitsspeicher und verschwindet nach höchstens 24 Stunden, 
 
 ## Grenzen
 
-Zu viele Anfragen beantwortet der Server mit `429` und `Retry-After`. Je Anmeldung gibt es höchstens 20 Merkzettel.
+Zu viele Anfragen beantwortet der Server mit `429` und `Retry-After`. Je Anmeldung gibt es höchstens 20 Merkzettel und fünf gültige Zugänge; der älteste weicht.

@@ -276,6 +276,8 @@ echo "  HSTS: genau ein Kopf max-age=15552000 auf allen Wegen bestätigt"
 
 # Agenten-Bereitschaft: Markdown, echte 404, Suche, MCP, A2A, anonyme Anmeldung
 docker run --rm --network host -v "$(cd "$(dirname "$0")" && pwd)":/t:ro -e BASE="$B" python:3.12-alpine python3 -I /t/agenten.py || fail "Auskunft für KI-Agenten"
+docker logs "$NAME" 2>&1 | grep -q 'search?' && fail "Suchfrage steht im Protokoll"
+docker logs "$NAME" 2>&1 | grep -q 'js exception' && fail "Skriptfehler im Protokoll"
 
 rm -f "$SEITE"
 echo "OK: alle Prüfungen bestanden"

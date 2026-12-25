@@ -12,6 +12,7 @@ const RECHTE = ['tasks:read', 'tasks:write'];
 const GRANT = 'urn:ietf:params:oauth:grant-type:jwt-bearer';
 const MCP_FASSUNGEN = ['2025-11-25', '2025-06-18', '2025-03-26'];
 const HOECHSTENS = 20;
+const ZUGAENGE = 5; // gültige Zugänge je Anmeldung, der älteste weicht
 
 // Einmal je Anfrage gelesen, rund 200 kB.
 let geladen;
@@ -81,8 +82,7 @@ function suche(frage) {
     return treffer.slice(0, 10).map((t) => ({ title: t.title, url: t.url, path: t.path, excerpt: t.excerpt }));
 }
 
-function suche_md(frage) {
-    const t = suche(frage);
+function suche_md(t) {
     if (!t.length) return `# Suchergebnisse\n\nNichts gefunden. Alle Seiten: ${SITE}/llms.txt\n`;
     return '# Suchergebnisse\n\n' + t.map((x) => `- [${x.title}](${x.url}) — ${x.excerpt.replace(/[\[\]]/g, '')}`).join('\n') + '\n';
 }
@@ -135,7 +135,8 @@ const WERKZEUGE = {
     search_pages: (a) => {
         nur(a, ['query']);
         if (typeof a.query !== 'string' || a.query.length < 2 || a.query.length > 200) throw new Error('query braucht 2 bis 200 Zeichen');
-        return { text: suche_md(a.query), daten: { results: suche(a.query) } };
+        const t = suche(a.query);
+        return { text: suche_md(t), daten: { results: t } };
     },
     read_page: (a) => {
         nur(a, ['path']);
@@ -163,7 +164,7 @@ function suchseite(r) {
     r.headersOut['Content-Type'] = 'text/markdown; charset=utf-8';
     r.headersOut['Cache-Control'] = 'no-store';
     if (q.length < 2) return r.return(400, `# Suche\n\nHänge Stichwörter an: ${SITE}/.well-known/search?q=preise\n`);
-    return r.return(200, suche_md(q));
+    return r.return(200, suche_md(suche(q)));
 }
 
 // ---- Gemeinsames für die beiden JSON-RPC-Wege ----
@@ -209,7 +210,7 @@ function mcp(r) {
         return antwort(r, 200, erfolg(id, { tools: inhalt().werkzeuge.map((w) => Object.assign({}, w, { annotations: { readOnlyHint: true, openWorldHint: false } })) }));
     }
     if (b.method === 'tools/call') {
-        const w = Object.prototype.hasOwnProperty.call(WERKZEUGE, p.name) ? WERKZEUGE[p.name] : undefined;
+        const w = typeof p.name === 'string' && Object.prototype.hasOwnProperty.call(WERKZEUGE, p.name) ? WERKZEUGE[p.name] : undefined;
         if (!w) return antwort(r, 200, fehler(id, -32602, 'Unbekanntes Werkzeug'));
         try {
             const e = w(p.arguments || {});
@@ -231,13 +232,40 @@ function identitaet(r) {
     if (!b || b.type !== 'anonymous') return antwort(r, 400, { error: 'invalid_request', error_description: 'Erwartet wird {"type":"anonymous"}' });
     const a = zufall('dta_');
     const wer = zufall('');
+    const ende = Date.now() + TAG;
     try {
-        speicher().set('i:' + abdruck(a), wer, TAG);
-        speicher().set('m:' + wer, '[]', TAG);
+        speicher().set('i:' + abdruck(a), JSON.stringify({ wer: wer, ende: ende }), TAG);
+        speicher().set('m:' + wer, JSON.stringify({ ende: ende, zugaenge: [], zettel: [] }), TAG);
     } catch (e) {
         return antwort(r, 503, { error: 'temporarily_unavailable' }, { 'Retry-After': '600' });
     }
     return antwort(r, 201, { type: 'anonymous', identity_assertion: a, expires_in: TAG / 1000, scopes: RECHTE });
+}
+
+// Alles zu einer Anmeldung endet mit ihr: Jeder Eintrag bekommt nur die Restzeit.
+function anmeldung(a) {
+    const t = speicher().get('i:' + a);
+    const z = t ? JSON.parse(t) : null;
+    return z && z.ende > Date.now() ? z : null;
+}
+
+const rest = (ende) => Math.max(1000, ende - Date.now());
+
+// Ändert die Akte einer Anmeldung. Nur einer zur Zeit: add() gelingt genau einmal. false heißt: gerade belegt oder abgemeldet.
+function aendere(wer, wie) {
+    const s = speicher();
+    if (!s.add('l:' + wer, '1', 2000)) return false;
+    try {
+        const t = s.get('m:' + wer);
+        if (!t) return false;
+        const akte = JSON.parse(t);
+        const e = wie(akte);
+        if (!s.has('m:' + wer)) return false;
+        s.set('m:' + wer, JSON.stringify(akte), rest(akte.ende));
+        return e === undefined ? true : e;
+    } finally {
+        s.delete('l:' + wer);
+    }
 }
 
 function formular(r) {
@@ -256,40 +284,54 @@ function zugang(r) {
     const f = formular(r);
     let a; // Fingerabdruck der Anmeldung
     let hoechstens = RECHTE;
+    let alt; // eingelöste Verlängerung
     if (f.grant_type === GRANT) {
         a = abdruck(f.assertion || '');
     } else if (f.grant_type === 'refresh_token') {
-        const alt = speicher().pop('r:' + abdruck(f.refresh_token || '')); // gilt genau einmal
-        if (!alt) return antwort(r, 400, { error: 'invalid_grant' });
-        const z = JSON.parse(alt);
-        a = z.a;
-        hoechstens = z.rechte;
+        alt = 'r:' + abdruck(f.refresh_token || '');
+        const t = speicher().get(alt);
+        if (!t) return antwort(r, 400, { error: 'invalid_grant' });
+        a = JSON.parse(t).a;
+        hoechstens = JSON.parse(t).rechte;
     } else {
         return antwort(r, 400, { error: 'unsupported_grant_type' });
     }
-    const wer = speicher().get('i:' + a);
+    const wer = anmeldung(a);
     if (!wer) return antwort(r, 400, { error: 'invalid_grant' });
-    const rechte = f.scope ? f.scope.split(' ') : hoechstens;
-    if (rechte.some((x) => hoechstens.indexOf(x) < 0)) return antwort(r, 400, { error: 'invalid_scope' });
+    const gewollt = f.scope ? f.scope.slice(0, 200).split(' ') : hoechstens;
+    if (gewollt.some((x) => hoechstens.indexOf(x) < 0)) return antwort(r, 400, { error: 'invalid_scope' });
+    const rechte = RECHTE.filter((x) => gewollt.indexOf(x) >= 0);
+    // Erst hier einlösen, damit ein Tippfehler die Verlängerung nicht verbraucht. delete() gelingt genau einmal.
+    if (alt && !speicher().delete(alt)) return antwort(r, 400, { error: 'invalid_grant' });
     const t = zufall('dtt_');
     const e = zufall('dtr_');
-    const eintrag = JSON.stringify({ a: a, wer: wer, rechte: rechte });
+    const eintrag = JSON.stringify({ a: a, wer: wer.wer, rechte: rechte });
+    let gut = false;
     try {
-        speicher().set('t:' + abdruck(t), eintrag, STUNDE);
-        speicher().set('r:' + abdruck(e), eintrag, TAG);
-    } catch (x) {
-        return antwort(r, 503, { error: 'temporarily_unavailable' }, { 'Retry-After': '600' });
-    }
-    return antwort(r, 200, { access_token: t, token_type: 'Bearer', expires_in: STUNDE / 1000, refresh_token: e, scope: rechte.join(' ') });
+        gut = aendere(wer.wer, (akte) => {
+            akte.zugaenge.push([abdruck(t), abdruck(e)]);
+            while (akte.zugaenge.length > ZUGAENGE) {
+                const weg = akte.zugaenge.shift();
+                speicher().delete('t:' + weg[0]);
+                speicher().delete('r:' + weg[1]);
+            }
+            speicher().set('t:' + abdruck(t), eintrag, Math.min(STUNDE, rest(wer.ende)));
+            speicher().set('r:' + abdruck(e), eintrag, rest(wer.ende));
+        });
+    } catch (x) { /* Speicher voll */ }
+    if (!gut) return antwort(r, 503, { error: 'temporarily_unavailable' }, { 'Retry-After': '5' });
+    return antwort(r, 200, { access_token: t, token_type: 'Bearer', expires_in: Math.round(Math.min(STUNDE, rest(wer.ende)) / 1000), refresh_token: e, scope: rechte.join(' ') });
 }
 
 function abmelden(r) {
     if (r.method !== 'POST') return antwort(r, 405, { error: 'invalid_request' }, { Allow: 'POST' });
     const h = abdruck(formular(r).token || '');
-    const wer = speicher().get('i:' + h);
+    const wer = anmeldung(h);
     if (wer) {
         speicher().delete('i:' + h);
-        speicher().delete('m:' + wer);
+        const akte = speicher().get('m:' + wer.wer);
+        speicher().delete('m:' + wer.wer);
+        (akte ? JSON.parse(akte).zugaenge : []).forEach((z) => { speicher().delete('t:' + z[0]); speicher().delete('r:' + z[1]); });
     }
     speicher().delete('t:' + h);
     speicher().delete('r:' + h);
@@ -305,7 +347,8 @@ function wer_fragt(r) {
     const t = speicher().get('t:' + abdruck(m[1]));
     if (!t) return false;
     const z = JSON.parse(t);
-    return speicher().get('i:' + z.a) === z.wer ? z : false; // abgemeldet heißt sofort ungültig
+    const wer = anmeldung(z.a);
+    return wer && wer.wer === z.wer ? z : false; // abgemeldet heißt sofort ungültig
 }
 
 // ---- A2A 1.0 (JSON-RPC) ----
@@ -322,7 +365,7 @@ function als_task(z) {
 
 function merk(wer) {
     const s = speicher().get('m:' + wer);
-    return s === undefined ? null : JSON.parse(s);
+    return s ? JSON.parse(s).zettel : null;
 }
 
 // „2x DTCloud Mini, 1 x .de“ → Einträge; nur Namen aus dem Katalog zählen.
@@ -333,7 +376,7 @@ function lies_paket(text) {
         const n = p.name.toLowerCase();
         const i = rest.indexOf(n);
         if (i < 0) return rest;
-        const m = /(\d{1,3})\s*(?:x|×|mal)?\s*$/.exec(rest.slice(0, i));
+        const m = /(\d{1,3}) ?(?:x|×|mal)? ?$/.exec(rest.slice(Math.max(0, i - 9), i)); // nur das Stück davor, sonst wächst der Aufwand quadratisch
         items.push({ name: p.name, quantity: m ? Math.min(Math.max(parseInt(m[1], 10), 1), 100) : 1 });
         return rest.slice(0, i) + ' '.repeat(n.length) + rest.slice(i + n.length);
     }, klein);
@@ -352,7 +395,8 @@ function a2a_antwort(text, daten) {
         return { text: e.text, daten: e.daten };
     }
     if (s === 'search-pages' || (!s && worte(text).length && !/what can you|was kannst du|hilfe|help|überblick/.test(klein))) {
-        return { text: suche_md(text.slice(0, 200)), daten: { results: suche(text.slice(0, 200)) } };
+        const t = suche(text.slice(0, 200));
+        return { text: suche_md(t), daten: { results: t } };
     }
     return { text: `DeltaTree betreibt Websites und Apps: Hosting, Domains, E-Mail, Datenbanken und Sicherungen.\n\nFrag mich nach Preisen, nach einem Thema („Domain umziehen“) oder nenne ein Paket („Paket: 1x DTCloud Mini“).\nMehr: ${SITE}/llms.txt` };
 }
@@ -375,7 +419,7 @@ function a2a(r) {
         const n = p.message;
         if (!n || typeof n !== 'object' || !Array.isArray(n.parts) || !n.parts.length || n.parts.length > 10) return antwort(r, 200, fehler(id, -32602, 'message.parts fehlt'));
         if (n.parts.some((t) => !t || typeof t !== 'object' || t.url !== undefined || t.raw !== undefined)) return antwort(r, 200, fehler(id, -32005, 'Nur Text und JSON, keine Dateien oder Adressen'));
-        const text = n.parts.filter((t) => typeof t.text === 'string').map((t) => t.text).join(' ').slice(0, 2000);
+        const text = n.parts.filter((t) => typeof t.text === 'string').map((t) => t.text.slice(0, 2000)).join(' ').slice(0, 2000).replace(/\s+/g, ' ');
         const d = n.parts.find((t) => t.data && typeof t.data === 'object');
         const e = a2a_antwort(text, d && d.data);
         const alt = n.taskId;
@@ -387,21 +431,27 @@ function a2a(r) {
             if (items.length) {
                 try { paket = rechne(items); } catch (x) { return antwort(r, 200, fehler(id, -32602, x.message)); }
             }
-                    const zettel = merk(ich.wer);
-            if (!zettel) return zu();
-            let z = alt === undefined ? undefined : zettel.find((x) => x.id === alt);
-            if (alt !== undefined && !z) return antwort(r, 200, fehler(id, -32001, 'Diesen Merkzettel gibt es nicht'));
-            if (z && z.stand === 'TASK_STATE_CANCELED') return antwort(r, 200, fehler(id, -32004, 'Der Merkzettel ist abgebrochen'));
-            if (!z) {
-                if (zettel.length >= HOECHSTENS) return antwort(r, 200, fehler(id, -32603, `Höchstens ${HOECHSTENS} Merkzettel je Anmeldung`));
-                z = { id: zufall('z_'), kontext: zufall('k_') };
-                zettel.push(z);
-            }
-            if (paket) z.paket = paket;
-            z.stand = z.paket ? 'TASK_STATE_COMPLETED' : 'TASK_STATE_INPUT_REQUIRED';
-            z.zeit = jetzt();
-            // replace: Wer sich inzwischen abgemeldet hat, bekommt keinen neuen Merkzettel
-            try { if (!speicher().replace('m:' + ich.wer, JSON.stringify(zettel))) return zu(); } catch (x) { return antwort(r, 200, fehler(id, -32603, 'Gerade kein Platz. Bitte später noch einmal.')); }
+                    let z;
+            let f;
+            let gut = false;
+            try {
+                gut = aendere(ich.wer, (akte) => {
+                    z = alt === undefined ? undefined : akte.zettel.find((x) => x.id === alt);
+                    if (alt !== undefined && !z) f = fehler(id, -32001, 'Diesen Merkzettel gibt es nicht');
+                    else if (z && z.stand === 'TASK_STATE_CANCELED') f = fehler(id, -32004, 'Der Merkzettel ist abgebrochen');
+                    else if (!z && akte.zettel.length >= HOECHSTENS) f = fehler(id, -32603, `Höchstens ${HOECHSTENS} Merkzettel je Anmeldung`);
+                    if (f) return;
+                    if (!z) {
+                        z = { id: zufall('z_'), kontext: zufall('k_') };
+                        akte.zettel.push(z);
+                    }
+                    if (paket) z.paket = paket;
+                    z.stand = z.paket ? 'TASK_STATE_COMPLETED' : 'TASK_STATE_INPUT_REQUIRED';
+                    z.zeit = jetzt();
+                });
+            } catch (x) { /* Speicher voll */ }
+            if (f) return antwort(r, 200, f);
+            if (!gut) return antwort(r, 200, fehler(id, -32603, 'Gerade nicht gespeichert. Bitte noch einmal versuchen.'));
             return antwort(r, 200, erfolg(id, { task: als_task(z) }));
         }
         if (e.art === 'paket') {
@@ -424,10 +474,16 @@ function a2a(r) {
         const z = zettel.find((x) => x.id === p.id);
         if (!z) return antwort(r, 200, fehler(id, -32001, 'Diesen Merkzettel gibt es nicht'));
         if (b.method === 'CancelTask') {
-            if (z.stand !== 'TASK_STATE_INPUT_REQUIRED') return antwort(r, 200, fehler(id, -32002, 'Der Merkzettel ist schon abgeschlossen'));
-            z.stand = 'TASK_STATE_CANCELED';
-            z.zeit = jetzt();
-            if (!speicher().replace('m:' + ich.wer, JSON.stringify(zettel))) return zu();
+            let neu;
+            const gut = aendere(ich.wer, (akte) => {
+                neu = akte.zettel.find((x) => x.id === z.id);
+                if (!neu || neu.stand !== 'TASK_STATE_INPUT_REQUIRED') return false;
+                neu.stand = 'TASK_STATE_CANCELED';
+                neu.zeit = jetzt();
+                return true;
+            });
+            if (!gut) return antwort(r, 200, fehler(id, -32002, 'Der Merkzettel ist schon abgeschlossen'));
+            return antwort(r, 200, erfolg(id, als_task(neu)));
         }
         return antwort(r, 200, erfolg(id, als_task(z)));
     }

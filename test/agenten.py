@@ -4,6 +4,8 @@ import hashlib
 import json
 import os
 import re
+import threading
+import time
 import unittest
 import urllib.error
 import urllib.parse
@@ -21,7 +23,7 @@ class Bleib(urllib.request.HTTPRedirectHandler):
 
 def ruf(pfad, rumpf=None, **kopf):
     absender[0] += 1  # jeder Aufruf ein anderer Absender, damit die Grenze nur ihr eigener Test trifft
-    k = {"X-Forwarded-For": f"10.0.{absender[0] // 250}.{absender[0] % 250}"} | {n.replace("_", "-"): w for n, w in kopf.items()}
+    k = {"Host": "deltatree.de", "X-Forwarded-For": f"10.0.{absender[0] // 250}.{absender[0] % 250}"} | {n.replace("_", "-"): w for n, w in kopf.items()}
     req = urllib.request.Request(BASE + pfad, data=rumpf.encode() if isinstance(rumpf, str) else rumpf, headers=k)
     try:
         r = urllib.request.build_opener(Bleib).open(req, timeout=10)
@@ -216,6 +218,46 @@ class Merkzettel(unittest.TestCase):
         self.assertEqual(ruf("/a2a", "x" * 70000)[0], 413)
         self.assertEqual(form("/oauth2/token", grant_type="password")[2]["error"], "unsupported_grant_type")
         self.assertEqual(ruf("/agent/identity", '{"type":"email"}')[0], 400)
+
+    # Befunde der Sicherheitsprüfung vom 25.12.2026
+    def test_teure_eingabe(self):
+        namen = " ".join(i["name"] for i in werkzeug("list_prices")["structuredContent"]["items"])
+        ab = time.time()
+        for luecke in (" " * 1700, "\t " * 850, "1" * 1700, "1 x " * 400):
+            frage("1" + luecke + "y " + namen)
+        self.assertLess(time.time() - ab, 1.0)
+
+    def test_doppelte_rechte_fuellen_nichts(self):
+        a = json.loads(ruf("/agent/identity", '{"type":"anonymous"}')[2])["identity_assertion"]
+        g = {"grant_type": "urn:ietf:params:oauth:grant-type:jwt-bearer", "assertion": a}
+        self.assertEqual(form("/oauth2/token", scope="tasks:read tasks:read", **g)[2]["scope"], "tasks:read")
+        self.assertNotEqual(form("/oauth2/token", scope="tasks:read " * 5000, **g)[2].get("scope"), "tasks:read " * 5000)
+
+    def test_hoechstens_fuenf_zugaenge(self):
+        a, erster = anmelden()
+        for _ in range(5):
+            letzter = form("/oauth2/token", grant_type="urn:ietf:params:oauth:grant-type:jwt-bearer", assertion=a)[2]["access_token"]
+        self.assertEqual([rpc("/a2a", "ListTasks", Authorization="Bearer " + t)[0] for t in (erster, letzter)], [401, 200])
+
+    def test_gleichzeitig_gespeichert_heisst_gespeichert(self):
+        _, t = anmelden()
+        gut = []
+        f = [threading.Thread(target=lambda: gut.append("result" in frage("Paket: 1x DTCloud Mini", t)[2])) for _ in range(12)]
+        [i.start() for i in f], [i.join() for i in f]
+        self.assertEqual(rpc("/a2a", "ListTasks", Authorization="Bearer " + t)[2]["result"]["totalSize"], sum(gut))
+
+    def test_kopfzeilen_und_fremde_domain(self):
+        self.assertNotIn("Set-Cookie", str(ruf("/x%0dSet-Cookie:a=b/", "x" * 70000)[1]))
+        self.assertEqual(rpc("/mcp", "tools/call", {"name": {"toString": 1}})[2]["error"]["code"], -32602)
+        for p in ("/mcp", "/a2a", "/agent/identity", "/oauth2/token", "/.well-known/search?q=preise"):
+            self.assertEqual(ruf(p, "{}", Host="gartenfutter.de")[0], 404)
+        self.assertEqual(ruf("/preise/", Host="gartenfutter.de")[0], 200)
+        self.assertEqual(ruf("/.well-known/search?q=preise")[1].get_all("Cache-Control"), ["no-store"])
+
+    def test_grenze_laesst_sich_nicht_umgehen(self):
+        for name, wer in (("ohne Kopf", lambda i: ""), ("vorn gefälscht", lambda i: f"1.2.3.{i}, 203.0.113.77"), ("IPv6 aus einem Netz", lambda i: f"2001:db8:1:2:{i:x}::1")):
+            codes = [ruf("/agent/identity", '{"type":"anonymous"}', X_Forwarded_For=wer(i))[0] for i in range(12)]
+            self.assertIn(429, codes, name)
 
     def test_zu_viele_anmeldungen(self):
         codes = [ruf("/agent/identity", '{"type":"anonymous"}', X_Forwarded_For="203.0.113.9") for _ in range(12)]
