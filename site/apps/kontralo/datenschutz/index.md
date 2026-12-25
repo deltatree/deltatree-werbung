@@ -72,7 +72,11 @@ Wenn du ablehnst: Die kostenlose Fassung bleibt mit allen Funktionen nutzbar. Go
 
 Ganz ohne Werbung läuft Kontralo mit Kontralo Pro.
 
-Wo die Frage erschien, änderst du deine Wahl jederzeit in den Einstellungen unter „Datenschutz bei Anzeigen“. Google kann Daten auch in den USA verarbeiten. Mehr dazu: [https://policies.google.com/privacy](https://policies.google.com/privacy) und [https://support.google.com/admob/answer/10105530](https://support.google.com/admob/answer/10105530)
+Wo die Frage erschien, änderst du deine Wahl jederzeit in den Einstellungen unter „Datenschutz bei Anzeigen“.
+
+**Übermittlung in die USA:** Google kann Daten auch in den USA verarbeiten. Google stützt sich dafür nach eigener Angabe auf den Datenschutzrahmen EU-USA. Die EU-Kommission hat ihn als angemessenen Schutz anerkannt (Art. 45 DSGVO). Wo dieser Rahmen nicht gilt, nutzt Google nach eigener Angabe Standardvertragsklauseln der EU-Kommission (Art. 46 DSGVO). Mehr dazu: [https://policies.google.com/privacy/frameworks](https://policies.google.com/privacy/frameworks)
+
+Mehr zu Googles Datenschutz: [https://policies.google.com/privacy](https://policies.google.com/privacy) und [https://support.google.com/admob/answer/10105530](https://support.google.com/admob/answer/10105530)
 
 ## Kauf
 
