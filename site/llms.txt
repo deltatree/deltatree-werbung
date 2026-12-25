@@ -34,6 +34,13 @@ Nicht passend: Wer nur eine Domain ohne Betreuung zum niedrigsten Preis sucht od
 
 - [DeltaTree · DTAdmin – Container-Plattform aus Deutschland](https://deltatree.de/): DTAdmin ist die Container-Plattform von DeltaTree: Apps, Domains, E-Mail und Datenbanken richtest du selbst ein oder lässt es deine KI erledigen. Für Entwickler, Plattform-Teams und alle, die einfach eine Website wollen.
 - [AGB · DeltaTree DTAdmin](https://deltatree.de/agb/): Allgemeine Geschäftsbedingungen für die Plattform DTAdmin von DeltaTree.
+- [Apps von DeltaTree](https://deltatree.de/apps/): Alle Apps von DeltaTree an einem Ort, mit Vorstellung, Hilfe und Datenschutz: Kritzelwelt für lebendige Zeichnungen und Tensio für Übungen zum Anspannen und Loslassen.
+- [Kritzelwelt – eure Zeichnungen leben](https://deltatree.de/apps/kritzelwelt/): Malt etwas, macht ein Foto und schaut zu, wie es am Fernseher losläuft. Jeder lenkt seine eigene Figur mit dem iPhone. Eine App für die ganze Familie.
+- [Datenschutzerklärung für Kritzelwelt · DeltaTree](https://deltatree.de/apps/kritzelwelt/datenschutz/): Was Kritzelwelt auf dem Gerät speichert, wann Google Daten für Werbung erhält und welche Rechte ihr habt.
+- [Hilfe zu Kritzelwelt · DeltaTree](https://deltatree.de/apps/kritzelwelt/hilfe/): Hilfe zu Kritzelwelt: Verbinden mit dem großen Bild, Zeichnungen erkennen, Werbung und Kauf. Mit E-Mail-Adresse für eure Fragen.
+- [Tensio – Anspannen. Halten. Loslassen.](https://deltatree.de/apps/tensio/): Tensio führt dich durch kurze Übungen für Beckenboden, Atem und Muskelentspannung. Bald für iPhone und Apple Watch. Wellness-App, kein Medizinprodukt.
+- [Datenschutzerklärung für Tensio · DeltaTree](https://deltatree.de/apps/tensio/datenschutz/): Was Tensio auf deinem Gerät speichert, wie die App mit Apple Health umgeht, wann Google Daten für Werbung erhält und welche Rechte du hast.
+- [Hilfe zu Tensio · DeltaTree](https://deltatree.de/apps/tensio/hilfe/): Antworten zu Tensio: Training, Animationswelten, Diskretion, Tensio Pro, Abo kündigen und Daten löschen. Mit E-Mail-Adresse für deine Fragen.
 - [Vertrag zur Auftragsverarbeitung · DeltaTree](https://deltatree.de/auftragsverarbeitung/): Vertrag zur Auftragsverarbeitung für die Plattform DTAdmin von DeltaTree.
 - [Anlage 1: Verarbeitung im Einzelnen · DeltaTree](https://deltatree.de/auftragsverarbeitung/anlage-1/): Anlage 1: Verarbeitung im Einzelnen für die Plattform DTAdmin von DeltaTree.
 - [Anlage 2: Technische und organisatorische Maßnahmen · DeltaTree](https://deltatree.de/auftragsverarbeitung/anlage-2/): Anlage 2: Technische und organisatorische Maßnahmen für die Plattform DTAdmin von DeltaTree.
