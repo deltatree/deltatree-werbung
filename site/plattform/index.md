@@ -15,33 +15,33 @@ Für große Teams und Plattform-Betreiber
 
 Wenn dutzende Anwendungen auf mehreren Kubernetes-Clustern laufen, braucht jedes Team eigene Rechte und eine Pipeline, die ohne Klicks deployt. DTAdmin läuft auf mehreren Clustern. Du wählst, wo deine Stacks laufen, mit Failover. Deine Teams arbeiten in der Oberfläche, Pipelines und deine KI über API und dtcli. Die Server stehen in Rechenzentren in der EU.
 
-[Gespräch vereinbaren](mailto:info@deltatree.de?subject=Gespr%C3%A4ch%20Plattform-Team) [Auftragsverarbeitung lesen](https://deltatree.de#av)
+[Gespräch vereinbaren](mailto:info@deltatree.de?subject=Gespr%C3%A4ch%20Plattform-Team) [Auftragsverarbeitung lesen](https://deltatree.de/auftragsverarbeitung/)
 
 Für den Betrieb im Großen
 
 ## Was Plattform-Teams brauchen.
 
-**Mehrere Cluster**Standort je Stack wählen, mit Failover
+**Mehrere Cluster** Standort je Stack wählen, mit Failover
 
-**Zwei Rollen**Eigentümer und Nutzer. Anmelden mit E-Mail und Passwort, per Anmeldelink, mit Google oder GitHub
+**Zwei Rollen** Eigentümer und Nutzer. Anmelden mit E-Mail und Passwort, per Anmeldelink, mit Google oder GitHub
 
-**API-Tokens**Eigene Zugänge für Pipelines und KI, mit Rechten und Domain-Bereich
+**API-Tokens** Eigene Zugänge für Pipelines und KI, mit Rechten und Domain-Bereich
 
-**CLI & API**dtcli und API für CI/CD
+**CLI & API** dtcli und API für CI/CD
 
-**Helm-Import**Charts importieren, Deployments werden zum Stack
+**Helm-Import** Charts importieren, Deployments werden zum Stack
 
-**Private Registry**Eigene OCI-Container-Registry
+**Private Registry** Eigene OCI-Container-Registry
 
-**Isolation**Eigene Kubernetes-Namespaces je Konto, eingehender Verkehr gesperrt
+**Isolation** Eigene Kubernetes-Namespaces je Konto, eingehender Verkehr gesperrt
 
-**Logs & Aktivität**Live-Logs und ein Aktivitätsprotokoll wichtiger Aktionen, 30 Tage aufbewahrt
+**Logs & Aktivität** Live-Logs und ein Aktivitätsprotokoll wichtiger Aktionen, 30 Tage aufbewahrt
 
 Sicherheit & Datenschutz
 
 ## Was die Plattform heute tut.
 
-Deine Rechtsabteilung fragt danach. Hier steht, was technisch umgesetzt ist. Die rechtlichen Zusagen regelt die [Vereinbarung zur Auftragsverarbeitung](https://deltatree.de#av).
+Deine Rechtsabteilung fragt danach. Hier steht, was technisch umgesetzt ist. Die rechtlichen Zusagen regelt die [Vereinbarung zur Auftragsverarbeitung](https://deltatree.de/auftragsverarbeitung/).
 
 | Thema | Stand heute |
 | --- | --- |

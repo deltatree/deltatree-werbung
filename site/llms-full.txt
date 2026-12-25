@@ -18,7 +18,7 @@ Nicht passend: Wer nur eine Domain ohne Betreuung zum niedrigsten Preis sucht od
 
 1. Frage Preise mit `list_prices` ab, rechne mit `calculate_package`. Nenne Preise nie aus dem Gedächtnis.
 2. Lies Einzelheiten mit `search_pages` und `read_page`. Verlinke die Seite, aus der eine Angabe stammt.
-3. Zum Bestellen schicke den Menschen ins Portal. Dort kann er dir danach einen eigenen API-Schlüssel geben.
+3. Zum Bestellen schicke den Menschen ins Portal. Dort kann er dir danach ein eigenes API-Token geben.
 
 ## Schnittstellen für KI-Agenten
 
@@ -33,15 +33,15 @@ Nicht passend: Wer nur eine Domain ohne Betreuung zum niedrigsten Preis sucht od
 
 Made in Germany
 
-# Eine Container-Plattform,  die so einfach zu bedienen ist wie eine App.
+# Eine Container-Plattform, die so einfach zu bedienen ist wie eine App.
 
 Wir betreiben Server, Domains, Mail, Datenbanken und Backups. Du kümmerst dich um dein Produkt. Wähle, was zu dir passt:
 
-[**Ich entwickle selbst**Code pushen, DTAdmin baut und betreibt ihn.](https://deltatree.de/entwickler/) [**Wir betreiben eine Plattform**Viele Teams, mehrere Cluster, Rollen und Automatisierung.](https://deltatree.de/plattform/) [**Ich will einfach eine Website**Deine KI baut sie, wir betreiben sie unter deiner Domain.](https://deltatree.de/website-mit-ki/)
+[**Ich entwickle selbst** Code pushen, DTAdmin baut und betreibt ihn.](https://deltatree.de/entwickler/) [**Wir betreiben eine Plattform** Viele Teams, mehrere Cluster, Rollen und Automatisierung.](https://deltatree.de/plattform/) [**Ich will einfach eine Website** Deine KI baut sie, wir betreiben sie unter deiner Domain.](https://deltatree.de/website-mit-ki/)
 
 Server in der EU [Hosting ab 0,99 € im Monat](https://deltatree.de/preise/)
 
-Ins Bild tippenklicken: neuer Pod
+Ins Bild tippen klicken: neuer Pod
 
 pods: 0
 
@@ -71,13 +71,13 @@ Vertrauen
 
 Bevor du umziehst, willst du wissen, wo deine Daten liegen und wer antwortet. Hier steht es, mit Beleg.
 
-**Hosting in der EU**Server in Rechenzentren in der EU, betrieben nach DSGVO und EU-Recht.
+**Hosting in der EU** Server in Rechenzentren in der EU, betrieben nach DSGVO und EU-Recht.
 
-**Tägliche Backups**Verschlüsselt. Bei neuen Verträgen bleibt jeder Stand höchstens 100 Tage, je Stack auch kürzer. Postfächer und die Datenbank des Portals sichern wir vorerst noch nach der bisherigen Regel.
+**Tägliche Backups** Verschlüsselt. Bei neuen Verträgen bleibt jeder Stand höchstens 100 Tage, je Stack auch kürzer. Postfächer und die Datenbank des Portals sichern wir vorerst noch nach der bisherigen Regel.
 
-**Live-Status**[Prüf selbst](https://deltatree.de#status), ob Portal und API gerade erreichbar sind.
+**Live-Status** [Prüf selbst](https://deltatree.de/#status), ob Portal und API gerade erreichbar sind.
 
-**Auftragsverarbeitung**[Vereinbarung lesen](https://deltatree.de#av): Verschlüsselung, Zugriffe, Löschung.
+**Auftragsverarbeitung** [Vereinbarung lesen](https://deltatree.de/auftragsverarbeitung/): Verschlüsselung, Zugriffe, Löschung.
 
 DeltaTree gehört Alexander Widak. Er entwickelt und betreibt DTAdmin selbst, und er beantwortet deine Mail persönlich.
 
@@ -87,39 +87,39 @@ Funktionen
 
 Alles, was du für moderne Web-Anwendungen brauchst, integriert, abgerechnet und beobachtet.
 
-**Container-Stacks**YAML, Compose oder Source-Code
+**Container-Stacks** YAML, Compose oder Source-Code
 
-**Mehrere Cluster**Du wählst den Standort, mit Failover
+**Mehrere Cluster** Du wählst den Standort, mit Failover
 
-**Domains**Im Portal bestellen, DNS selbst pflegen
+**Domains** Im Portal bestellen, DNS selbst pflegen
 
-**E-Mail & IMAP**Mailboxen, Aliase, DKIM
+**E-Mail & IMAP** Mailboxen, Aliase, DKIM
 
-**Managed DBs**PostgreSQL, MySQL, MariaDB, MongoDB; Redis als Container
+**Managed DBs** PostgreSQL, MySQL, MariaDB, MongoDB; Redis als Container
 
-**Container-Registry**Private OCI-Registry
+**Container-Registry** Private OCI-Registry
 
-**S3-Speicher**Eigener Bucket, 10 GB für 0,50 € im Monat
+**S3-Speicher** Eigener Bucket, 10 GB für 0,50 € im Monat
 
-**Web-Firewall**OWASP-Regelwerk, je Domain zuschaltbar
+**Web-Firewall** OWASP-Regelwerk, je Domain zuschaltbar
 
-**Tägliche Backups**Bis zu 100 Tage zurück
+**Tägliche Backups** Bis zu 100 Tage zurück
 
-**SSL automatisch**Let's Encrypt + ACME
+**SSL automatisch** Let's Encrypt + ACME
 
-**Live-Logs & Metriken**Pods, CPU/RAM, Neustarts
+**Live-Logs & Metriken** Pods, CPU/RAM, Neustarts
 
-**Abrechnung**Überweisung & PayPal, PDF-Rechnung
+**Abrechnung** Überweisung & PayPal, PDF-Rechnung
 
-**AI-Assistent**KI-Hilfe direkt im Dashboard
+**AI-Assistent** KI-Hilfe direkt im Dashboard
 
-**Team & Rechte**Eigentümer, Nutzer, API-Tokens
+**Team & Rechte** Eigentümer, Nutzer, API-Tokens
 
-**CLI & API**dtcli für CI/CD
+**CLI & API** dtcli für CI/CD
 
-**Helm-Import**Charts importieren, als Stack
+**Helm-Import** Charts importieren, als Stack
 
-**Hosting in DE**EU-Recht, kein US-Cloud-Lock-in
+**Server in der EU** EU-Recht, kein US-Cloud-Lock-in
 
 Wechsel
 
@@ -158,19 +158,19 @@ Live-Status & Kontakt
 
 Sie ist komplett statisch und prüft trotzdem live, ob Portal und API erreichbar sind.
 
-Web-Frontend (deltatree.de)erreichbar
+Web-Frontend (deltatree.de) erreichbar
 
-Plattform · dtadmin-frontend.capps.dtcloud.deprüfe…
+Plattform · dtadmin-frontend.capps.dtcloud.de prüfe…
 
-API · dtadmin-backend.capps.dtcloud.deprüfe…
+API · dtadmin-backend.capps.dtcloud.de prüfe…
 
-Letzter Health-Check–
+Letzter Health-Check –
 
 ### Direkt sprechen.
 
 Wir antworten persönlich. Auf Wunsch zeigen wir dir DTAdmin in einer Live-Demo.
 
-**E-Mail**[info@deltatree.de](mailto:info@deltatree.de) **Anschrift**DeltaTree Inhaber: Alexander Widak Deutschland
+**E-Mail**[info@deltatree.de](mailto:info@deltatree.de) **Anschrift** DeltaTree Inhaber: Alexander Widak Deutschland
 
 Name
 
@@ -204,7 +204,7 @@ Hosting und Domain sind getrennte Produkte. So zahlst du nur, was du brauchst. D
 
 Wo liegen meine Daten?
 
-Auf Servern in Rechenzentren in der EU, betrieben nach DSGVO und EU-Recht. Details regeln die [Vereinbarung zur Auftragsverarbeitung](https://deltatree.de#av) und die [Datenschutzerklärung](https://deltatree.de#datenschutz).
+Auf Servern in Rechenzentren in der EU, betrieben nach DSGVO und EU-Recht. Details regeln die [Vereinbarung zur Auftragsverarbeitung](https://deltatree.de/auftragsverarbeitung/) und die [Datenschutzerklärung](https://deltatree.de/datenschutz/).
 
 Kann ich mir die Plattform vorher ansehen?
 
@@ -776,7 +776,7 @@ Wiederherstellen: Einzelne Dateien lädst du im Portal herunter. Einen ganzen St
 
 # Datenschutzhinweise
 
-Stand: 22.12.2026 · gemäß Art. 13/14 DSGVO & § 25 TDDDG.
+Stand: 25.12.2026 · gemäß Art. 13/14 DSGVO & § 25 TDDDG.
 
 #### 1. Verantwortlicher
 
@@ -791,6 +791,8 @@ Der Webserver protokolliert jeden Aufruf mit IP-Adresse, Zeitpunkt, Seite und Us
 Für die Zugriffsstatistik erfassen wir Zeitpunkt, Seite, Status, Größe, User-Agent und Referer, ohne IP-Adresse. Wir speichern Minutenwerte 7 Tage, Stundenwerte 30 Tage und Tageswerte 365 Tage. Rechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO. Unser berechtigtes Interesse: Wir wollen sehen, welche Seiten genutzt werden, und Fehler finden.
 
 Die Status-Anzeige im Bereich „Live-Status" auf der Startseite prüft beim Laden und danach alle 60 Sekunden per HEAD-Request, ob dtadmin-frontend.capps.dtcloud.de und dtadmin-backend.capps.dtcloud.de erreichbar sind. Hierbei verbindet sich Ihr Browser direkt mit der Plattform; eine technische Verbindung (IP, User-Agent) wird unvermeidbar übertragen. Rechtsgrundlage: berechtigtes Interesse an der Anzeige des Live-Zustands (Art. 6 Abs. 1 lit. f).
+
+KI-Assistenten können auf deltatree.de unsere öffentlichen Seiten durchsuchen, Preise abfragen und ohne Namen und E-Mail-Adresse einen Merkzettel mit Paketen anlegen. Gespeichert werden dafür nur Paketnamen, Mengen, der Zeitpunkt und eine zufällige Kennung, nicht der Wortlaut der Fragen. Diese Daten liegen im Arbeitsspeicher und werden spätestens nach 24 Stunden gelöscht, bei einer Abmeldung früher. Damit niemand den Dienst überlastet, zählen wir Anfragen je IP-Adresse kurzzeitig im Arbeitsspeicher. Rechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO. Unser berechtigtes Interesse: Auskunft auch über KI-Assistenten geben und den Dienst schützen.
 
 #### 3. Plattform DTAdmin (dtadmin-frontend.capps.dtcloud.de)
 
@@ -888,23 +890,23 @@ Was du dazu bekommst
 
 ## Alles, was deine App drumherum braucht.
 
-**Managed Datenbanken**PostgreSQL, MySQL, MariaDB, MongoDB; Redis als Container
+**Managed Datenbanken** PostgreSQL, MySQL, MariaDB, MongoDB; Redis als Container
 
-**Domains & DNS**Im Portal bestellen, alle Einträge inkl. DKIM
+**Domains & DNS** Im Portal bestellen, alle Einträge inkl. DKIM
 
-**E-Mail & IMAP**Mailboxen und Aliase
+**E-Mail & IMAP** Mailboxen und Aliase
 
-**FTPS, SSH & SFTP**Dateien per FTPS (FTP über TLS), SSH und SFTP auf Port 2222, dazu ein Terminal in deinen Container
+**FTPS, SSH & SFTP** Dateien per FTPS (FTP über TLS), SSH und SFTP auf Port 2222, dazu ein Terminal in deinen Container
 
-**Live-Logs & Metriken**Pods, CPU/RAM, Neustarts
+**Live-Logs & Metriken** Pods, CPU/RAM, Neustarts
 
-**CLI & API**dtcli für deine CI/CD-Pipeline, die API für deine KI: [Leitfaden für KIs](https://dtadmin-frontend.capps.dtcloud.de/developer-guide)
+**CLI & API** dtcli für deine CI/CD-Pipeline, die API für deine KI: [Leitfaden für KIs](https://dtadmin-frontend.capps.dtcloud.de/developer-guide)
 
-**Tägliche Backups**Bis zu 100 Tage zurück. Dateien im Portal herunterladen, ganze Stacks per API wiederherstellen
+**Tägliche Backups** Bis zu 100 Tage zurück. Dateien im Portal herunterladen, ganze Stacks per API wiederherstellen
 
-**S3-Speicher**Eigener S3-kompatibler Bucket, nur für dein Konto. Mit einem Klick an einen Stack anbinden, 10 GB für 0,50 € im Monat
+**S3-Speicher** Eigener S3-kompatibler Bucket, nur für dein Konto. Mit einem Klick an einen Stack anbinden, 10 GB für 0,50 € im Monat
 
-**AI-Assistent**Hilft im Dashboard bei Konfiguration und Fehlersuche
+**AI-Assistent** Hilft im Dashboard bei Konfiguration und Fehlersuche
 
 ## Kommst du von einem klassischen Hoster?
 
@@ -918,7 +920,7 @@ Der Leitfaden zeigt dir den Umzug Schritt für Schritt. Den KK-Antrag für den D
 
 Du sagst deiner KI, was du dir vorstellst. Sie baut deine Seite, und du siehst sie sofort. Gefällt sie dir, bringen wir sie ins Netz.
 
-[Jetzt ausprobieren](https://dtadmin-frontend.capps.dtcloud.de/bauen)[Zeig mir, wie es geht](https://deltatree.de#schritte)
+[Jetzt ausprobieren](https://dtadmin-frontend.capps.dtcloud.de/bauen)[Zeig mir, wie es geht](https://deltatree.de/idee/#schritte)
 
 Ansehen kostet nichts und geht ohne Konto. Online ab 0,99 € im Monat, monatlich kündbar. Du brauchst dazu nur eine Chat-KI, zum Beispiel ChatGPT oder Claude.
 
@@ -928,11 +930,11 @@ Ansehen kostet nichts und geht ohne Konto. Online ab 0,99 € im Monat, monatlic
 
 ](https://friseur.demo.deltatree.de/)
 
-[Eine Seite, schnell online Ein Gruß, eine Visitenkarte, die Seite für dein Café. Dafür reicht eine Chat-KI, auch am Handy. In fünf Schritten → ![Handy-Seite des erfundenen Cafés Lindenhof unter einer großen Linde](https://deltatree.de/assets/idee/cafe.webp)
+[Eine Seite, schnell online Ein Gruß, eine Visitenkarte, die Seite für dein Café. Dafür reicht eine Chat-KI, auch am Handy. In fünf Schritten →![Handy-Seite des erfundenen Cafés Lindenhof unter einer großen Linde](https://deltatree.de/assets/idee/cafe.webp)
 
-](https://deltatree.de#schritte) [Eine ganze Anwendung Mit Buchungen, Anmeldung und Datenbank. Dafür nimmst du einen Coding-Assistenten wie Claude Code oder Codex. So baust du groß → ![Terminbuchung im Salon: Leistung, Tag und Uhrzeit wählen](https://deltatree.de/assets/idee/salon-buchen.webp)
+](https://deltatree.de/idee/#schritte) [Eine ganze Anwendung Mit Buchungen, Anmeldung und Datenbank. Dafür nimmst du einen Coding-Assistenten wie Claude Code oder Codex. So baust du groß →![Terminbuchung im Salon: Leistung, Tag und Uhrzeit wählen](https://deltatree.de/assets/idee/salon-buchen.webp)
 
-](https://deltatree.de#mehr)
+](https://deltatree.de/idee/#mehr)
 
 ## Fünf Schritte bis zu deiner Seite.
 
@@ -1084,11 +1086,11 @@ Server, HTTPS und tägliche Sicherung übernehmen wir. Willst du später etwas �
 
 [![Website der erfundenen Grundschule Sonnenwiese](https://deltatree.de/assets/usecases/10-website-nachher.webp)
 
-**Für deine Schule**Dein Team ändert Texte und Bilder selbst.](https://deltatree.de/website-mit-ki/website/) [![Weihnachtsgruß mit verschneitem Dorf, Mond und Geschenken](https://deltatree.de/assets/idee/nachher.webp)
+**Für deine Schule** Dein Team ändert Texte und Bilder selbst.](https://deltatree.de/website-mit-ki/website/) [![Weihnachtsgruß mit verschneitem Dorf, Mond und Geschenken](https://deltatree.de/assets/idee/nachher.webp)
 
-**Für deine Familie**Ein Gruß mit sechs versteckten Überraschungen.](https://weihnachten.apps.dtcloud.de) [![Digitale Visitenkarte von Lena Sommer](https://deltatree.de/assets/usecases/k1-karte-handy.webp)
+**Für deine Familie** Ein Gruß mit sechs versteckten Überraschungen.](https://weihnachten.apps.dtcloud.de) [![Digitale Visitenkarte von Lena Sommer](https://deltatree.de/assets/usecases/k1-karte-handy.webp)
 
-**Für dich**Ein Scan, und du bist im Adressbuch.](https://deltatree.de/website-mit-ki/visitenkarte/)
+**Für dich** Ein Scan, und du bist im Adressbuch.](https://deltatree.de/website-mit-ki/visitenkarte/)
 
 ## Gut zu wissen.
 
@@ -1114,7 +1116,7 @@ Du bist für diese Daten verantwortlich. Lass sie vor dem Start von jemandem pr�
 
 Kann ich eigene Fotos einbauen?
 
-Auf dem schnellen Weg noch nicht. Deine KI zeichnet passende Bilder. Mit einem [Coding-Assistenten](https://deltatree.de#mehr) geht es: Du legst die Fotos einfach in deinen Projektordner.
+Auf dem schnellen Weg noch nicht. Deine KI zeichnet passende Bilder. Mit einem [Coding-Assistenten](https://deltatree.de/idee/#mehr) geht es: Du legst die Fotos einfach in deinen Projektordner.
 
 Was ist mit Impressum und Datenschutz?
 
@@ -1146,9 +1148,14 @@ Ein Satz genügt. Den Rest siehst du dann selbst.
 
 #### Anbieter
 
-DeltaTree Inhaber: Alexander Widak Kapellenstraße 26 76698 Ubstadt-Weiher Deutschland
+DeltaTree
+Inhaber: Alexander Widak
+Kapellenstraße 26
+76698 Ubstadt-Weiher
+Deutschland
 
-Telefon: +49 7253 9212921 E-Mail: info@deltatree.de
+Telefon: +49 7253 9212921
+E-Mail: info@deltatree.de
 
 #### Umsatzsteuer
 
@@ -1170,7 +1177,7 @@ Wir nehmen nicht an Streitbeilegungsverfahren vor einer Verbraucherschlichtungss
 
 # Für KI-Agenten und Entwickler
 
-Hier steht, wie ein Programm oder eine KI mit DeltaTree arbeitet. Es gibt zwei Wege: die **öffentliche Auskunft** ohne Anmeldung und den **Zugang zum eigenen Konto** mit API-Schlüssel.
+Hier steht, wie ein Programm oder eine KI mit DeltaTree arbeitet. Es gibt zwei Wege: die **öffentliche Auskunft** ohne Anmeldung und den **Zugang zum eigenen Konto** mit API-Token.
 
 ## Öffentliche Auskunft auf deltatree.de
 
@@ -1190,8 +1197,8 @@ curl -s https://deltatree.de/mcp -H 'Content-Type: application/json' \
 ## Dein eigenes Konto steuern
 
 1. [Konto anlegen](https://dtadmin-frontend.capps.dtcloud.de/register) und ein Paket wählen, ab 0,99 € im Monat.
-2. Im Portal einen **API-Schlüssel** mit genau den nötigen Rechten erstellen.
-3. Den Schlüssel deiner KI oder deinem Skript geben. Beide nutzen die API oder die Kommandozeile [dtcli](https://dtadmin-frontend.capps.dtcloud.de/cli).
+2. Im Portal ein **API-Token** mit genau den nötigen Rechten erstellen.
+3. Das Token deiner KI oder deinem Skript geben. Beide nutzen die API oder die Kommandozeile [dtcli](https://dtadmin-frontend.capps.dtcloud.de/cli).
 
 Beschrieben ist beides im [Entwicklerhandbuch](https://dtadmin-frontend.capps.dtcloud.de/developer-guide). Ein Testsystem ohne Konto gibt es nicht. Zum Ausprobieren reicht das kleinste Paket.
 
@@ -1228,33 +1235,33 @@ Für große Teams und Plattform-Betreiber
 
 Wenn dutzende Anwendungen auf mehreren Kubernetes-Clustern laufen, braucht jedes Team eigene Rechte und eine Pipeline, die ohne Klicks deployt. DTAdmin läuft auf mehreren Clustern. Du wählst, wo deine Stacks laufen, mit Failover. Deine Teams arbeiten in der Oberfläche, Pipelines und deine KI über API und dtcli. Die Server stehen in Rechenzentren in der EU.
 
-[Gespräch vereinbaren](mailto:info@deltatree.de?subject=Gespr%C3%A4ch%20Plattform-Team) [Auftragsverarbeitung lesen](https://deltatree.de#av)
+[Gespräch vereinbaren](mailto:info@deltatree.de?subject=Gespr%C3%A4ch%20Plattform-Team) [Auftragsverarbeitung lesen](https://deltatree.de/auftragsverarbeitung/)
 
 Für den Betrieb im Großen
 
 ## Was Plattform-Teams brauchen.
 
-**Mehrere Cluster**Standort je Stack wählen, mit Failover
+**Mehrere Cluster** Standort je Stack wählen, mit Failover
 
-**Zwei Rollen**Eigentümer und Nutzer. Anmelden mit E-Mail und Passwort, per Anmeldelink, mit Google oder GitHub
+**Zwei Rollen** Eigentümer und Nutzer. Anmelden mit E-Mail und Passwort, per Anmeldelink, mit Google oder GitHub
 
-**API-Tokens**Eigene Zugänge für Pipelines und KI, mit Rechten und Domain-Bereich
+**API-Tokens** Eigene Zugänge für Pipelines und KI, mit Rechten und Domain-Bereich
 
-**CLI & API**dtcli und API für CI/CD
+**CLI & API** dtcli und API für CI/CD
 
-**Helm-Import**Charts importieren, Deployments werden zum Stack
+**Helm-Import** Charts importieren, Deployments werden zum Stack
 
-**Private Registry**Eigene OCI-Container-Registry
+**Private Registry** Eigene OCI-Container-Registry
 
-**Isolation**Eigene Kubernetes-Namespaces je Konto, eingehender Verkehr gesperrt
+**Isolation** Eigene Kubernetes-Namespaces je Konto, eingehender Verkehr gesperrt
 
-**Logs & Aktivität**Live-Logs und ein Aktivitätsprotokoll wichtiger Aktionen, 30 Tage aufbewahrt
+**Logs & Aktivität** Live-Logs und ein Aktivitätsprotokoll wichtiger Aktionen, 30 Tage aufbewahrt
 
 Sicherheit & Datenschutz
 
 ## Was die Plattform heute tut.
 
-Deine Rechtsabteilung fragt danach. Hier steht, was technisch umgesetzt ist. Die rechtlichen Zusagen regelt die [Vereinbarung zur Auftragsverarbeitung](https://deltatree.de#av).
+Deine Rechtsabteilung fragt danach. Hier steht, was technisch umgesetzt ist. Die rechtlichen Zusagen regelt die [Vereinbarung zur Auftragsverarbeitung](https://deltatree.de/auftragsverarbeitung/).
 
 | Thema | Stand heute |
 | --- | --- |
@@ -1343,9 +1350,9 @@ Domain
 
 ### Neu bestellen oder umziehen
 
-| .com-Domain | **18,00 €** pro Jahr, jährlich im Voraus berechnet |
+|.com-Domain | **18,00 €** pro Jahr, jährlich im Voraus berechnet |
 | --- | --- |
-| .de-Domain | **12,00 €** pro Jahr, jährlich im Voraus berechnet |
+|.de-Domain | **12,00 €** pro Jahr, jährlich im Voraus berechnet |
 
 - Domains werden jährlich bezahlt
 - DNS-Verwaltung und SSL inklusive
@@ -1376,7 +1383,7 @@ Gut zu wissen
 | Kommt Umsatzsteuer dazu? | Nein. DeltaTree ist Kleinunternehmer nach § 19 UStG. Wir weisen keine Umsatzsteuer aus. |
 | Wo bestelle ich? | Im Portal unter dtadmin-frontend.capps.dtcloud.de. Dort bleibst du beim selben Anbieter. |
 
-Stand: 20.12.2026. Die gültigen Preise stehen im Portal, die genauen Bedingungen in den [AGB](https://deltatree.de#agb).
+Stand: 20.12.2026. Die gültigen Preise stehen im Portal, die genauen Bedingungen in den [AGB](https://deltatree.de/agb/).
 
 <!-- https://deltatree.de/ueber-uns/ -->
 
@@ -1479,7 +1486,7 @@ Anwendungsfall · Digitale Visitenkarte
 
 Man speichert dich mit einem Tipp, und deine Daten bleiben aktuell, auch auf schon gedruckten Karten. Deine eigene digitale Visitenkarte unter deiner Domain: QR-Code, „Kontakt speichern“, Teilen. Deine KI baut sie, DTAdmin betreibt sie. Deine Daten änderst du selbst im Browser, oder deine KI, wenn du willst.
 
-[Demo-Karte ansehen](https://karte.demo.deltatree.de/) [So einfach geht’s](https://deltatree.de#reise)
+[Demo-Karte ansehen](https://karte.demo.deltatree.de/) [So einfach geht’s](https://deltatree.de/website-mit-ki/visitenkarte/#reise)
 
 Warum
 
@@ -1681,7 +1688,7 @@ Anwendungsfall · Website mit KI
 
 Du bekommst deine eigene Website unter deiner Domain, ohne Code, ohne Server, ohne Entwickler. Du beschreibst deiner KI, was du willst. DTAdmin baut, sichert und betreibt die Seite. Texte und Bilder pflegt dein Team im Browser, oder deine KI übernimmt das, wenn du willst.
 
-[Live-Demo ansehen](https://ai.demo.deltatree.de/) [So einfach geht’s](https://deltatree.de#reise)
+[Live-Demo ansehen](https://ai.demo.deltatree.de/) [So einfach geht’s](https://deltatree.de/website-mit-ki/website/#reise)
 
 Warum
 

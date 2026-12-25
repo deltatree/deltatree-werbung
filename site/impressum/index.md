@@ -13,9 +13,14 @@ agent:
 
 #### Anbieter
 
-DeltaTree Inhaber: Alexander Widak Kapellenstraße 26 76698 Ubstadt-Weiher Deutschland
+DeltaTree
+Inhaber: Alexander Widak
+Kapellenstraße 26
+76698 Ubstadt-Weiher
+Deutschland
 
-Telefon: +49 7253 9212921 E-Mail: info@deltatree.de
+Telefon: +49 7253 9212921
+E-Mail: info@deltatree.de
 
 #### Umsatzsteuer
 

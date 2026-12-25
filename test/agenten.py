@@ -68,6 +68,12 @@ class Seiten(unittest.TestCase):
                 if pfad != "/visit":
                     self.assertEqual(t, ruf(pfad + "index.md")[2])
                     self.assertIn(f"url: {SITE}{pfad}\n", t)
+                    # Jeder Link im Text führt zu einer Seite, jeder Anker zu einer Stelle auf ihr
+                    for z in set(re.findall(r"\]\((https://deltatree\.de[^)\s]*)\)", t)):
+                        weg, _, anker = z.removeprefix(SITE).partition("#")
+                        st, _, ziel = ruf(weg or "/", Accept="text/html")
+                        self.assertEqual(st, 200, z)
+                        self.assertTrue(not anker or f'id="{anker}"' in ziel, f"{pfad}: Anker {z} fehlt")
                 s, h, t = ruf(pfad, Accept="text/html,application/xhtml+xml,*/*;q=0.8")
                 self.assertEqual((s, h["Content-Type"]), (200, "text/html; charset=utf-8"))
                 self.assertIn("<h1", t)
@@ -78,7 +84,7 @@ class Seiten(unittest.TestCase):
             self.assertEqual(ruf("/preise/", Accept=a)[1]["Content-Type"].startswith("text/markdown"), bool(md), a)
 
     def test_unbekannte_adresse(self):
-        for p in ("/gibt-es-nicht", "/preise/x", "/.env", "/wp-login.php", "/.well-known/gibt-es-nicht", "/assets/x.js"):
+        for p in ("/gibt-es-nicht", "/preise/x", "/.env", "/wp-login.php", "/.well-known/gibt-es-nicht", "/assets/x.js", "/assets/", "/.well-known/"):
             s, h, t = ruf(p, Accept="text/html")
             self.assertEqual((s, "Diese Seite gibt es nicht" in t), (404, True), p)
             s, h, t = ruf(p, Accept="text/markdown")

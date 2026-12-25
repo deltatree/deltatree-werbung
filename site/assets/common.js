@@ -23,8 +23,9 @@
   const open = async (id) => {
     let d = document.getElementById("m-" + id);
     if (!d) {
+      document.documentElement.style.cursor = "progress"; // langsames Netz: zeigen, dass etwas geschieht
       try {
-        const a = await fetch(`/assets/rechtstexte/${id}.html`, { cache: "no-cache" });
+        const a = await fetch(`/assets/rechtstexte/${id}.html`, { cache: "no-cache", signal: AbortSignal.timeout(6000) });
         if (!a.ok) throw new Error(a.status);
         d = new DOMParser().parseFromString(await a.text(), "text/html").querySelector("dialog");
         d.setAttribute("aria-label", d.querySelector("h3").textContent);
@@ -32,8 +33,11 @@
         d = document.getElementById("m-" + id);
         schliessbar(d);
       } catch {
-        location.href = seite[id];
+        if (location.hash.slice(1) === id) location.replace(seite[id]); // sonst führte „Zurück“ gleich wieder hierher
+        else location.href = seite[id];
         return;
+      } finally {
+        document.documentElement.style.cursor = "";
       }
     }
     if (!d.open) d.showModal();
@@ -56,6 +60,16 @@
     if (legal.includes(id)) a.addEventListener("click", (ev) => { ev.preventDefault(); open(id); });
   });
   if (legal.includes(location.hash.slice(1))) open(location.hash.slice(1));
+
+  // Breite Tabellen und Befehle lassen sich auf dem Handy seitlich schieben, auch mit der Tastatur.
+  const schiebbar = () => document.querySelectorAll(".table-scroll, main pre").forEach((el, nr) => {
+    if (el.scrollWidth <= el.clientWidth) return;
+    el.tabIndex = 0;
+    el.setAttribute("role", "region");
+    el.setAttribute("aria-label", el.tagName === "PRE" ? `Befehl ${nr + 1}, seitlich verschiebbar` : `Tabelle ${nr + 1}, seitlich verschiebbar`);
+  });
+  schiebbar();
+  addEventListener("resize", schiebbar);
 
   // Kontaktformular öffnet nur das Mail-Programm.
   document.getElementById("contact-form")?.addEventListener("submit", (ev) => {

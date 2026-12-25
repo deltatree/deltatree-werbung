@@ -15,7 +15,7 @@ Anwendungsfall · Website mit KI
 
 Du bekommst deine eigene Website unter deiner Domain, ohne Code, ohne Server, ohne Entwickler. Du beschreibst deiner KI, was du willst. DTAdmin baut, sichert und betreibt die Seite. Texte und Bilder pflegt dein Team im Browser, oder deine KI übernimmt das, wenn du willst.
 
-[Live-Demo ansehen](https://ai.demo.deltatree.de/) [So einfach geht’s](https://deltatree.de#reise)
+[Live-Demo ansehen](https://ai.demo.deltatree.de/) [So einfach geht’s](https://deltatree.de/website-mit-ki/website/#reise)
 
 Warum
 

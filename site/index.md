@@ -11,15 +11,15 @@ agent:
 
 Made in Germany
 
-# Eine Container-Plattform,  die so einfach zu bedienen ist wie eine App.
+# Eine Container-Plattform, die so einfach zu bedienen ist wie eine App.
 
 Wir betreiben Server, Domains, Mail, Datenbanken und Backups. Du kümmerst dich um dein Produkt. Wähle, was zu dir passt:
 
-[**Ich entwickle selbst**Code pushen, DTAdmin baut und betreibt ihn.](https://deltatree.de/entwickler/) [**Wir betreiben eine Plattform**Viele Teams, mehrere Cluster, Rollen und Automatisierung.](https://deltatree.de/plattform/) [**Ich will einfach eine Website**Deine KI baut sie, wir betreiben sie unter deiner Domain.](https://deltatree.de/website-mit-ki/)
+[**Ich entwickle selbst** Code pushen, DTAdmin baut und betreibt ihn.](https://deltatree.de/entwickler/) [**Wir betreiben eine Plattform** Viele Teams, mehrere Cluster, Rollen und Automatisierung.](https://deltatree.de/plattform/) [**Ich will einfach eine Website** Deine KI baut sie, wir betreiben sie unter deiner Domain.](https://deltatree.de/website-mit-ki/)
 
 Server in der EU [Hosting ab 0,99 € im Monat](https://deltatree.de/preise/)
 
-Ins Bild tippenklicken: neuer Pod
+Ins Bild tippen klicken: neuer Pod
 
 pods: 0
 
@@ -49,13 +49,13 @@ Vertrauen
 
 Bevor du umziehst, willst du wissen, wo deine Daten liegen und wer antwortet. Hier steht es, mit Beleg.
 
-**Hosting in der EU**Server in Rechenzentren in der EU, betrieben nach DSGVO und EU-Recht.
+**Hosting in der EU** Server in Rechenzentren in der EU, betrieben nach DSGVO und EU-Recht.
 
-**Tägliche Backups**Verschlüsselt. Bei neuen Verträgen bleibt jeder Stand höchstens 100 Tage, je Stack auch kürzer. Postfächer und die Datenbank des Portals sichern wir vorerst noch nach der bisherigen Regel.
+**Tägliche Backups** Verschlüsselt. Bei neuen Verträgen bleibt jeder Stand höchstens 100 Tage, je Stack auch kürzer. Postfächer und die Datenbank des Portals sichern wir vorerst noch nach der bisherigen Regel.
 
-**Live-Status**[Prüf selbst](https://deltatree.de#status), ob Portal und API gerade erreichbar sind.
+**Live-Status** [Prüf selbst](https://deltatree.de/#status), ob Portal und API gerade erreichbar sind.
 
-**Auftragsverarbeitung**[Vereinbarung lesen](https://deltatree.de#av): Verschlüsselung, Zugriffe, Löschung.
+**Auftragsverarbeitung** [Vereinbarung lesen](https://deltatree.de/auftragsverarbeitung/): Verschlüsselung, Zugriffe, Löschung.
 
 DeltaTree gehört Alexander Widak. Er entwickelt und betreibt DTAdmin selbst, und er beantwortet deine Mail persönlich.
 
@@ -65,39 +65,39 @@ Funktionen
 
 Alles, was du für moderne Web-Anwendungen brauchst, integriert, abgerechnet und beobachtet.
 
-**Container-Stacks**YAML, Compose oder Source-Code
+**Container-Stacks** YAML, Compose oder Source-Code
 
-**Mehrere Cluster**Du wählst den Standort, mit Failover
+**Mehrere Cluster** Du wählst den Standort, mit Failover
 
-**Domains**Im Portal bestellen, DNS selbst pflegen
+**Domains** Im Portal bestellen, DNS selbst pflegen
 
-**E-Mail & IMAP**Mailboxen, Aliase, DKIM
+**E-Mail & IMAP** Mailboxen, Aliase, DKIM
 
-**Managed DBs**PostgreSQL, MySQL, MariaDB, MongoDB; Redis als Container
+**Managed DBs** PostgreSQL, MySQL, MariaDB, MongoDB; Redis als Container
 
-**Container-Registry**Private OCI-Registry
+**Container-Registry** Private OCI-Registry
 
-**S3-Speicher**Eigener Bucket, 10 GB für 0,50 € im Monat
+**S3-Speicher** Eigener Bucket, 10 GB für 0,50 € im Monat
 
-**Web-Firewall**OWASP-Regelwerk, je Domain zuschaltbar
+**Web-Firewall** OWASP-Regelwerk, je Domain zuschaltbar
 
-**Tägliche Backups**Bis zu 100 Tage zurück
+**Tägliche Backups** Bis zu 100 Tage zurück
 
-**SSL automatisch**Let's Encrypt + ACME
+**SSL automatisch** Let's Encrypt + ACME
 
-**Live-Logs & Metriken**Pods, CPU/RAM, Neustarts
+**Live-Logs & Metriken** Pods, CPU/RAM, Neustarts
 
-**Abrechnung**Überweisung & PayPal, PDF-Rechnung
+**Abrechnung** Überweisung & PayPal, PDF-Rechnung
 
-**AI-Assistent**KI-Hilfe direkt im Dashboard
+**AI-Assistent** KI-Hilfe direkt im Dashboard
 
-**Team & Rechte**Eigentümer, Nutzer, API-Tokens
+**Team & Rechte** Eigentümer, Nutzer, API-Tokens
 
-**CLI & API**dtcli für CI/CD
+**CLI & API** dtcli für CI/CD
 
-**Helm-Import**Charts importieren, als Stack
+**Helm-Import** Charts importieren, als Stack
 
-**Hosting in DE**EU-Recht, kein US-Cloud-Lock-in
+**Server in der EU** EU-Recht, kein US-Cloud-Lock-in
 
 Wechsel
 
@@ -136,19 +136,19 @@ Live-Status & Kontakt
 
 Sie ist komplett statisch und prüft trotzdem live, ob Portal und API erreichbar sind.
 
-Web-Frontend (deltatree.de)erreichbar
+Web-Frontend (deltatree.de) erreichbar
 
-Plattform · dtadmin-frontend.capps.dtcloud.deprüfe…
+Plattform · dtadmin-frontend.capps.dtcloud.de prüfe…
 
-API · dtadmin-backend.capps.dtcloud.deprüfe…
+API · dtadmin-backend.capps.dtcloud.de prüfe…
 
-Letzter Health-Check–
+Letzter Health-Check –
 
 ### Direkt sprechen.
 
 Wir antworten persönlich. Auf Wunsch zeigen wir dir DTAdmin in einer Live-Demo.
 
-**E-Mail**[info@deltatree.de](mailto:info@deltatree.de) **Anschrift**DeltaTree Inhaber: Alexander Widak Deutschland
+**E-Mail**[info@deltatree.de](mailto:info@deltatree.de) **Anschrift** DeltaTree Inhaber: Alexander Widak Deutschland
 
 Name
 
@@ -182,7 +182,7 @@ Hosting und Domain sind getrennte Produkte. So zahlst du nur, was du brauchst. D
 
 Wo liegen meine Daten?
 
-Auf Servern in Rechenzentren in der EU, betrieben nach DSGVO und EU-Recht. Details regeln die [Vereinbarung zur Auftragsverarbeitung](https://deltatree.de#av) und die [Datenschutzerklärung](https://deltatree.de#datenschutz).
+Auf Servern in Rechenzentren in der EU, betrieben nach DSGVO und EU-Recht. Details regeln die [Vereinbarung zur Auftragsverarbeitung](https://deltatree.de/auftragsverarbeitung/) und die [Datenschutzerklärung](https://deltatree.de/datenschutz/).
 
 Kann ich mir die Plattform vorher ansehen?
 

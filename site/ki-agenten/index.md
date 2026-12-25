@@ -1,6 +1,6 @@
 ---
 title: "DeltaTree für KI-Agenten und Entwickler – Schnittstellen"
-description: "Schnittstellen von DeltaTree für KI-Agenten: öffentliche Auskunft über MCP und A2A, Suche, Markdown je Seite, dazu API, API-Schlüssel und Kommandozeile dtcli für das eigene Konto."
+description: "Schnittstellen von DeltaTree für KI-Agenten: öffentliche Auskunft über MCP und A2A, Suche, Markdown je Seite, dazu API, API-Token und Kommandozeile dtcli für das eigene Konto."
 url: https://deltatree.de/ki-agenten/
 lang: de
 agent:
@@ -11,7 +11,7 @@ agent:
 
 # Für KI-Agenten und Entwickler
 
-Hier steht, wie ein Programm oder eine KI mit DeltaTree arbeitet. Es gibt zwei Wege: die **öffentliche Auskunft** ohne Anmeldung und den **Zugang zum eigenen Konto** mit API-Schlüssel.
+Hier steht, wie ein Programm oder eine KI mit DeltaTree arbeitet. Es gibt zwei Wege: die **öffentliche Auskunft** ohne Anmeldung und den **Zugang zum eigenen Konto** mit API-Token.
 
 ## Öffentliche Auskunft auf deltatree.de
 
@@ -31,8 +31,8 @@ curl -s https://deltatree.de/mcp -H 'Content-Type: application/json' \
 ## Dein eigenes Konto steuern
 
 1. [Konto anlegen](https://dtadmin-frontend.capps.dtcloud.de/register) und ein Paket wählen, ab 0,99 € im Monat.
-2. Im Portal einen **API-Schlüssel** mit genau den nötigen Rechten erstellen.
-3. Den Schlüssel deiner KI oder deinem Skript geben. Beide nutzen die API oder die Kommandozeile [dtcli](https://dtadmin-frontend.capps.dtcloud.de/cli).
+2. Im Portal ein **API-Token** mit genau den nötigen Rechten erstellen.
+3. Das Token deiner KI oder deinem Skript geben. Beide nutzen die API oder die Kommandozeile [dtcli](https://dtadmin-frontend.capps.dtcloud.de/cli).
 
 Beschrieben ist beides im [Entwicklerhandbuch](https://dtadmin-frontend.capps.dtcloud.de/developer-guide). Ein Testsystem ohne Konto gibt es nicht. Zum Ausprobieren reicht das kleinste Paket.
 

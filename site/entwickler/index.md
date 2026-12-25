@@ -43,23 +43,23 @@ Was du dazu bekommst
 
 ## Alles, was deine App drumherum braucht.
 
-**Managed Datenbanken**PostgreSQL, MySQL, MariaDB, MongoDB; Redis als Container
+**Managed Datenbanken** PostgreSQL, MySQL, MariaDB, MongoDB; Redis als Container
 
-**Domains & DNS**Im Portal bestellen, alle Einträge inkl. DKIM
+**Domains & DNS** Im Portal bestellen, alle Einträge inkl. DKIM
 
-**E-Mail & IMAP**Mailboxen und Aliase
+**E-Mail & IMAP** Mailboxen und Aliase
 
-**FTPS, SSH & SFTP**Dateien per FTPS (FTP über TLS), SSH und SFTP auf Port 2222, dazu ein Terminal in deinen Container
+**FTPS, SSH & SFTP** Dateien per FTPS (FTP über TLS), SSH und SFTP auf Port 2222, dazu ein Terminal in deinen Container
 
-**Live-Logs & Metriken**Pods, CPU/RAM, Neustarts
+**Live-Logs & Metriken** Pods, CPU/RAM, Neustarts
 
-**CLI & API**dtcli für deine CI/CD-Pipeline, die API für deine KI: [Leitfaden für KIs](https://dtadmin-frontend.capps.dtcloud.de/developer-guide)
+**CLI & API** dtcli für deine CI/CD-Pipeline, die API für deine KI: [Leitfaden für KIs](https://dtadmin-frontend.capps.dtcloud.de/developer-guide)
 
-**Tägliche Backups**Bis zu 100 Tage zurück. Dateien im Portal herunterladen, ganze Stacks per API wiederherstellen
+**Tägliche Backups** Bis zu 100 Tage zurück. Dateien im Portal herunterladen, ganze Stacks per API wiederherstellen
 
-**S3-Speicher**Eigener S3-kompatibler Bucket, nur für dein Konto. Mit einem Klick an einen Stack anbinden, 10 GB für 0,50 € im Monat
+**S3-Speicher** Eigener S3-kompatibler Bucket, nur für dein Konto. Mit einem Klick an einen Stack anbinden, 10 GB für 0,50 € im Monat
 
-**AI-Assistent**Hilft im Dashboard bei Konfiguration und Fehlersuche
+**AI-Assistent** Hilft im Dashboard bei Konfiguration und Fehlersuche
 
 ## Kommst du von einem klassischen Hoster?
 

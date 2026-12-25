@@ -11,7 +11,7 @@ agent:
 
 # Datenschutzhinweise
 
-Stand: 22.12.2026 · gemäß Art. 13/14 DSGVO & § 25 TDDDG.
+Stand: 25.12.2026 · gemäß Art. 13/14 DSGVO & § 25 TDDDG.
 
 #### 1. Verantwortlicher
 
@@ -26,6 +26,8 @@ Der Webserver protokolliert jeden Aufruf mit IP-Adresse, Zeitpunkt, Seite und Us
 Für die Zugriffsstatistik erfassen wir Zeitpunkt, Seite, Status, Größe, User-Agent und Referer, ohne IP-Adresse. Wir speichern Minutenwerte 7 Tage, Stundenwerte 30 Tage und Tageswerte 365 Tage. Rechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO. Unser berechtigtes Interesse: Wir wollen sehen, welche Seiten genutzt werden, und Fehler finden.
 
 Die Status-Anzeige im Bereich „Live-Status" auf der Startseite prüft beim Laden und danach alle 60 Sekunden per HEAD-Request, ob dtadmin-frontend.capps.dtcloud.de und dtadmin-backend.capps.dtcloud.de erreichbar sind. Hierbei verbindet sich Ihr Browser direkt mit der Plattform; eine technische Verbindung (IP, User-Agent) wird unvermeidbar übertragen. Rechtsgrundlage: berechtigtes Interesse an der Anzeige des Live-Zustands (Art. 6 Abs. 1 lit. f).
+
+KI-Assistenten können auf deltatree.de unsere öffentlichen Seiten durchsuchen, Preise abfragen und ohne Namen und E-Mail-Adresse einen Merkzettel mit Paketen anlegen. Gespeichert werden dafür nur Paketnamen, Mengen, der Zeitpunkt und eine zufällige Kennung, nicht der Wortlaut der Fragen. Diese Daten liegen im Arbeitsspeicher und werden spätestens nach 24 Stunden gelöscht, bei einer Abmeldung früher. Damit niemand den Dienst überlastet, zählen wir Anfragen je IP-Adresse kurzzeitig im Arbeitsspeicher. Rechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO. Unser berechtigtes Interesse: Auskunft auch über KI-Assistenten geben und den Dienst schützen.
 
 #### 3. Plattform DTAdmin (dtadmin-frontend.capps.dtcloud.de)
 

@@ -78,9 +78,9 @@ Domain
 
 ### Neu bestellen oder umziehen
 
-| .com-Domain | **18,00 €** pro Jahr, jährlich im Voraus berechnet |
+|.com-Domain | **18,00 €** pro Jahr, jährlich im Voraus berechnet |
 | --- | --- |
-| .de-Domain | **12,00 €** pro Jahr, jährlich im Voraus berechnet |
+|.de-Domain | **12,00 €** pro Jahr, jährlich im Voraus berechnet |
 
 - Domains werden jährlich bezahlt
 - DNS-Verwaltung und SSL inklusive
@@ -111,4 +111,4 @@ Gut zu wissen
 | Kommt Umsatzsteuer dazu? | Nein. DeltaTree ist Kleinunternehmer nach § 19 UStG. Wir weisen keine Umsatzsteuer aus. |
 | Wo bestelle ich? | Im Portal unter dtadmin-frontend.capps.dtcloud.de. Dort bleibst du beim selben Anbieter. |
 
-Stand: 20.12.2026. Die gültigen Preise stehen im Portal, die genauen Bedingungen in den [AGB](https://deltatree.de#agb).
+Stand: 20.12.2026. Die gültigen Preise stehen im Portal, die genauen Bedingungen in den [AGB](https://deltatree.de/agb/).

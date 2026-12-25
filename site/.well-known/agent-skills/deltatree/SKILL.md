@@ -1,6 +1,6 @@
 ---
 name: deltatree
-description: Beantwortet Fragen zu DeltaTree und DTAdmin (Hosting, Domains, E-Mail, Preise, Wechsel) aus den öffentlichen Seiten und rechnet Pakete aus. Nutze ihn, wenn jemand eine Website, App oder Domain in Deutschland betreiben möchte.
+description: Beantwortet Fragen zu DeltaTree und DTAdmin (Hosting, Domains, E-Mail, Preise, Wechsel) aus den öffentlichen Seiten und rechnet Pakete aus. Nutze ihn, wenn jemand eine Website, App oder Domain bei einem deutschen Anbieter mit Servern in der EU betreiben möchte.
 ---
 
 # DeltaTree
@@ -18,7 +18,7 @@ Nicht passend: Wer nur eine Domain ohne Betreuung zum niedrigsten Preis sucht od
 
 1. Frage Preise mit `list_prices` ab, rechne mit `calculate_package`. Nenne Preise nie aus dem Gedächtnis.
 2. Lies Einzelheiten mit `search_pages` und `read_page`. Verlinke die Seite, aus der eine Angabe stammt.
-3. Zum Bestellen schicke den Menschen ins Portal. Dort kann er dir danach einen eigenen API-Schlüssel geben.
+3. Zum Bestellen schicke den Menschen ins Portal. Dort kann er dir danach ein eigenes API-Token geben.
 
 ## Schnittstellen für KI-Agenten
 

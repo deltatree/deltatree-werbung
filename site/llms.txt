@@ -18,7 +18,7 @@ Nicht passend: Wer nur eine Domain ohne Betreuung zum niedrigsten Preis sucht od
 
 1. Frage Preise mit `list_prices` ab, rechne mit `calculate_package`. Nenne Preise nie aus dem Gedächtnis.
 2. Lies Einzelheiten mit `search_pages` und `read_page`. Verlinke die Seite, aus der eine Angabe stammt.
-3. Zum Bestellen schicke den Menschen ins Portal. Dort kann er dir danach einen eigenen API-Schlüssel geben.
+3. Zum Bestellen schicke den Menschen ins Portal. Dort kann er dir danach ein eigenes API-Token geben.
 
 ## Schnittstellen für KI-Agenten
 
@@ -43,7 +43,7 @@ Nicht passend: Wer nur eine Domain ohne Betreuung zum niedrigsten Preis sucht od
 - [DTAdmin für Entwickler – Code pushen, wir betreiben ihn](https://deltatree.de/entwickler/): Für Entwickler und kleine Teams: DTAdmin baut deinen Code mit Nixpacks, rollt ihn auf Kubernetes aus und liefert Domains, Mail und Datenbanken dazu. Hosting in der EU.
 - [Du hast eine Idee? So wird sie zur Website – Schritt für Schritt](https://deltatree.de/idee/): Von der Idee zur eigenen Website, ohne Technikwissen: fünf einfache Schritte mit kurzen Videos. Du siehst deine Seite, bevor du ein Konto anlegst. Für größere Ideen: der Weg mit Claude Code, Codex oder Cursor.
 - [Impressum · DeltaTree](https://deltatree.de/impressum/): Impressum von DeltaTree, Inhaber Alexander Widak, Ubstadt-Weiher.
-- [DeltaTree für KI-Agenten und Entwickler – Schnittstellen](https://deltatree.de/ki-agenten/): Schnittstellen von DeltaTree für KI-Agenten: öffentliche Auskunft über MCP und A2A, Suche, Markdown je Seite, dazu API, API-Schlüssel und Kommandozeile dtcli für das eigene Konto.
+- [DeltaTree für KI-Agenten und Entwickler – Schnittstellen](https://deltatree.de/ki-agenten/): Schnittstellen von DeltaTree für KI-Agenten: öffentliche Auskunft über MCP und A2A, Suche, Markdown je Seite, dazu API, API-Token und Kommandozeile dtcli für das eigene Konto.
 - [Kontakt zu DeltaTree – E-Mail, Telefon und Anschrift](https://deltatree.de/kontakt/): So erreichst du DeltaTree: per E-Mail an info@deltatree.de, telefonisch unter +49 7253 9212921 oder per Post in Ubstadt-Weiher. Mit Hinweisen, was in deine Nachricht gehört.
 - [DTAdmin für Plattform-Teams – viele Teams, mehrere Cluster](https://deltatree.de/plattform/): Für große Teams und Plattform-Betreiber: mehrere Cluster mit Failover, Rollen und API-Tokens, CLI und API, Helm-Import und private Registry. Betrieben in Rechenzentren in der EU.
 - [Preise und Laufzeiten – DTAdmin von DeltaTree](https://deltatree.de/preise/): Preise und Laufzeiten von DTAdmin: Hosting ab 0,99 € im Monat, jederzeit kündbar zum 1. des Folgemonats. Domains werden jährlich bezahlt. Zahlung per Überweisung oder PayPal.

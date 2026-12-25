@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="dark light">
 <meta name="theme-color" content="#0b1220">
-<meta name="description" content="Schnittstellen von DeltaTree für KI-Agenten: öffentliche Auskunft über MCP und A2A, Suche, Markdown je Seite, dazu API, API-Schlüssel und Kommandozeile dtcli für das eigene Konto.">
+<meta name="description" content="Schnittstellen von DeltaTree für KI-Agenten: öffentliche Auskunft über MCP und A2A, Suche, Markdown je Seite, dazu API, API-Token und Kommandozeile dtcli für das eigene Konto.">
 <title>DeltaTree für KI-Agenten und Entwickler – Schnittstellen</title>
 <link rel="canonical" href="https://deltatree.de/ki-agenten/">
 <meta name="robots" content="index,follow">
@@ -19,13 +19,13 @@
 <meta property="og:locale" content="de_DE">
 <meta property="og:url" content="https://deltatree.de/ki-agenten/">
 <meta property="og:title" content="DeltaTree für KI-Agenten und Entwickler – Schnittstellen">
-<meta property="og:description" content="Schnittstellen von DeltaTree für KI-Agenten: öffentliche Auskunft über MCP und A2A, Suche, Markdown je Seite, dazu API, API-Schlüssel und Kommandozeile dtcli für das eigene Konto.">
+<meta property="og:description" content="Schnittstellen von DeltaTree für KI-Agenten: öffentliche Auskunft über MCP und A2A, Suche, Markdown je Seite, dazu API, API-Token und Kommandozeile dtcli für das eigene Konto.">
 <meta property="og:image" content="https://deltatree.de/og.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=7b6a2d377f">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png?v=6de7027d15">
 <link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon-64.png?v=decf6ee694">
 <script src="/assets/theme.js?v=e27bc9d739"></script>
-<link rel="stylesheet" href="/assets/site.css?v=bd676c15b7">
+<link rel="stylesheet" href="/assets/site.css?v=255fae023d">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -35,7 +35,7 @@
    "@id": "https://deltatree.de/ki-agenten/#webpage",
    "url": "https://deltatree.de/ki-agenten/",
    "name": "DeltaTree für KI-Agenten und Entwickler – Schnittstellen",
-   "description": "Schnittstellen von DeltaTree für KI-Agenten: öffentliche Auskunft über MCP und A2A, Suche, Markdown je Seite, dazu API, API-Schlüssel und Kommandozeile dtcli für das eigene Konto.",
+   "description": "Schnittstellen von DeltaTree für KI-Agenten: öffentliche Auskunft über MCP und A2A, Suche, Markdown je Seite, dazu API, API-Token und Kommandozeile dtcli für das eigene Konto.",
    "isPartOf": {
     "@id": "https://deltatree.de/#website"
    },
@@ -80,7 +80,7 @@
 <a href="/website-mit-ki/">Website mit KI</a>
 <a href="/preise/">Preise</a>
 <a href="/wechsel/">Wechsel</a>
-<a href="/#kontakt">Kontakt</a>
+<a href="/kontakt/">Kontakt</a>
 </nav>
 <a class="nav-cta" href="https://dtadmin-frontend.capps.dtcloud.de/" rel="noopener">Zur Plattform <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
 <button class="theme-toggle" type="button" aria-label="Farbschema: Dunkel. Klicken zum Wechseln" title="Farbschema: Dunkel"><span class="tt-i" aria-hidden="true">☾</span></button>
@@ -89,14 +89,14 @@
 <main id="main">
 <section class="legal-page"><div class="wrap"><h1>Für KI-Agenten und Entwickler</h1>
 <div class="body">
-<p>Hier steht, wie ein Programm oder eine KI mit DeltaTree arbeitet. Es gibt zwei Wege: die <b>öffentliche Auskunft</b> ohne Anmeldung und den <b>Zugang zum eigenen Konto</b> mit API-Schlüssel.</p>
+<p>Hier steht, wie ein Programm oder eine KI mit DeltaTree arbeitet. Es gibt zwei Wege: die <b>öffentliche Auskunft</b> ohne Anmeldung und den <b>Zugang zum eigenen Konto</b> mit API-Token.</p>
 <h2>Öffentliche Auskunft auf deltatree.de</h2>
 <ul><li><b>MCP</b> (Schnittstelle für KI-Werkzeuge): <code>https://deltatree.de/mcp</code>. Suche, Seiten lesen, Preise nennen, Pakete ausrechnen. Nur lesend, ohne Anmeldung.</li><li><b>A2A</b> (Agenten sprechen mit Agenten): <a href="/.well-known/agent-card.json">Agentenkarte</a>. Dieselben Auskünfte, mit Anmeldung auch ein Merkzettel für 24 Stunden.</li><li><b>Anmeldung für Agenten</b> ohne Personendaten: <a href="/auth.md">auth.md</a></li><li><b>Suche:</b> <code>https://deltatree.de/.well-known/search?q=domain</code></li><li><b>Text statt HTML:</b> Jede Seite gibt es als Markdown, mit <code>Accept: text/markdown</code> oder angehängtem <code>index.md</code>. Übersicht: <a href="/llms.txt">llms.txt</a></li></ul>
 <h2>Schnellstart</h2>
 <pre><code>curl -s https://deltatree.de/mcp -H 'Content-Type: application/json' \
   -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"list_prices","arguments":{"type":"hosting"}}}'</code></pre>
 <h2>Dein eigenes Konto steuern</h2>
-<ol><li><a href="https://dtadmin-frontend.capps.dtcloud.de/register" rel="noopener">Konto anlegen</a> und ein Paket wählen, ab 0,99 € im Monat.</li><li>Im Portal einen <b>API-Schlüssel</b> mit genau den nötigen Rechten erstellen.</li><li>Den Schlüssel deiner KI oder deinem Skript geben. Beide nutzen die API oder die Kommandozeile <a href="https://dtadmin-frontend.capps.dtcloud.de/cli" rel="noopener">dtcli</a>.</li></ol>
+<ol><li><a href="https://dtadmin-frontend.capps.dtcloud.de/register" rel="noopener">Konto anlegen</a> und ein Paket wählen, ab 0,99 € im Monat.</li><li>Im Portal ein <b>API-Token</b> mit genau den nötigen Rechten erstellen.</li><li>Das Token deiner KI oder deinem Skript geben. Beide nutzen die API oder die Kommandozeile <a href="https://dtadmin-frontend.capps.dtcloud.de/cli" rel="noopener">dtcli</a>.</li></ol>
 <p>Beschrieben ist beides im <a href="https://dtadmin-frontend.capps.dtcloud.de/developer-guide" rel="noopener">Entwicklerhandbuch</a>. Ein Testsystem ohne Konto gibt es nicht. Zum Ausprobieren reicht das kleinste Paket.</p>
 <h2>Was die Auskunft nicht kann</h2>
 <p>Sie bestellt nichts, sie sieht keine Kundendaten und sie speichert keine Fragen.</p>
@@ -121,7 +121,7 @@
 <div class="f-meta">DeltaTree · Alexander Widak</div>
 </div>
 </footer>
-<script src="/assets/common.js?v=c360f2aa29" defer></script>
+<script src="/assets/common.js?v=eaecd230f7" defer></script>
 <script src="/assets/webmcp.js?v=4a37882649" defer></script>
 </body>
 </html>

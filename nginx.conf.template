@@ -112,6 +112,8 @@ server {
     client_body_in_single_buffer on;
 
     error_page 404 $fehlerseite;
+    # Ordner ohne Seite sind keine Seite: 404 statt 403
+    error_page 403 =404 $fehlerseite;
     location = /404.html { internal; }
     location = /404.md { internal; }
 

@@ -15,7 +15,7 @@ Anwendungsfall · Digitale Visitenkarte
 
 Man speichert dich mit einem Tipp, und deine Daten bleiben aktuell, auch auf schon gedruckten Karten. Deine eigene digitale Visitenkarte unter deiner Domain: QR-Code, „Kontakt speichern“, Teilen. Deine KI baut sie, DTAdmin betreibt sie. Deine Daten änderst du selbst im Browser, oder deine KI, wenn du willst.
 
-[Demo-Karte ansehen](https://karte.demo.deltatree.de/) [So einfach geht’s](https://deltatree.de#reise)
+[Demo-Karte ansehen](https://karte.demo.deltatree.de/) [So einfach geht’s](https://deltatree.de/website-mit-ki/visitenkarte/#reise)
 
 Warum
 

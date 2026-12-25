@@ -13,7 +13,7 @@ agent:
 
 Du sagst deiner KI, was du dir vorstellst. Sie baut deine Seite, und du siehst sie sofort. Gefällt sie dir, bringen wir sie ins Netz.
 
-[Jetzt ausprobieren](https://dtadmin-frontend.capps.dtcloud.de/bauen)[Zeig mir, wie es geht](https://deltatree.de#schritte)
+[Jetzt ausprobieren](https://dtadmin-frontend.capps.dtcloud.de/bauen)[Zeig mir, wie es geht](https://deltatree.de/idee/#schritte)
 
 Ansehen kostet nichts und geht ohne Konto. Online ab 0,99 € im Monat, monatlich kündbar. Du brauchst dazu nur eine Chat-KI, zum Beispiel ChatGPT oder Claude.
 
@@ -23,11 +23,11 @@ Ansehen kostet nichts und geht ohne Konto. Online ab 0,99 € im Monat, monatlic
 
 ](https://friseur.demo.deltatree.de/)
 
-[Eine Seite, schnell online Ein Gruß, eine Visitenkarte, die Seite für dein Café. Dafür reicht eine Chat-KI, auch am Handy. In fünf Schritten → ![Handy-Seite des erfundenen Cafés Lindenhof unter einer großen Linde](https://deltatree.de/assets/idee/cafe.webp)
+[Eine Seite, schnell online Ein Gruß, eine Visitenkarte, die Seite für dein Café. Dafür reicht eine Chat-KI, auch am Handy. In fünf Schritten →![Handy-Seite des erfundenen Cafés Lindenhof unter einer großen Linde](https://deltatree.de/assets/idee/cafe.webp)
 
-](https://deltatree.de#schritte) [Eine ganze Anwendung Mit Buchungen, Anmeldung und Datenbank. Dafür nimmst du einen Coding-Assistenten wie Claude Code oder Codex. So baust du groß → ![Terminbuchung im Salon: Leistung, Tag und Uhrzeit wählen](https://deltatree.de/assets/idee/salon-buchen.webp)
+](https://deltatree.de/idee/#schritte) [Eine ganze Anwendung Mit Buchungen, Anmeldung und Datenbank. Dafür nimmst du einen Coding-Assistenten wie Claude Code oder Codex. So baust du groß →![Terminbuchung im Salon: Leistung, Tag und Uhrzeit wählen](https://deltatree.de/assets/idee/salon-buchen.webp)
 
-](https://deltatree.de#mehr)
+](https://deltatree.de/idee/#mehr)
 
 ## Fünf Schritte bis zu deiner Seite.
 
@@ -179,11 +179,11 @@ Server, HTTPS und tägliche Sicherung übernehmen wir. Willst du später etwas �
 
 [![Website der erfundenen Grundschule Sonnenwiese](https://deltatree.de/assets/usecases/10-website-nachher.webp)
 
-**Für deine Schule**Dein Team ändert Texte und Bilder selbst.](https://deltatree.de/website-mit-ki/website/) [![Weihnachtsgruß mit verschneitem Dorf, Mond und Geschenken](https://deltatree.de/assets/idee/nachher.webp)
+**Für deine Schule** Dein Team ändert Texte und Bilder selbst.](https://deltatree.de/website-mit-ki/website/) [![Weihnachtsgruß mit verschneitem Dorf, Mond und Geschenken](https://deltatree.de/assets/idee/nachher.webp)
 
-**Für deine Familie**Ein Gruß mit sechs versteckten Überraschungen.](https://weihnachten.apps.dtcloud.de) [![Digitale Visitenkarte von Lena Sommer](https://deltatree.de/assets/usecases/k1-karte-handy.webp)
+**Für deine Familie** Ein Gruß mit sechs versteckten Überraschungen.](https://weihnachten.apps.dtcloud.de) [![Digitale Visitenkarte von Lena Sommer](https://deltatree.de/assets/usecases/k1-karte-handy.webp)
 
-**Für dich**Ein Scan, und du bist im Adressbuch.](https://deltatree.de/website-mit-ki/visitenkarte/)
+**Für dich** Ein Scan, und du bist im Adressbuch.](https://deltatree.de/website-mit-ki/visitenkarte/)
 
 ## Gut zu wissen.
 
@@ -209,7 +209,7 @@ Du bist für diese Daten verantwortlich. Lass sie vor dem Start von jemandem pr�
 
 Kann ich eigene Fotos einbauen?
 
-Auf dem schnellen Weg noch nicht. Deine KI zeichnet passende Bilder. Mit einem [Coding-Assistenten](https://deltatree.de#mehr) geht es: Du legst die Fotos einfach in deinen Projektordner.
+Auf dem schnellen Weg noch nicht. Deine KI zeichnet passende Bilder. Mit einem [Coding-Assistenten](https://deltatree.de/idee/#mehr) geht es: Du legst die Fotos einfach in deinen Projektordner.
 
 Was ist mit Impressum und Datenschutz?
 
