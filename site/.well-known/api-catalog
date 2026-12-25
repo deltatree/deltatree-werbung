@@ -1,0 +1,34 @@
+{
+ "linkset": [
+  {
+   "anchor": "https://deltatree.de/mcp",
+   "service-desc": [
+    {
+     "href": "https://deltatree.de/.well-known/mcp/server-card.json",
+     "type": "application/mcp-server-card+json"
+    }
+   ],
+   "service-doc": [
+    {
+     "href": "https://deltatree.de/llms.txt",
+     "type": "text/markdown"
+    }
+   ]
+  },
+  {
+   "anchor": "https://deltatree.de/a2a",
+   "service-desc": [
+    {
+     "href": "https://deltatree.de/.well-known/agent-card.json",
+     "type": "application/a2a-agent-card+json"
+    }
+   ],
+   "service-doc": [
+    {
+     "href": "https://deltatree.de/auth.md",
+     "type": "text/markdown"
+    }
+   ]
+  }
+ ]
+}

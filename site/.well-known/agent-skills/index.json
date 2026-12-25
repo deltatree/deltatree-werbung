@@ -1,0 +1,12 @@
+{
+ "$schema": "https://schemas.agentskills.io/discovery/0.2.0/schema.json",
+ "skills": [
+  {
+   "name": "deltatree",
+   "type": "skill-md",
+   "description": "Fragen zu DeltaTree und DTAdmin beantworten, Preise nennen und Pakete ausrechnen.",
+   "url": "https://deltatree.de/.well-known/agent-skills/deltatree/SKILL.md",
+   "digest": "sha256:ead953573318cf5f577f9ed4649bd7f3544d28edc14006fe27b19cd87bfddf0c"
+  }
+ ]
+}

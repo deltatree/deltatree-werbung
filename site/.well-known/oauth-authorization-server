@@ -1,0 +1,31 @@
+{
+ "issuer": "https://deltatree.de",
+ "token_endpoint": "https://deltatree.de/oauth2/token",
+ "token_endpoint_auth_methods_supported": [
+  "none"
+ ],
+ "revocation_endpoint": "https://deltatree.de/oauth2/revoke",
+ "revocation_endpoint_auth_methods_supported": [
+  "none"
+ ],
+ "response_types_supported": [],
+ "grant_types_supported": [
+  "urn:ietf:params:oauth:grant-type:jwt-bearer",
+  "refresh_token"
+ ],
+ "scopes_supported": [
+  "tasks:read",
+  "tasks:write"
+ ],
+ "protected_resources": [
+  "https://deltatree.de"
+ ],
+ "service_documentation": "https://deltatree.de/auth.md",
+ "agent_auth": {
+  "skill": "https://deltatree.de/auth.md",
+  "identity_endpoint": "https://deltatree.de/agent/identity",
+  "identity_types_supported": [
+   "anonymous"
+  ]
+ }
+}

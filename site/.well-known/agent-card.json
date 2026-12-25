@@ -1,0 +1,86 @@
+{
+ "name": "DeltaTree Auskunft",
+ "description": "Öffentliche Auskunft über DeltaTree und DTAdmin: Seiten durchsuchen und lesen, Preise nennen, Pakete ausrechnen. Nur lesend. Mit einer anonymen Anmeldung merkt er sich eine Paketauswahl bis zu 24 Stunden. Er bestellt nichts.",
+ "version": "1.0.0",
+ "supportedInterfaces": [
+  {
+   "url": "https://deltatree.de/a2a",
+   "protocolBinding": "JSONRPC",
+   "protocolVersion": "1.0"
+  }
+ ],
+ "provider": {
+  "organization": "DeltaTree",
+  "url": "https://deltatree.de/"
+ },
+ "documentationUrl": "https://deltatree.de/auth.md",
+ "iconUrl": "https://deltatree.de/apple-touch-icon.png",
+ "capabilities": {
+  "streaming": false,
+  "pushNotifications": false,
+  "extendedAgentCard": false
+ },
+ "securitySchemes": {
+  "merkzettel": {
+   "httpAuthSecurityScheme": {
+    "scheme": "Bearer",
+    "description": "Nur für Merkzettel, siehe https://deltatree.de/auth.md"
+   }
+  }
+ },
+ "defaultInputModes": [
+  "text/plain",
+  "application/json"
+ ],
+ "defaultOutputModes": [
+  "text/markdown",
+  "application/json"
+ ],
+ "skills": [
+  {
+   "id": "overview",
+   "name": "Überblick",
+   "description": "Erklärt, was DeltaTree anbietet und wie ein Agent hier weiterkommt.",
+   "tags": [
+    "überblick"
+   ],
+   "examples": [
+    "Was bietet DeltaTree an?"
+   ]
+  },
+  {
+   "id": "search-pages",
+   "name": "Seiten durchsuchen",
+   "description": "Findet Antworten in den öffentlichen Seiten und nennt die Adresse.",
+   "tags": [
+    "suche"
+   ],
+   "examples": [
+    "Wie ziehe ich mit meiner Domain um?"
+   ]
+  },
+  {
+   "id": "list-prices",
+   "name": "Preise nennen",
+   "description": "Nennt Preise aus dem aktuellen Katalog.",
+   "tags": [
+    "preise"
+   ],
+   "examples": [
+    "Was kostet Hosting?"
+   ]
+  },
+  {
+   "id": "calculate-package",
+   "name": "Paket ausrechnen",
+   "description": "Rechnet eine Auswahl aus. Mit Anmeldung bleibt sie bis zu 24 Stunden als Merkzettel.",
+   "tags": [
+    "preise",
+    "merkzettel"
+   ],
+   "examples": [
+    "Paket: 1x DTCloud Mini"
+   ]
+  }
+ ]
+}

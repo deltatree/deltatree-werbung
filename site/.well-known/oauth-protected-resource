@@ -1,0 +1,15 @@
+{
+ "resource": "https://deltatree.de",
+ "resource_name": "DeltaTree Auskunft",
+ "resource_documentation": "https://deltatree.de/auth.md",
+ "authorization_servers": [
+  "https://deltatree.de"
+ ],
+ "scopes_supported": [
+  "tasks:read",
+  "tasks:write"
+ ],
+ "bearer_methods_supported": [
+  "header"
+ ]
+}

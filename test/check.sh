@@ -82,8 +82,7 @@ grep -Eq '(^|[^.0-9])[0-9]+\+ |99,9' "$SEITE" && fail "unbelegte Kennzahl auf de
 grep -Eiq 'eigene[rn]? Hardware|ISO-?27001|Keine Jahresvertr' "$SEITE" && fail "unbelegte Zusage zu Hardware, Zertifikat oder Laufzeit"
 # Elasticsearch stellt DTAdmin nicht bereit (DatabaseController, 2026-11-19).
 grep -rliqwE 'elastic(search)?' "$ORDNER" --include='*.html' --include='*.txt' && fail "Seite verspricht Elastic"
-# Einen MCP-Endpunkt für fremde KIs gibt es nicht (Prod 404, 2026-11-19).
-grep -rliqw mcp "$ORDNER" --include='*.html' --include='*.txt' && fail "Seite verspricht MCP"
+# Seit 25.12.2026 gibt es die Auskunft für KI-Agenten (MCP, A2A). Sie wird unten echt aufgerufen (test/agenten.py).
 
 # Die Sicherheitsregel muss die Seite auch WIRKLICH erlauben. Ohne diese Prüfung
 # lieferte der Server eine Seite aus, die der Browser stumm blockt — und niemand merkt es,
@@ -193,7 +192,7 @@ rm -f "$V"
 # 22–25: SEO und KI-Auffindbarkeit, an JEDER Seite (Vorbild LYS)
 B="http://127.0.0.1:$PORT"
 # 27.11.2026: AVV 1.0 mit Anlagen 1–4 (Marketing fce6369, AVV_SEITEN=1).
-for pfad in / /entwickler/ /plattform/ /website-mit-ki/ /website-mit-ki/website/ /website-mit-ki/visitenkarte/ /idee/ /preise/ /wechsel/ /impressum/ /agb/ /datenschutz/ /auftragsverarbeitung/ /auftragsverarbeitung/anlage-1/ /auftragsverarbeitung/anlage-2/ /auftragsverarbeitung/anlage-3/ /auftragsverarbeitung/anlage-4/ /widerruf/ /backups/ /visit; do
+for pfad in / /entwickler/ /plattform/ /website-mit-ki/ /website-mit-ki/website/ /website-mit-ki/visitenkarte/ /idee/ /preise/ /wechsel/ /impressum/ /agb/ /datenschutz/ /auftragsverarbeitung/ /auftragsverarbeitung/anlage-1/ /auftragsverarbeitung/anlage-2/ /auftragsverarbeitung/anlage-3/ /auftragsverarbeitung/anlage-4/ /widerruf/ /backups/ /ueber-uns/ /kontakt/ /ki-agenten/ /visit; do
   S="/tmp/werbung-seo-$$.html"; code=$(curl -s -o "$S" -w '%{http_code}' "$B$pfad")
   [ "$code" = "200" ] || fail "$pfad liefert $code"
   regelp=$(curl -sI "$B$pfad" | tr -d '\r' | grep -i 'content-security-policy')
@@ -234,7 +233,7 @@ echo "$r" | grep -q '^Disallow: /$' && fail "robots.txt sperrt alles"
 echo "$r" | grep -A1 '^User-agent: \*$' | grep -q '^Content-Signal: ' || fail "Content-Signal nicht direkt unter User-agent: *"
 case "$(typ /sitemap.xml)" in "200 text/xml"*|"200 application/xml"*) : ;; *) fail "sitemap.xml: $(typ /sitemap.xml)";; esac
 locs=$(curl -s "$B/sitemap.xml" | grep -oE '<loc>[^<]+' | sed 's/<loc>//' | tr '\n' ' ')
-[ "$locs" = "https://deltatree.de/ https://deltatree.de/agb/ https://deltatree.de/auftragsverarbeitung/ https://deltatree.de/auftragsverarbeitung/anlage-1/ https://deltatree.de/auftragsverarbeitung/anlage-2/ https://deltatree.de/auftragsverarbeitung/anlage-3/ https://deltatree.de/auftragsverarbeitung/anlage-4/ https://deltatree.de/backups/ https://deltatree.de/datenschutz/ https://deltatree.de/entwickler/ https://deltatree.de/idee/ https://deltatree.de/impressum/ https://deltatree.de/plattform/ https://deltatree.de/preise/ https://deltatree.de/visit https://deltatree.de/website-mit-ki/ https://deltatree.de/website-mit-ki/visitenkarte/ https://deltatree.de/website-mit-ki/website/ https://deltatree.de/wechsel/ https://deltatree.de/widerruf/ " ] || fail "Sitemap ≠ Seitenliste: $locs"
+[ "$locs" = "https://deltatree.de/ https://deltatree.de/agb/ https://deltatree.de/auftragsverarbeitung/ https://deltatree.de/auftragsverarbeitung/anlage-1/ https://deltatree.de/auftragsverarbeitung/anlage-2/ https://deltatree.de/auftragsverarbeitung/anlage-3/ https://deltatree.de/auftragsverarbeitung/anlage-4/ https://deltatree.de/backups/ https://deltatree.de/datenschutz/ https://deltatree.de/entwickler/ https://deltatree.de/idee/ https://deltatree.de/impressum/ https://deltatree.de/ki-agenten/ https://deltatree.de/kontakt/ https://deltatree.de/plattform/ https://deltatree.de/preise/ https://deltatree.de/ueber-uns/ https://deltatree.de/visit https://deltatree.de/website-mit-ki/ https://deltatree.de/website-mit-ki/visitenkarte/ https://deltatree.de/website-mit-ki/website/ https://deltatree.de/wechsel/ https://deltatree.de/widerruf/ " ] || fail "Sitemap ≠ Seitenliste: $locs"
 case "$(typ /llms.txt)" in "200 text/markdown"*) : ;; *) fail "llms.txt: $(typ /llms.txt)";; esac
 curl -s "$B/llms.txt" | grep -q '^# DeltaTree' || fail "llms.txt ohne Überschrift"
 for f in /og.png /apple-touch-icon.png /favicon.ico; do case "$(typ $f)" in 200\ image/*) : ;; *) fail "$f: $(typ $f)";; esac; done
@@ -274,6 +273,9 @@ done
 hsts=$(curl -s -D- -o /dev/null -H 'Host: www.deltatree.de' "$B/visit" | tr -d '\r' | grep -i '^strict-transport-security:' || true)
 [ "$hsts" = "Strict-Transport-Security: max-age=15552000" ] || fail "www: HSTS '$hsts' statt max-age=15552000"
 echo "  HSTS: genau ein Kopf max-age=15552000 auf allen Wegen bestätigt"
+
+# Agenten-Bereitschaft: Markdown, echte 404, Suche, MCP, A2A, anonyme Anmeldung
+docker run --rm --network host -v "$(cd "$(dirname "$0")" && pwd)":/t:ro -e BASE="$B" python:3.12-alpine python3 -I /t/agenten.py || fail "Auskunft für KI-Agenten"
 
 rm -f "$SEITE"
 echo "OK: alle Prüfungen bestanden"
