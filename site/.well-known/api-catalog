@@ -4,10 +4,28 @@
    "anchor": "https://deltatree.de/.well-known/api-catalog",
    "item": [
     {
+     "href": "https://deltatree.de/api/v1/"
+    },
+    {
      "href": "https://deltatree.de/mcp"
     },
     {
      "href": "https://deltatree.de/a2a"
+    }
+   ]
+  },
+  {
+   "anchor": "https://deltatree.de/api/v1/",
+   "service-desc": [
+    {
+     "href": "https://deltatree.de/openapi.json",
+     "type": "application/vnd.oai.openapi+json;version=3.1"
+    }
+   ],
+   "service-doc": [
+    {
+     "href": "https://deltatree.de/ki-agenten/",
+     "type": "text/html"
     }
    ]
   },

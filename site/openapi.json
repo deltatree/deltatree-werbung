@@ -1,0 +1,413 @@
+{
+ "openapi": "3.1.0",
+ "info": {
+  "title": "DeltaTree Auskunft",
+  "version": "1.0.0",
+  "description": "Öffentliche Auskunft über DeltaTree und DTAdmin. Nur lesend, ohne Anmeldung, höchstens 120 Anfragen je Minute.",
+  "contact": {
+   "name": "DeltaTree",
+   "url": "https://deltatree.de/kontakt/",
+   "email": "info@deltatree.de"
+  }
+ },
+ "servers": [
+  {
+   "url": "https://deltatree.de"
+  }
+ ],
+ "externalDocs": {
+  "url": "https://deltatree.de/ki-agenten/"
+ },
+ "security": [],
+ "paths": {
+  "/api/v1/search": {
+   "get": {
+    "operationId": "searchPages",
+    "summary": "Durchsucht die öffentlichen Seiten",
+    "description": "Durchsucht die öffentlichen Seiten. Höchstens zehn Treffer.",
+    "parameters": [
+     {
+      "name": "q",
+      "in": "query",
+      "required": true,
+      "description": "Stichwörter, deutsch oder englisch",
+      "schema": {
+       "type": "string",
+       "minLength": 2,
+       "maxLength": 200
+      },
+      "example": "domain umziehen"
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Antwort",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "required": [
+          "results"
+         ],
+         "properties": {
+          "results": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "required": [
+             "title",
+             "url",
+             "path",
+             "excerpt"
+            ],
+            "properties": {
+             "title": {
+              "type": "string"
+             },
+             "url": {
+              "type": "string"
+             },
+             "path": {
+              "type": "string"
+             },
+             "excerpt": {
+              "type": "string"
+             }
+            }
+           }
+          }
+         }
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "Fehler mit Ursache und Hinweis",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "429": {
+      "description": "Zu viele Anfragen, siehe Retry-After"
+     }
+    }
+   }
+  },
+  "/api/v1/page": {
+   "get": {
+    "operationId": "readPage",
+    "summary": "Liefert eine öffentliche Seite als Markdown",
+    "description": "Liefert eine öffentliche Seite als Markdown.",
+    "parameters": [
+     {
+      "name": "path",
+      "in": "query",
+      "required": true,
+      "description": "Pfad aus searchPages oder llms.txt",
+      "schema": {
+       "type": "string"
+      },
+      "example": "/preise/"
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Antwort",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "required": [
+          "url",
+          "title",
+          "markdown"
+         ],
+         "properties": {
+          "url": {
+           "type": "string"
+          },
+          "title": {
+           "type": "string"
+          },
+          "markdown": {
+           "type": "string"
+          }
+         }
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "Fehler mit Ursache und Hinweis",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Fehler mit Ursache und Hinweis",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "429": {
+      "description": "Zu viele Anfragen, siehe Retry-After"
+     }
+    }
+   }
+  },
+  "/api/v1/prices": {
+   "get": {
+    "operationId": "listPrices",
+    "summary": "Nennt alle Pakete, Domains und Dienste mit Preis in Euro und Preisstand",
+    "description": "Nennt alle Pakete, Domains und Dienste mit Preis in Euro und Preisstand.",
+    "parameters": [
+     {
+      "name": "type",
+      "in": "query",
+      "required": false,
+      "description": "Nur eine Art zeigen",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "hosting",
+        "domain",
+        "service"
+       ]
+      },
+      "example": "hosting"
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Antwort",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "required": [
+          "asOf",
+          "currency",
+          "source",
+          "items"
+         ],
+         "properties": {
+          "asOf": {
+           "type": "string"
+          },
+          "currency": {
+           "type": "string"
+          },
+          "source": {
+           "type": "string"
+          },
+          "items": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "required": [
+             "name",
+             "type",
+             "monthly",
+             "billing"
+            ],
+            "properties": {
+             "name": {
+              "type": "string"
+             },
+             "type": {
+              "type": "string",
+              "enum": [
+               "hosting",
+               "domain",
+               "service"
+              ]
+             },
+             "monthly": {
+              "type": "number",
+              "description": "Euro im Monat"
+             },
+             "yearly": {
+              "type": "number",
+              "description": "Euro im Jahr, nur Domains"
+             },
+             "billing": {
+              "type": "string"
+             },
+             "description": {
+              "type": "string"
+             }
+            }
+           }
+          }
+         }
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "Fehler mit Ursache und Hinweis",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "429": {
+      "description": "Zu viele Anfragen, siehe Retry-After"
+     }
+    }
+   }
+  },
+  "/api/v1/package": {
+   "get": {
+    "operationId": "calculatePackage",
+    "summary": "Rechnet aus, was eine Auswahl kostet",
+    "description": "Rechnet aus, was eine Auswahl kostet. Bestellt nichts.",
+    "parameters": [
+     {
+      "name": "item",
+      "in": "query",
+      "required": true,
+      "description": "Name aus listPrices, mit Menge nach dem Doppelpunkt. Mehrfach erlaubt.",
+      "schema": {
+       "type": "array",
+       "minItems": 1,
+       "maxItems": 20,
+       "items": {
+        "type": "string"
+       }
+      },
+      "example": [
+       "DTCloud Mini:1"
+      ]
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Antwort",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "required": [
+          "asOf",
+          "currency",
+          "items",
+          "monthly",
+          "yearlyInAdvance",
+          "firstYearTotal",
+          "note"
+         ],
+         "properties": {
+          "asOf": {
+           "type": "string"
+          },
+          "currency": {
+           "type": "string"
+          },
+          "items": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "required": [
+             "name",
+             "quantity",
+             "price",
+             "per"
+            ],
+            "properties": {
+             "name": {
+              "type": "string"
+             },
+             "quantity": {
+              "type": "integer"
+             },
+             "price": {
+              "type": "number"
+             },
+             "per": {
+              "type": "string"
+             }
+            }
+           }
+          },
+          "monthly": {
+           "type": "number"
+          },
+          "yearlyInAdvance": {
+           "type": "number"
+          },
+          "firstYearTotal": {
+           "type": "number"
+          },
+          "note": {
+           "type": "string"
+          }
+         }
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "Fehler mit Ursache und Hinweis",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "429": {
+      "description": "Zu viele Anfragen, siehe Retry-After"
+     }
+    }
+   }
+  }
+ },
+ "components": {
+  "schemas": {
+   "Error": {
+    "type": "object",
+    "required": [
+     "error"
+    ],
+    "properties": {
+     "error": {
+      "type": "object",
+      "required": [
+       "code",
+       "message",
+       "hint"
+      ],
+      "properties": {
+       "code": {
+        "type": "string"
+       },
+       "message": {
+        "type": "string"
+       },
+       "hint": {
+        "type": "string"
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+}

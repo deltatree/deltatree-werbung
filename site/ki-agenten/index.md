@@ -16,6 +16,7 @@ Hier steht, wie ein Programm oder eine KI mit DeltaTree arbeitet. Es gibt zwei W
 ## Öffentliche Auskunft auf deltatree.de
 
 - **MCP** (Schnittstelle für KI-Werkzeuge): `https://deltatree.de/mcp`. Suche, Seiten lesen, Preise nennen, Pakete ausrechnen. Nur lesend, ohne Anmeldung.
+- **API:** dieselben Auskünfte mit einfachem Aufruf, etwa [/api/v1/prices?type=hosting](https://deltatree.de/api/v1/prices?type=hosting). Beschreibung: [openapi.json](https://deltatree.de/openapi.json)
 - **A2A** (Agenten sprechen mit Agenten): [Agentenkarte](https://deltatree.de/.well-known/agent-card.json). Dieselben Auskünfte, mit Anmeldung auch ein Merkzettel für 24 Stunden.
 - **Anmeldung für Agenten** ohne Personendaten: [auth.md](https://deltatree.de/auth.md)
 - **Suche:** `https://deltatree.de/.well-known/search?q=domain`

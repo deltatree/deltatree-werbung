@@ -149,6 +149,7 @@ server {
     location ~ ^/\.well-known/oauth- { types { } default_type application/json; }
 
     location = /.well-known/search { if ($keine_auskunft) { return 404; } limit_req zone=fragen burst=60 nodelay; js_content auskunft.suchseite; }
+    location ^~ /api/ { if ($keine_auskunft) { return 404; } limit_req zone=fragen burst=60 nodelay; js_content auskunft.api; }
     location = /mcp { if ($keine_auskunft) { return 404; } limit_req zone=fragen burst=60 nodelay; js_content auskunft.mcp; }
     location = /a2a { if ($keine_auskunft) { return 404; } limit_req zone=fragen burst=60 nodelay; js_content auskunft.a2a; }
     location = /agent/identity { if ($keine_auskunft) { return 404; } limit_req zone=anmelden burst=5 nodelay; js_content auskunft.identitaet; }
