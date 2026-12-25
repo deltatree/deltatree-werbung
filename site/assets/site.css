@@ -150,3 +150,5 @@ main p a:not([class]),main li a:not([class]),main td a:not([class]),main span>a:
 .status-card .row span.pill.down:last-child,.status-card .row span.pill.checking:last-child{color:var(--ink)}
 :root[data-theme="light"] .status-card .row span.pill.up:last-child{color:#1b6e2a}
 @media (prefers-color-scheme:light){:root[data-theme="auto"] .status-card .row span.pill.up:last-child{color:#1b6e2a}}
+.app-symbol,.uc-card img.app-symbol{width:88px;height:88px;border-radius:20px;border:1px solid var(--line);object-fit:cover;display:block}
+.uc-card img.app-symbol{margin:22px 0 0 22px}.page-hero .app-symbol{margin:0 0 22px}

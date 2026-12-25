@@ -327,7 +327,27 @@ Apps
 
 Hier findest du alle Apps von DeltaTree, jede mit Hilfe und Datenschutzerklärung.
 
-[iPhone, iPad und Apple TV Kritzelwelt Eure Zeichnungen leben. Malt etwas, macht ein Foto und schaut zu, wie es am Fernseher losläuft. Kritzelwelt ansehen →](https://deltatree.de/apps/kritzelwelt/)
+[![Symbol der App Kritzelwelt](https://deltatree.de/assets/apps/kritzelwelt.webp)
+
+iPhone, iPad und Apple TV
+
+## Kritzelwelt
+
+Eure Zeichnungen leben. Malt etwas, macht ein Foto und schaut zu, wie es am Fernseher losläuft.
+
+Kritzelwelt ansehen →
+
+](https://deltatree.de/apps/kritzelwelt/) [![Symbol der App Tensio](https://deltatree.de/assets/apps/tensio.webp)
+
+iPhone und Apple Watch
+
+## Tensio
+
+Anspannen. Halten. Loslassen. Kurze Übungen für Beckenboden, Atem und Muskelentspannung.
+
+Tensio ansehen →
+
+](https://deltatree.de/apps/tensio/)
 
 <!-- https://deltatree.de/apps/kritzelwelt/ -->
 
@@ -468,6 +488,7 @@ Nennt bitte eure Geräte und was ihr gesehen habt. Schickt keine Passwörter. Wi
 ## Das iPhone findet das große Bild nicht
 
 - Alle Geräte müssen im selben WLAN sein.
+- Erlaubt in den Einstellungen des iPhones für Kritzelwelt „Lokales Netzwerk“. Sonst sieht die App das große Bild nicht.
 - Kritzelwelt muss am großen Bild geöffnet sein. Scannt dann den Code, der dort steht.
 - Zum Scannen braucht die App die Kamera. Erlaubt sie in den Einstellungen des iPhones.
 
@@ -490,6 +511,186 @@ Freie Sätze brauchen Apple Intelligence. Ohne sie helfen einfache Sätze, zum B
 Zeichnungen und Fotos liegen nur auf euren Geräten. Ihr löscht sie direkt in der App. Löscht ihr die App, sind sie auf diesem Gerät auch weg.
 
 Zurück zu [Kritzelwelt](https://deltatree.de/apps/kritzelwelt/)
+
+<!-- https://deltatree.de/apps/tensio/ -->
+
+![Symbol der App Tensio](https://deltatree.de/assets/apps/tensio.webp)
+
+# Tensio Anspannen. Halten. Loslassen.
+
+Tensio führt dich durch kurze Übungen für Beckenboden, Atem und Muskelentspannung. Du drückst den Bildschirm, solange du anspannst, und lässt los, wenn du entspannst. Bald für iPhone und Apple Watch.
+
+## Neun Bereiche, ein Prinzip
+
+- **Beckenboden Mann:** spüren, halten, bewusst lösen
+- **Beckenboden Frau:** Übungen für den Alltag und begleitend zur Rückbildung, in Absprache mit Hebamme oder Ärztin
+- **Reha-Begleitung Prostata:** ruhige Übungspläne, begleitend zur Behandlung und nur mit Freigabe deines Behandlungsteams
+- **Atem:** ruhige Rhythmen wie 4-7-8 und Box Breathing
+- **Progressive Muskelentspannung:** sieben oder sechzehn Muskelgruppen
+- **Grip & Hand:** fest zugreifen, ganz öffnen
+- **Isometrie & Core:** Halteübungen im Takt
+- **Kiefer:** Übungen zum bewussten Lockerlassen
+- **Reset:** 90 Sekunden Pause zwischendurch
+
+## So fühlt sich Training an
+
+- Animierte Welten reagieren auf deinen Druck. Drei sind sofort dabei, weitere schaltest du durch Training frei.
+- Stimme und Vibration führen dich.
+- Programme über mehrere Wochen zeigen dir, was heute dran ist.
+- Nach dem Training siehst du, wie gut dein Loslassen zum Takt passte.
+
+## Diskret
+
+Neutrales App-Symbol, neutrale Mitteilungen und Widgets, Sperre mit Face ID. Niemand muss wissen, was du trainierst.
+
+## Deine Daten
+
+Deine Trainingsdaten bleiben auf deinen Geräten. Es gibt kein Konto. In der kostenlosen Fassung zeigt Google Anzeigen und verarbeitet dafür Gerätedaten, nie deine Trainingsdaten. Mehr dazu in der [Datenschutzerklärung](https://deltatree.de/apps/tensio/datenschutz/).
+
+## Kostenlos
+
+Alle neun Bereiche sind kostenlos, mit einer Anzeige am oberen Rand. Während des Trainings erscheint keine Werbung. Tensio Pro entfernt die Anzeigen: 6,99 € im Monat, 49,99 € im Jahr oder einmalig 129,99 €. Es gilt der Preis, den der App Store anzeigt.
+
+## Wichtig
+
+Tensio ist eine Wellness-App und kein Medizinprodukt. Sie ersetzt keine Untersuchung und keine Behandlung. Bei Schmerzen, Blut oder akuten Beschwerden: Training stoppen und ärztlich abklären.
+
+[Hilfe und Kontakt](https://deltatree.de/apps/tensio/hilfe/) · [Datenschutz](https://deltatree.de/apps/tensio/datenschutz/) · [Impressum](https://deltatree.de/impressum/)
+
+<!-- https://deltatree.de/apps/tensio/datenschutz/ -->
+
+# Datenschutzerklärung für Tensio
+
+## Kurz gesagt
+
+- Deine Trainingsdaten bleiben auf deinem iPhone und deiner Apple Watch. Wir erhalten sie nicht.
+- Es gibt kein Konto und keinen Abgleich über iCloud.
+- Die kostenlose Fassung zeigt Werbung von Google. Dafür verarbeitet Google Daten deines Geräts, nie deine Trainings- oder Health-Daten.
+- Mit Tensio Pro lädt die App keine Werbung.
+
+## Wer verantwortlich ist
+
+DeltaTree, Inhaber: Alexander Widak
+Kapellenstraße 26, 76698 Ubstadt-Weiher, Deutschland
+Telefon: [+49 7253 9212921](tel:+4972539212921)
+E-Mail: [info@deltatree.de](mailto:info@deltatree.de)
+
+## Was auf deinem Gerät bleibt
+
+| Daten | Wozu | Wie lange |
+| --- | --- | --- |
+| Trainings: Zeitpunkt, Dauer, Programm, Wiederholungen, Auswertung | Fortschritt und Serien anzeigen | Bis du die App löschst |
+| Begonnene Programme über mehrere Wochen | Damit du weitermachen kannst | Bis du die App löschst |
+| Einstellungen, zum Beispiel gewählter Bereich und Erinnerungszeiten | Damit die App so bleibt, wie du sie magst | Bis du die App löschst |
+| Ob Tensio Pro aktiv ist | Damit keine Werbung erscheint | Bis du die App löschst |
+
+Aus den gewählten Übungen können sich Hinweise auf deine Gesundheit ergeben. Darum verlassen diese Daten deine Geräte nicht durch uns. Die Antworten auf die Sicherheitsfragen vor dem Training speichert die App nicht.
+
+Trainierst du mit der Apple Watch, überträgt Apples Verbindung zwischen Uhr und iPhone das Training auf dein iPhone. Sicherst du dein Gerät bei Apple oder am Computer, können die Daten Teil deiner Sicherung sein.
+
+Den Trainingsbericht als PDF erstellt die App auf deinem Gerät. Du entscheidest, ob und mit wem du ihn teilst.
+
+## Apple Health
+
+Beides ist ausgeschaltet, bis du es einschaltest und Apples Abfrage zustimmst:
+
+- **Schreiben:** Abgeschlossene Trainings trägt die App als Achtsamkeitsminuten ein.
+- **Lesen:** Die App liest auf Wunsch, ob du gerade deine Periode hast. Dann erinnert sie dich sanfter. Den Zyklusstand speichert sie nicht.
+
+Die App gibt Health-Daten nicht weiter und nutzt sie nicht für Werbung. Du änderst die Erlaubnis in Apples Health-App. Eingetragene Achtsamkeitsminuten löschst du ebenfalls dort.
+
+## Mitteilungen, Face ID und Sprache
+
+Erinnerungen plant dein iPhone selbst, ohne unseren oder einen fremden Server. Die App-Sperre nutzt Face ID oder deinen Gerätecode. Die App erfährt nur, ob das Entsperren gelang. Die Ansagen spricht das Gerät selbst.
+
+## Werbung von Google
+
+Anbieter ist Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland. Der Dienst heißt AdMob. Er läuft nur ohne Tensio Pro. Zuerst erscheint, wo nötig, Googles Frage nach der Einwilligung.
+
+Google kann laut eigener Angabe erheben:
+
+- die Internet-Adresse des Geräts und daraus den ungefähren Ort
+- Kennungen des Geräts oder der App
+- wie du mit Anzeigen und App umgehst, etwa Tippen und Starten
+- Absturzberichte und Angaben zur Geschwindigkeit
+
+Wir fordern nur Anzeigen an, die nicht auf dich zugeschnitten sind. Apples Werbe-Kennung fragen wir nicht ab. Google erhält von uns nicht, was oder wie du trainierst.
+
+Rechtsgrundlage ist deine Einwilligung (Art. 6 Abs. 1 lit. a DSGVO, § 25 Abs. 1 TDDDG). Wo die Frage erschien, änderst du sie jederzeit in den Einstellungen unter „Datenschutz bei Anzeigen“. Google kann Daten auch in den USA verarbeiten. Mehr dazu: [https://policies.google.com/privacy](https://policies.google.com/privacy)
+
+## Kauf
+
+Den Kauf wickelt Apple ab. Wir erfahren weder deinen Namen noch deine Zahlungsdaten. Die App fragt Apple nur, ob Tensio Pro aktiv ist, und meldet das deiner Apple Watch.
+
+## Kontakt
+
+Schreibst du uns eine E-Mail, erhalten wir deine Adresse und den Inhalt. Wir nutzen beides nur, um zu antworten und das Problem zu lösen. Bitte schick uns keine Gesundheitsdaten. Rechtsgrundlage ist unser berechtigtes Interesse, Anfragen zu beantworten (Art. 6 Abs. 1 lit. f DSGVO). Geht es um deinen Kauf, ist es der Vertrag (Art. 6 Abs. 1 lit. b DSGVO). Wir löschen die Nachricht sechs Monate nach der letzten Antwort, außer ein Gesetz verlangt eine längere Aufbewahrung.
+
+## Löschen
+
+Löschst du die App, verschwinden die Trainingsdaten von diesem Gerät. Lösche sie auch auf der Apple Watch, wenn du sie dort nutzt. Einträge in Apple Health und deine Gerätesicherungen verwaltest du bei Apple.
+
+## Deine Rechte
+
+Du kannst Auskunft, Berichtigung, Löschung, Einschränkung und Übertragung deiner Daten verlangen und der Verarbeitung widersprechen. Eine Einwilligung kannst du für die Zukunft widerrufen. Trainingsdaten löschst du selbst, denn wir haben sie nicht. Für E-Mails an uns genügt eine Nachricht. Du kannst dich bei einer Datenschutzbehörde beschweren, zum Beispiel bei der deines Wohnorts.
+
+## Änderungen
+
+Ändert sich die App, passen wir diesen Text an. Stand: 25.12.2026
+
+<!-- https://deltatree.de/apps/tensio/hilfe/ -->
+
+# Hilfe zu Tensio
+
+## Wie funktioniert das Training?
+
+Drück auf die untere Hälfte des Bildschirms, solange du anspannst. Lass los, wenn die App „Loslassen“ sagt. Auf der Apple Watch kannst du drücken oder am Rad drehen.
+
+## Warum zählt eine Wiederholung nicht?
+
+Du hast zu früh losgelassen. Kurzes Abrutschen verzeiht die App.
+
+## Warum fragt die App vor dem Training nach meiner Gesundheit?
+
+Manche Übungen passen nicht bei Schmerzen, kurz nach einer Geburt oder einer Operation. Antwortest du mit „Ja“, startet das Training nicht. Bitte kläre es dann ärztlich ab. Die Antworten werden nicht gespeichert.
+
+## Wie schalte ich weitere Animationswelten frei?
+
+Durch abgeschlossene Trainings. In den Einstellungen steht, wie viele noch fehlen.
+
+## Wie halte ich mein Training privat?
+
+Schalte in den Einstellungen unter „Diskretion“ den Diskretions-Modus oder die Sperre mit Face ID ein. Symbol, Mitteilungen und Widgets sind im Diskretions-Modus neutral.
+
+## Was bringt Tensio Pro?
+
+Pro entfernt die Werbung. Alle Bereiche bleiben auch ohne Pro kostenlos.
+
+## Wie stelle ich meinen Kauf wieder her?
+
+Öffne die Einstellungen, tippe auf „Werbung entfernen (Tensio Pro)“ und dann auf „Käufe wiederherstellen“. Nutze dieselbe Apple-ID wie beim Kauf.
+
+## Wie kündige ich ein Abo?
+
+Öffne auf dem iPhone Einstellungen, tippe auf deinen Namen und dann auf „Abonnements“. Die App zu löschen beendet das Abo nicht. Erstattungen bearbeitet Apple unter [https://reportaproblem.apple.com](https://reportaproblem.apple.com).
+
+## Wie ändere ich meine Einwilligung für Anzeigen?
+
+In den Einstellungen der App unter „Datenschutz bei Anzeigen“. Der Eintrag erscheint nur dort, wo Google eine Einwilligung abfragt.
+
+## Kann ich meine Daten auf ein neues iPhone mitnehmen?
+
+Ja, mit einer Gerätesicherung oder Apples direkter Übertragung. Einen eigenen Abgleich über iCloud hat Tensio nicht.
+
+## Wie lösche ich meine Daten?
+
+Lösche die App auf dem iPhone und auf der Apple Watch. Achtsamkeitsminuten löschst du in Apples Health-App.
+
+## Deine Frage ist nicht dabei?
+
+Schreib uns: [info@deltatree.de](mailto:info@deltatree.de?subject=Hilfe%20zu%20Tensio). Nenne bitte dein iPhone-Modell und die App-Version, aber keine Gesundheitsdaten.
+
+Tensio ist kein Medizinprodukt und kein Notfalldienst. Im Notfall wähle 112.
 
 <!-- https://deltatree.de/auftragsverarbeitung/ -->
 

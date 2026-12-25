@@ -20,6 +20,7 @@ Nennt bitte eure Geräte und was ihr gesehen habt. Schickt keine Passwörter. Wi
 ## Das iPhone findet das große Bild nicht
 
 - Alle Geräte müssen im selben WLAN sein.
+- Erlaubt in den Einstellungen des iPhones für Kritzelwelt „Lokales Netzwerk“. Sonst sieht die App das große Bild nicht.
 - Kritzelwelt muss am großen Bild geöffnet sein. Scannt dann den Code, der dort steht.
 - Zum Scannen braucht die App die Kamera. Erlaubt sie in den Einstellungen des iPhones.
 
