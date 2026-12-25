@@ -523,8 +523,8 @@ Tensio führt dich durch kurze Übungen für Beckenboden, Atem und Muskelentspan
 ## Neun Bereiche, ein Prinzip
 
 - **Beckenboden Mann:** spüren, halten, bewusst lösen
-- **Beckenboden Frau:** Übungen für den Alltag und begleitend zur Rückbildung, in Absprache mit Hebamme oder Ärztin
-- **Reha-Begleitung Prostata:** ruhige Übungspläne, begleitend zur Behandlung und nur mit Freigabe deines Behandlungsteams
+- **Beckenboden Frau:** Übungen für Alltag, Sport und sanften Wiedereinstieg
+- **Beckenboden Mann – sanft:** kurze Anspannung, lange Pausen
 - **Atem:** ruhige Rhythmen wie 4-7-8 und Box Breathing
 - **Progressive Muskelentspannung:** sieben oder sechzehn Muskelgruppen
 - **Grip & Hand:** fest zugreifen, ganz öffnen
@@ -616,7 +616,13 @@ Google kann laut eigener Angabe erheben:
 
 Wir fordern nur Anzeigen an, die nicht auf dich zugeschnitten sind. Apples Werbe-Kennung fragen wir nicht ab. Google erhält von uns nicht, was oder wie du trainierst.
 
-Rechtsgrundlage ist deine Einwilligung (Art. 6 Abs. 1 lit. a DSGVO, § 25 Abs. 1 TDDDG). Wo die Frage erschien, änderst du sie jederzeit in den Einstellungen unter „Datenschutz bei Anzeigen“. Google kann Daten auch in den USA verarbeiten. Mehr dazu: [https://policies.google.com/privacy](https://policies.google.com/privacy)
+Wenn du zustimmst: Rechtsgrundlage ist deine Einwilligung (Art. 6 Abs. 1 lit. a DSGVO, § 25 Abs. 1 TDDDG).
+
+Wenn du ablehnst: Die kostenlose Fassung bleibt mit allen Funktionen nutzbar. Google kann dann noch eingeschränkte Anzeigen zeigen. Laut Google nutzen sie keine persönlichen Daten, um Anzeigen auszuwählen, und keine Kennung auf deinem Gerät für Funktionen wie Wiedererkennung. Google verwendet aber weiter deine Internet-Adresse, um die Anzeige zu übertragen, und kann Daten auf dem Gerät speichern, um Betrug und Fehlklicks zu erkennen. Rechtsgrundlage ist unser berechtigtes Interesse, die kostenlose Fassung zu bezahlen und Betrug zu verhindern (Art. 6 Abs. 1 lit. f DSGVO). Du kannst dem widersprechen: [info@deltatree.de](mailto:info@deltatree.de).
+
+Ganz ohne Werbung läuft Tensio mit Tensio Pro.
+
+Wo die Frage erschien, änderst du deine Wahl jederzeit in den Einstellungen unter „Datenschutz bei Anzeigen“. Google kann Daten auch in den USA verarbeiten. Mehr dazu: [https://policies.google.com/privacy](https://policies.google.com/privacy) und [https://support.google.com/admob/answer/10105530](https://support.google.com/admob/answer/10105530)
 
 ## Kauf
 
@@ -677,6 +683,10 @@ Pro entfernt die Werbung. Alle Bereiche bleiben auch ohne Pro kostenlos.
 ## Wie ändere ich meine Einwilligung für Anzeigen?
 
 In den Einstellungen der App unter „Datenschutz bei Anzeigen“. Der Eintrag erscheint nur dort, wo Google eine Einwilligung abfragt.
+
+## Ich habe Anzeigen abgelehnt und sehe trotzdem welche. Warum?
+
+Nach einem Nein zeigt Google nur noch eingeschränkte Anzeigen, die nicht auf dich zugeschnitten sind. Ganz ohne Werbung läuft Tensio mit Tensio Pro.
 
 ## Kann ich meine Daten auf ein neues iPhone mitnehmen?
 

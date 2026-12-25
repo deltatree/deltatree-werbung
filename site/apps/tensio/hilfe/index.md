@@ -47,6 +47,10 @@ Pro entfernt die Werbung. Alle Bereiche bleiben auch ohne Pro kostenlos.
 
 In den Einstellungen der App unter „Datenschutz bei Anzeigen“. Der Eintrag erscheint nur dort, wo Google eine Einwilligung abfragt.
 
+## Ich habe Anzeigen abgelehnt und sehe trotzdem welche. Warum?
+
+Nach einem Nein zeigt Google nur noch eingeschränkte Anzeigen, die nicht auf dich zugeschnitten sind. Ganz ohne Werbung läuft Tensio mit Tensio Pro.
+
 ## Kann ich meine Daten auf ein neues iPhone mitnehmen?
 
 Ja, mit einer Gerätesicherung oder Apples direkter Übertragung. Einen eigenen Abgleich über iCloud hat Tensio nicht.

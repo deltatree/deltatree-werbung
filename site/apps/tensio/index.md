@@ -18,8 +18,8 @@ Tensio führt dich durch kurze Übungen für Beckenboden, Atem und Muskelentspan
 ## Neun Bereiche, ein Prinzip
 
 - **Beckenboden Mann:** spüren, halten, bewusst lösen
-- **Beckenboden Frau:** Übungen für den Alltag und begleitend zur Rückbildung, in Absprache mit Hebamme oder Ärztin
-- **Reha-Begleitung Prostata:** ruhige Übungspläne, begleitend zur Behandlung und nur mit Freigabe deines Behandlungsteams
+- **Beckenboden Frau:** Übungen für Alltag, Sport und sanften Wiedereinstieg
+- **Beckenboden Mann – sanft:** kurze Anspannung, lange Pausen
 - **Atem:** ruhige Rhythmen wie 4-7-8 und Box Breathing
 - **Progressive Muskelentspannung:** sieben oder sechzehn Muskelgruppen
 - **Grip & Hand:** fest zugreifen, ganz öffnen
