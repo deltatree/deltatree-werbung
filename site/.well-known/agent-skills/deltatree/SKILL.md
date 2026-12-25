@@ -23,6 +23,7 @@ Nicht passend: Wer nur eine Domain ohne Betreuung zum niedrigsten Preis sucht od
 ## Schnittstellen für KI-Agenten
 
 - [MCP-Server](https://deltatree.de/mcp): öffentlich, nur lesend: Suche, Seiten, Preise, Paketrechner
+- [API](https://deltatree.de/openapi.json): dieselben Auskünfte mit einfachem `GET`, z. B. `https://deltatree.de/api/v1/prices?type=hosting`
 - [A2A-Agent](https://deltatree.de/.well-known/agent-card.json): dieselben Auskünfte, dazu Merkzettel
 - [auth.md](https://deltatree.de/auth.md): Anmeldung für Agenten ohne Personendaten, nur für Merkzettel nötig
 - [Suche](https://deltatree.de/.well-known/search?q=preise): `GET /.well-known/search?q=…`

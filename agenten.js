@@ -94,8 +94,8 @@ function suche(frage) {
 }
 
 function suche_md(t) {
-    if (!t.length) return `# Suchergebnisse (Search results)\n\nNichts gefunden. Alle Seiten: ${SITE}/llms.txt\n`;
-    return '# Suchergebnisse (Search results)\n\n' + t.map((x) => `- [${x.title}](${x.url}) — ${x.excerpt.replace(/[\[\]]/g, '')}`).join('\n') + '\n';
+    if (!t.length) return `# Search results (Suchergebnisse)\n\nNichts gefunden. Alle Seiten: ${SITE}/llms.txt\n`;
+    return '# Search results (Suchergebnisse)\n\n' + t.map((x) => `- [${x.title}](${x.url}) — ${x.excerpt.replace(/[\[\]]/g, '')}`).join('\n') + '\n';
 }
 
 function preise(art) {
@@ -183,6 +183,39 @@ function suchseite(r) {
     r.headersOut['Cache-Control'] = 'no-store';
     if (q.length < 2) return r.return(400, `# Suche\n\nHänge Stichwörter an: ${SITE}/.well-known/search?q=preise\n`);
     return r.return(200, suche_md(suche(q)));
+}
+
+// ---- Dieselben Auskünfte als schlichte Adressen, beschrieben in /openapi.json ----
+
+function api_fehler(r, status, code, message, hint, kopf) {
+    antwort(r, status, { error: { code: code, message: message, hint: hint } }, kopf);
+}
+
+function api(r) {
+    const a = r.args;
+    const eins = (n) => (Array.isArray(a[n]) ? a[n][0] : a[n]);
+    const wege = {
+        '': () => ({ documentation: SITE + '/openapi.json', endpoints: ['search', 'page', 'prices', 'package'].map((x) => SITE + '/api/v1/' + x) }),
+        search: () => WERKZEUGE.search_pages({ query: eins('q') }).daten,
+        page: () => { const e = WERKZEUGE.read_page({ path: eins('path') }); return Object.assign({}, e.daten, { markdown: e.text }); },
+        prices: () => WERKZEUGE.list_prices(a.type === undefined ? {} : { type: eins('type') }).daten,
+        package: () => WERKZEUGE.calculate_package({
+            items: (Array.isArray(a.item) ? a.item : [a.item || '']).map((x) => {
+                const m = /^(.*?)(?::(\d{1,3}))?$/.exec(x) || ['', x];
+                return { name: m[1], quantity: m[2] === undefined ? 1 : Number(m[2]) };
+            }),
+        }).daten,
+    };
+    const weg = r.uri.slice('/api/v1/'.length);
+    if (r.uri.indexOf('/api/v1/') !== 0 || !Object.prototype.hasOwnProperty.call(wege, weg)) {
+        return api_fehler(r, 404, 'not_found', 'Diese Adresse gibt es nicht.', 'Alle Adressen: ' + SITE + '/openapi.json');
+    }
+    if (r.method !== 'GET' && r.method !== 'HEAD') return api_fehler(r, 405, 'method_not_allowed', 'Nur GET.', SITE + '/openapi.json', { Allow: 'GET, HEAD' });
+    try {
+        return antwort(r, 200, wege[weg]());
+    } catch (e) {
+        return api_fehler(r, weg === 'page' && a.path !== undefined ? 404 : 400, weg === 'page' && a.path !== undefined ? 'not_found' : 'invalid_request', e.message, 'Beschreibung: ' + SITE + '/openapi.json');
+    }
 }
 
 // ---- Gemeinsames für die beiden JSON-RPC-Wege ----
@@ -540,4 +573,4 @@ function will_md(r) {
     return w('text/markdown') > w('text/html') ? '1' : '0';
 }
 
-export default { suchseite, mcp, a2a, identitaet, zugang, abmelden, will_md };
+export default { suchseite, api, mcp, a2a, identitaet, zugang, abmelden, will_md };

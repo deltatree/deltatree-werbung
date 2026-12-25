@@ -127,6 +127,39 @@ class Auskunft(unittest.TestCase):
             self.assertIn("Search results", t)
             self.assertIn("https://deltatree.de" + seite, t, wort)
         self.assertEqual(ruf("/.well-known/search?q=constructor")[0], 200)
+
+    def test_schlichte_adressen(self):
+        plan = json.loads(ruf("/openapi.json")[2])
+        self.assertEqual(plan["openapi"][:3], "3.1")
+        q = urllib.parse.quote
+        name = werkzeug("list_prices", type="hosting")["structuredContent"]["items"][0]["name"]
+        gut = {"/api/v1/search": "?q=preise", "/api/v1/page": "?path=/preise/", "/api/v1/prices": "?type=domain", "/api/v1/package": f"?item={q(name)}:2&item={q(name)}"}
+        self.assertEqual(set(plan["paths"]), set(gut))
+        self.assertEqual({SITE + w for w in gut}, set(json.loads(ruf("/api/v1/")[2])["endpoints"]))
+        for weg, frage in gut.items():
+            s, h, t = ruf(weg + frage)
+            self.assertEqual((s, h.get_content_type(), h["Cache-Control"]), (200, "application/json", "no-store"), weg)
+            schema = plan["paths"][weg]["get"]["responses"]["200"]["content"]["application/json"]["schema"]
+            self.assertLessEqual(set(schema["required"]), set(json.loads(t)), weg)
+        self.assertEqual(json.loads(ruf("/api/v1/package" + gut["/api/v1/package"])[2])["items"][0]["quantity"], 3)
+        for weg, status in (("/api/v1/search", 400), ("/api/v1/page?path=/nein/", 404), ("/api/v1/page", 400), ("/api/v1/prices?type=x", 400), ("/api/v1/package", 400),
+                            ("/api/v1/package?item=x:0", 400), ("/api/v1/nein", 404), ("/api/", 404), ("/api/v1/constructor", 404), ("/api/v1/__proto__", 404)):
+            s, h, t = ruf(weg)
+            self.assertEqual((s, h.get_content_type()), (status, "application/json"), weg)
+            self.assertEqual(set(json.loads(t)["error"]), {"code", "message", "hint"}, weg)
+        s, h, t = ruf("/api/v1/prices", "{}")
+        self.assertEqual((s, h["Allow"], json.loads(t)["error"]["code"]), (405, "GET, HEAD", "method_not_allowed"))
+        s, h, t = ruf("/api/v1/prices?type=geheimwort", "x" * 70000)
+        self.assertEqual((s, h.get_content_type(), json.loads(t)["error"]["code"]), (413, "application/json", "too_large"))
+        for weg in ("/api/v1/", "/api/v1/x.png", "/api/v1/prices"):
+            h = ruf(weg)[1]
+            self.assertEqual((h.get_all("Cache-Control"), h["Link"]), (["no-store"], None), weg)
+            self.assertEqual(h["X-Content-Type-Options"], "nosniff")
+        antworten = [ruf("/api/v1/prices", X_Forwarded_For="203.0.113.77") for _ in range(90)]
+        voll = [a for a in antworten if a[0] == 429]
+        self.assertTrue(voll)
+        self.assertEqual((voll[0][1].get_content_type(), voll[0][1]["Retry-After"], json.loads(voll[0][2])["error"]["code"]), ("application/json", "10", "rate_limited"))
+        self.assertNotIn("xyzzy<b>", ruf("/api/v1/package?item=xyzzy%3Cb%3E")[2])
         self.assertEqual(ruf("/.well-known/search")[0], 400)
         self.assertNotIn("<script", ruf("/.well-known/search?q=%3Cscript%3E")[2])
 
