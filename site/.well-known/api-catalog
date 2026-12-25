@@ -1,6 +1,17 @@
 {
  "linkset": [
   {
+   "anchor": "https://deltatree.de/.well-known/api-catalog",
+   "item": [
+    {
+     "href": "https://deltatree.de/mcp"
+    },
+    {
+     "href": "https://deltatree.de/a2a"
+    }
+   ]
+  },
+  {
    "anchor": "https://deltatree.de/mcp",
    "service-desc": [
     {

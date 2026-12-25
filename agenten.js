@@ -1,7 +1,7 @@
 // Auskunft für KI-Agenten, direkt im Webserver (njs): Suche, MCP, A2A und anonyme Anmeldung.
 // Spec: dtadmin, docs/specs/agenten-bereitschaft/SPEC.md. Liest nur site/assets/agenten.json (öffentlicher Inhalt).
 // Gespeichert wird nur im Arbeitsspeicher (Zone „agenten“, höchstens 24 Stunden): Fingerabdrücke der Zugänge und Merkzettel
-// aus Paketnamen, Mengen und Summe. Nie der Wortlaut einer Frage, nie ein Zugang im Klartext.
+// aus Paketnamen und Mengen. Nie der Wortlaut einer Frage, nie ein Zugang im Klartext.
 import cr from 'crypto';
 import fs from 'fs';
 
@@ -46,8 +46,18 @@ function euro(n) {
 
 // ---- Auskunft: eine Umsetzung für Suche, MCP, WebMCP und A2A ----
 
+// Die Seiten sind deutsch; KI-Helfer suchen oft englisch.
+const ENGLISCH = {
+    about: 'ueber-uns', company: 'ueber-uns', contact: 'kontakt', support: 'kontakt', help: 'kontakt', pricing: 'preise', price: 'preis',
+    prices: 'preise', cost: 'preis', privacy: 'datenschutz', imprint: 'impressum', legal: 'impressum', terms: 'agb',
+    database: 'datenbank', databases: 'datenbank', security: 'sicherheit', customers: 'kunden', developers: 'entwickler',
+    agents: 'ki-agenten', idea: 'idee', deploy: 'ausrollen', email: 'e-mail', cancel: 'kündig', withdrawal: 'widerruf',
+};
+
 function worte(t) {
-    return t.toLowerCase().split(/[^a-z0-9äöüß.]+/).filter((w) => w.length > 1).slice(0, 12);
+    const w = t.toLowerCase().split(/[^a-z0-9äöüß.]+/).filter((x) => x.length > 1).slice(0, 12);
+    w.slice().forEach((x) => { if (Object.prototype.hasOwnProperty.call(ENGLISCH, x) && w.indexOf(ENGLISCH[x]) < 0) w.push(ENGLISCH[x]); });
+    return w;
 }
 
 function ausschnitt(text, ab) {
@@ -67,6 +77,7 @@ function suche(frage) {
         w.forEach((x) => {
             const i = text.indexOf(x);
             if (titel.indexOf(x) >= 0) punkte += 6;
+            if (s.path === '/' + x + '/') punkte += 6;
             if (kurz.indexOf(x) >= 0) punkte += 3;
             if (i >= 0) {
                 punkte += 1 + Math.min(text.split(x).length - 1, 5) / 5;
@@ -83,8 +94,8 @@ function suche(frage) {
 }
 
 function suche_md(t) {
-    if (!t.length) return `# Suchergebnisse\n\nNichts gefunden. Alle Seiten: ${SITE}/llms.txt\n`;
-    return '# Suchergebnisse\n\n' + t.map((x) => `- [${x.title}](${x.url}) — ${x.excerpt.replace(/[\[\]]/g, '')}`).join('\n') + '\n';
+    if (!t.length) return `# Suchergebnisse (Search results)\n\nNichts gefunden. Alle Seiten: ${SITE}/llms.txt\n`;
+    return '# Suchergebnisse (Search results)\n\n' + t.map((x) => `- [${x.title}](${x.url}) — ${x.excerpt.replace(/[\[\]]/g, '')}`).join('\n') + '\n';
 }
 
 function preise(art) {

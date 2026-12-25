@@ -15,6 +15,12 @@
   "type": "streamable-http",
   "endpoint": "/mcp"
  },
+ "icons": [
+  {
+   "src": "https://deltatree.de/apple-touch-icon.png",
+   "mimeType": "image/png"
+  }
+ ],
  "remotes": [
   {
    "type": "streamable-http",

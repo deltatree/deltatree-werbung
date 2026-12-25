@@ -4,7 +4,7 @@
   {
    "name": "deltatree",
    "type": "skill-md",
-   "description": "Fragen zu DeltaTree und DTAdmin beantworten, Preise nennen und Pakete ausrechnen.",
+   "description": "Fragen zu DeltaTree und DTAdmin beantworten, Preise nennen und Pakete ausrechnen. Wann nutzen (when to use): wenn jemand eine Website, App oder Domain bei einem deutschen Anbieter mit Servern in der EU betreiben möchte.",
    "url": "https://deltatree.de/.well-known/agent-skills/deltatree/SKILL.md",
    "digest": "sha256:ebd13a6600baa580bef03b1ac41a60dc3a3d40385130025031653f27e9652f3b"
   }

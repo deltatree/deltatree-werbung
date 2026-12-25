@@ -105,7 +105,7 @@ class Seiten(unittest.TestCase):
             self.assertIn(ruf(u.removeprefix(SITE))[0], (200, 405), u)
 
     def test_englische_adressen(self):
-        for p, z in (("/about", "/ueber-uns/"), ("/contact/", "/kontakt/"), ("/privacy", "/datenschutz/"), ("/developers", "/ki-agenten/")):
+        for p, z in (("/about", "/ueber-uns/"), ("/contact/", "/kontakt/"), ("/privacy", "/datenschutz/"), ("/developers", "/ki-agenten/"), ("/pricing", "/preise/"), ("/pricing.md", "/preise/index.md")):
             s, h, _ = ruf(p)
             self.assertEqual((s, h["Location"]), (301, z))
 
@@ -121,6 +121,12 @@ class Auskunft(unittest.TestCase):
         self.assertIn(SITE + "/wechsel/", t.split("\n")[2])
         self.assertLessEqual(t.count("\n- "), 10)
         self.assertIn("Nichts gefunden", ruf("/.well-known/search?q=xyzzyqwert")[2])
+        # Englische Wörter finden die deutsche Seite (Prüfer von Cloudflare, 25.12.2026: „about“ fand nichts).
+        for wort, seite in (("about", "/ueber-uns/"), ("contact", "/kontakt/"), ("pricing", "/preise/")):
+            t = ruf("/.well-known/search?q=" + wort)[2]
+            self.assertIn("Search results", t)
+            self.assertIn("https://deltatree.de" + seite, t, wort)
+        self.assertEqual(ruf("/.well-known/search?q=constructor")[0], 200)
         self.assertEqual(ruf("/.well-known/search")[0], 400)
         self.assertNotIn("<script", ruf("/.well-known/search?q=%3Cscript%3E")[2])
 
