@@ -1,7 +1,7 @@
 // Auskunft für KI-Agenten, direkt im Webserver (njs): Suche, MCP, A2A und anonyme Anmeldung.
 // Spec: dtadmin, docs/specs/agenten-bereitschaft/SPEC.md. Liest nur site/assets/agenten.json (öffentlicher Inhalt).
 // Gespeichert wird nur im Arbeitsspeicher (Zone „agenten“, höchstens 24 Stunden): Fingerabdrücke der Zugänge und Merkzettel
-// aus Paketnamen, Mengen und Summe. Nie der Wortlaut einer Frage, nie ein Zugang im Klartext.
+// aus Paketnamen und Mengen. Nie der Wortlaut einer Frage, nie ein Zugang im Klartext.
 import cr from 'crypto';
 import fs from 'fs';
 
@@ -48,7 +48,7 @@ function euro(n) {
 
 // Die Seiten sind deutsch; KI-Helfer suchen oft englisch.
 const ENGLISCH = {
-    about: 'ueber-uns', company: 'ueber-uns', contact: 'kontakt', support: 'hilfe', help: 'hilfe', pricing: 'preise', price: 'preis',
+    about: 'ueber-uns', company: 'ueber-uns', contact: 'kontakt', support: 'kontakt', help: 'kontakt', pricing: 'preise', price: 'preis',
     prices: 'preise', cost: 'preis', privacy: 'datenschutz', imprint: 'impressum', legal: 'impressum', terms: 'agb',
     database: 'datenbank', databases: 'datenbank', security: 'sicherheit', customers: 'kunden', developers: 'entwickler',
     agents: 'ki-agenten', idea: 'idee', deploy: 'ausrollen', email: 'e-mail', cancel: 'kündig', withdrawal: 'widerruf',

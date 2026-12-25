@@ -31,12 +31,12 @@ Rechte: `tasks:read` (Merkzettel lesen) und `tasks:write` (anlegen und abbrechen
 
 ## Was gespeichert wird
 
-Nur Paketnamen, Mengen und Zeitpunkt. Deine Fragen werden nicht gespeichert. Schicke keine Angaben über Personen.
+Nur Paketnamen, Mengen, Zeitpunkt, der Stand (offen oder abgebrochen) und zufällige Kennungen deiner Anmeldung. Deine Fragen werden nicht gespeichert. Schicke keine Angaben über Personen.
 Alles liegt nur im Arbeitsspeicher und verschwindet nach höchstens 24 Stunden, bei einem Neustart sofort.
 
 ## Fehler (Errors) und Grenzen
 
-- `400`: Anfrage unvollständig oder Anmeldung abgelaufen. Beginne wieder bei Schritt 1.
+- `400`: Anfrage unvollständig oder Anmeldung abgelaufen. Hole mit Schritt 2 einen neuen Zugang; klappt das nicht, beginne bei Schritt 1.
 - `401`: Zugang fehlt oder ist abgelaufen. Hole mit Schritt 2 einen neuen.
 
 Zu viele Anfragen beantwortet der Server mit `429` und `Retry-After`. Je Anmeldung gibt es höchstens 20 Merkzettel und fünf gültige Zugänge; der älteste weicht.
