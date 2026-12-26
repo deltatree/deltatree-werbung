@@ -54,7 +54,7 @@ Gut zu wissen
 ## Eure Bilder bleiben bei euch.
 
 - **Bilder:** Zeichnungen und Fotos bleiben auf euren Geräten und in eurem WLAN. Das Erkennen läuft auf dem iPhone. Ihr braucht kein Konto.
-- **Kosten:** Alle Funktionen sind kostenlos. Erwachsene sehen ab und zu eine Anzeige. „Werbefrei für immer“ ist ein einmaliger Kauf, kein Abo. Spielt jemand mit Freischaltung mit, ist die ganze Runde werbefrei.
+- **Kosten:** Kostenlos spielt ihr auf der Wiese, mit zwei Figuren gleichzeitig. „Alles freischalten“ öffnet alle elf Welten, eigene Fotos als Welt und bis zu zehn Figuren. Das ist ein einmaliger Kauf, kein Abo. Er gilt für die ganze Runde. Ihr findet ihn auf der Startseite der App unter „Für Erwachsene“. Den Kauf wickelt Apple ab. Eine Erstattung beantragt ihr bei Apple unter [reportaproblem.apple.com](https://reportaproblem.apple.com).
 - **Geräte:** Jeder Mitspieler braucht ein iPhone oder iPad mit der App. Alle Geräte müssen im selben WLAN sein.
 - **Apple Intelligence:** Freie Sätze und das beste Erkennen brauchen Apple Intelligence. Ohne sie rät die App nach der Form und versteht einfache Sätze.
 

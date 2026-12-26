@@ -1,6 +1,6 @@
 ---
 title: "Datenschutzerklärung für Kritzelwelt · DeltaTree"
-description: "Was Kritzelwelt auf dem Gerät speichert, wann Google Daten für Werbung erhält und welche Rechte ihr habt."
+description: "Was Kritzelwelt auf dem Gerät speichert, was im WLAN bleibt und welche Rechte ihr habt."
 url: https://deltatree.de/apps/kritzelwelt/datenschutz/
 lang: de
 agent:
@@ -15,8 +15,7 @@ agent:
 
 - Zeichnungen und Fotos bleiben auf euren Geräten und in eurem WLAN.
 - Es gibt kein Konto. Die App schickt uns keine Daten. Nur wenn ihr uns schreibt, erhalten wir eure Nachricht.
-- Nur die kostenlose Fassung zeigt Werbung, und nur Personen, die sich als erwachsen angeben. Dafür erhält Google Daten.
-- Wer freischaltet, sieht keine Werbung mehr.
+- Die App zeigt keine Werbung und enthält keine Auswertung durch andere Firmen.
 
 ## Wer verantwortlich ist
 
@@ -31,38 +30,24 @@ E-Mail: [info@deltatree.de](mailto:info@deltatree.de)
 | --- | --- | --- |
 | Zeichnungen, Fotos, Namen der Figuren und Welten | Damit ihr weiterspielen könnt | Bis ihr sie oder die App löscht |
 | Name, Adresse und Zugangscode bekannter großer Bilder | Damit das Verbinden schneller geht | Bis ihr den Eintrag oder die App löscht |
-| „Erwachsen“ oder „nicht erwachsen“ | Damit Kinder keine Werbung sehen | Bis ihr die App löscht |
 
-Das Geburtsjahr speichern wir nicht. Sichert ihr euer Gerät bei Apple, können diese Daten Teil eurer Sicherung sein.
+Die App speichert diese Angaben auf eurem Gerät, weil sie für ihre Funktionen nötig sind (§ 25 Abs. 2 Nr. 2 TDDDG). Sichert ihr euer Gerät bei Apple, können diese Daten Teil eurer Sicherung sein.
 
 ## Kamera
 
 Die Kamera nimmt nur auf, wenn ihr eine Zeichnung fotografiert oder den Code scannt. Das Erkennen und Freistellen läuft auf dem Gerät.
 
+Fotografiert möglichst nur die Zeichnung. Sind Personen mit im Bild, bleibt auch das nur auf euren Geräten und in eurem WLAN. Die Figur erscheint am großen Bild für alle in der Runde.
+
 ## Euer WLAN
 
 Das iPhone schickt Figuren, ihre Namen, Welten und Steuerbefehle an das große Bild. Diese Übertragung ist nicht verschlüsselt. Nutzt die App darum nur in einem WLAN, dem ihr vertraut. Figuren am großen Bild verschwinden, wenn die App dort endet.
 
-## Werbung von Google
-
-Anbieter ist Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland. Der Dienst heißt AdMob.
-
-Er startet erst, wenn alles davon zutrifft: Die Person hat sich als erwachsen angegeben. Niemand in der Runde hat freigeschaltet. Ein Auftritt ist zu Ende. Zuerst erscheint, wo nötig, Googles Frage nach der Einwilligung.
-
-Google kann dabei laut eigener Angabe erheben:
-
-- die Internet-Adresse des Geräts und daraus den ungefähren Ort
-- Kennungen des Geräts oder der App
-- wie ihr mit Anzeigen und App umgeht, etwa Tippen und Starten
-- Absturzberichte und Angaben zur Geschwindigkeit
-
-Wir fordern nur Anzeigen an, die nicht auf die Person zugeschnitten sind. Die Werbe-Kennung von Apple fragen wir nicht ab. Zeichnungen und Fotos erhält Google nicht.
-
-Rechtsgrundlage ist eure Einwilligung (Art. 6 Abs. 1 lit. a DSGVO, § 25 Abs. 1 TDDDG). Ihr könnt sie jederzeit ändern: auf der Startseite unter „Datenschutz bei Anzeigen“. Google kann Daten auch in den USA verarbeiten. Mehr dazu: [https://policies.google.com/privacy](https://policies.google.com/privacy)
-
 ## Kauf
 
-Den Kauf wickelt Apple ab. Wir erfahren weder Namen noch Zahlungsdaten. Die App fragt Apple nur, ob freigeschaltet ist. Das iPhone meldet dem großen Bild im WLAN, dass die Runde werbefrei ist.
+Vertrieb und Kauf wickelt Apple in eigener Verantwortung ab (Apple Distribution International Ltd., Hollyhill Industrial Estate, Hollyhill, Cork, Irland). Wir erfahren weder Namen noch Zahlungsdaten. Die App fragt Apple nur, ob freigeschaltet ist. Das iPhone meldet dem großen Bild im WLAN, dass die Runde freigeschaltet ist.
+
+Habt ihr auf eurem Gerät erlaubt, Analysedaten mit Entwicklern zu teilen, erhalten wir von Apple zusammengefasste Nutzungs- und Absturzdaten. Daraus können wir euch nicht erkennen.
 
 ## Kontakt
 
@@ -70,12 +55,12 @@ Schreibt ihr uns eine E-Mail, erhalten wir eure Adresse und den Inhalt. Wir nutz
 
 ## Kinder
 
-Wer sich als minderjährig angibt, sieht keine Werbung. Für diese Person startet der Werbedienst nicht. Vor dem Kauf steht eine Aufgabe für Erwachsene.
+Die App fragt weder Namen noch Alter ab. Vor dem Kauf und vor Links ins Internet steht eine Aufgabe für Erwachsene.
 
 ## Eure Rechte
 
-Ihr könnt Auskunft, Berichtigung, Löschung, Einschränkung und Übertragung eurer Daten verlangen und der Verarbeitung widersprechen. Eine Einwilligung könnt ihr für die Zukunft widerrufen. Zeichnungen löscht ihr direkt in der App, denn wir haben sie nicht. Für E-Mails an uns genügt eine Nachricht. Ihr könnt euch bei einer Datenschutzbehörde beschweren, zum Beispiel bei der eures Wohnorts.
+Ihr könnt Auskunft, Berichtigung, Löschung, Einschränkung und Übertragung eurer Daten verlangen und der Verarbeitung widersprechen. Zeichnungen löscht ihr direkt in der App, denn wir haben sie nicht. Für E-Mails an uns genügt eine Nachricht. Ihr könnt euch bei einer Datenschutzbehörde beschweren, zum Beispiel bei der eures Wohnorts. Zuständig für uns ist der Landesbeauftragte für den Datenschutz und die Informationsfreiheit Baden-Württemberg, Lautenschlagerstraße 20, 70173 Stuttgart.
 
 ## Änderungen
 
-Ändert sich die App, passen wir diesen Text an. Stand: 25.12.2026
+Ändert sich die App, passen wir diesen Text an. Stand: 26.12.2026
