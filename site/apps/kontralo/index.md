@@ -15,6 +15,8 @@ agent:
 
 Kontralo führt dich durch kurze Übungen für Beckenboden, Atem und Muskelentspannung. Du drückst den Bildschirm, solange du anspannst, und lässt los, wenn du entspannst. Bald für iPhone und Apple Watch.
 
+![Atemtraining in Kontralo: Eine Rakete steigt, solange du beim Einatmen drückst](https://deltatree.de/assets/apps/kontralo-training.webp)
+
 ## Neun Bereiche, ein Prinzip
 
 - **Beckenboden Mann:** spüren, halten, bewusst lösen
@@ -27,12 +29,22 @@ Kontralo führt dich durch kurze Übungen für Beckenboden, Atem und Muskelentsp
 - **Kiefer:** Übungen zum bewussten Lockerlassen
 - **Reset:** 90 Sekunden Pause zwischendurch
 
+![Liste der Trainingsbereiche in Kontralo](https://deltatree.de/assets/apps/kontralo-bereiche.webp)
+
 ## So fühlt sich Training an
 
 - Animierte Welten reagieren auf deinen Druck. Drei sind sofort dabei, weitere schaltest du durch Training frei.
 - Stimme und Vibration führen dich.
 - Programme über mehrere Wochen zeigen dir, was heute dran ist.
 - Nach dem Training siehst du, wie gut dein Loslassen zum Takt passte.
+
+![Startseite von Kontralo mit Trainingsknopf und Atemprogrammen](https://deltatree.de/assets/apps/kontralo-start.webp)
+
+![Programm Stress-Detox: Tag 1 von 21 mit der heutigen Einheit](https://deltatree.de/assets/apps/kontralo-programm.webp)
+
+![Atemtraining auf der Apple Watch](https://deltatree.de/assets/apps/kontralo-uhr.webp)
+
+Auch auf der Apple Watch
 
 ## Diskret
 
