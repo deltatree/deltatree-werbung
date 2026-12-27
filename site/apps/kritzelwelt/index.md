@@ -41,10 +41,10 @@ Lenkt eure Figur. Alle kommen nacheinander dran.
 
 Das steckt drin
 
-## Elf Welten und eure eigenen.
+## Zwölf Welten und eure eigenen.
 
 - Aus der Zeichnung wird ein runder Körper, der sich bewegt.
-- Elf Welten, vom Wald bis zum Weltraum.
+- Zwölf Welten, vom Wald bis zur Urzeit.
 - Macht aus einem eigenen Foto eine Welt.
 - Sagt euren Figuren, was sie tun sollen: „Der Hund soll sich hinlegen.“
 - Tag, Abend oder Nacht: Gestaltet Licht und Boden selbst.
@@ -54,7 +54,7 @@ Gut zu wissen
 ## Eure Bilder bleiben bei euch.
 
 - **Bilder:** Zeichnungen und Fotos bleiben auf euren Geräten und in eurem WLAN. Das Erkennen läuft auf dem iPhone. Ihr braucht kein Konto.
-- **Kosten:** Kostenlos spielt ihr auf der Wiese, mit zwei Figuren gleichzeitig. „Alles freischalten“ öffnet alle elf Welten, eigene Fotos als Welt und bis zu zehn Figuren. Das ist ein einmaliger Kauf, kein Abo. Er gilt für die ganze Runde. Ihr findet ihn auf der Startseite der App unter „Für Erwachsene“. Den Kauf wickelt Apple ab. Eine Erstattung beantragt ihr bei Apple unter [reportaproblem.apple.com](https://reportaproblem.apple.com).
+- **Kosten:** Kostenlos spielt ihr auf der Wiese, mit zwei Figuren gleichzeitig. „Alles freischalten“ öffnet alle zwölf Welten, eigene Fotos als Welt und bis zu 30 Figuren. Das ist ein einmaliger Kauf, kein Abo. Er gilt für die ganze Runde. Ihr findet ihn auf der Startseite der App unter „Für Erwachsene“. Den Kauf wickelt Apple ab. Eine Erstattung beantragt ihr bei Apple unter [reportaproblem.apple.com](https://reportaproblem.apple.com).
 - **Geräte:** Jeder Mitspieler braucht ein iPhone oder iPad mit der App. Alle Geräte müssen im selben WLAN sein.
 - **Apple Intelligence:** Freie Sätze und das beste Erkennen brauchen Apple Intelligence. Ohne sie rät die App nach der Form und versteht einfache Sätze.
 
