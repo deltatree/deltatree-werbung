@@ -1,6 +1,6 @@
 ---
 title: "Apps von DeltaTree"
-description: "Alle Apps von DeltaTree an einem Ort, mit Vorstellung, Hilfe und Datenschutz: Kritzelwelt für lebendige Zeichnungen und Kontralo für Übungen zum Anspannen und Loslassen."
+description: "Alle Apps von DeltaTree an einem Ort, mit Vorstellung, Hilfe und Datenschutz: Kritzelwelt für lebendige Zeichnungen, Kontralo für Übungen zum Anspannen und Loslassen, Zuverlieb für kleine Ideen für deine Lieben."
 url: https://deltatree.de/apps/
 lang: de
 agent:
@@ -35,4 +35,14 @@ Anspannen. Halten. Loslassen. Kurze Übungen für Beckenboden, Atem und Muskelen
 
 Kontralo ansehen →
 
-](https://deltatree.de/apps/kontralo/)
+](https://deltatree.de/apps/kontralo/) [![Symbol der App Zuverlieb](https://deltatree.de/assets/apps/zuverlieb.webp)
+
+iPhone
+
+## Zuverlieb
+
+Denk an die, die du liebst. Jeden Tag eine kleine Sache für einen Menschen, der dir wichtig ist.
+
+Zuverlieb ansehen →
+
+](https://deltatree.de/apps/zuverlieb/)
