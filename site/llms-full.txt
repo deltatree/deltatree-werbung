@@ -387,12 +387,12 @@ Kontralo führt dich durch kurze Übungen für Beckenboden, Atem und Muskelentsp
 
 - Animierte Welten reagieren auf deinen Druck. Drei sind sofort dabei, weitere schaltest du durch Training frei.
 - Stimme und Vibration führen dich.
-- Programme über mehrere Wochen zeigen dir, was heute dran ist.
+- Trainingspläne über mehrere Wochen zeigen dir, was heute dran ist.
 - Nach dem Training siehst du, wie gut dein Loslassen zum Takt passte.
 
 ![Startseite von Kontralo mit Trainingsknopf und Atemprogrammen](https://deltatree.de/assets/apps/kontralo-start.webp)
 
-![Programm Stress-Detox: Tag 1 von 21 mit der heutigen Einheit](https://deltatree.de/assets/apps/kontralo-programm.webp)
+![Trainingsplan Stress-Detox: Tag 1 von 21 mit der heutigen Einheit](https://deltatree.de/assets/apps/kontralo-programm.webp)
 
 ![Atemtraining auf der Apple Watch](https://deltatree.de/assets/apps/kontralo-uhr.webp)
 
