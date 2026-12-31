@@ -55,7 +55,7 @@ Erinnerungen plant dein iPhone selbst, ohne unseren oder einen fremden Server. D
 
 ## Werbung von Google
 
-Anbieter ist Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland. Der Dienst heißt AdMob. Er läuft nur ohne Kontralo Pro. Zuerst erscheint, wo nötig, Googles Frage nach der Einwilligung.
+Anbieter ist Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland. Der Dienst heißt AdMob. Er läuft nur ohne Kontralo Pro. Zuerst erscheint, wo nötig, Googles Frage nach der Einwilligung. Danach kommt Apples Frage, ob Kontralo deine Aktivitäten in Apps und auf Websites anderer Unternehmen erfassen darf. Lehnst du bei Google ab, stellt die App Apples Frage nicht.
 
 Google kann laut eigener Angabe erheben:
 
@@ -64,11 +64,13 @@ Google kann laut eigener Angabe erheben:
 - wie du mit Anzeigen und App umgehst, etwa Tippen und Starten
 - Absturzberichte und Angaben zur Geschwindigkeit
 
-Wir fordern nur Anzeigen an, die nicht auf dich zugeschnitten sind. Apples Werbe-Kennung fragen wir nicht ab. Google erhält von uns nicht, was oder wie du trainierst.
+Wir fordern nur Anzeigen an, die nicht auf dich zugeschnitten sind. Google erhält von uns nicht, was oder wie du trainierst.
+
+**Apples Werbe-Kennung:** Google und seine Werbepartner erhalten sie nur, wenn du Apples Frage erlaubst. Sie können damit Anzeigen messen und begrenzen, wie oft du sie siehst. Lehnst du ab, fordern wir nur eingeschränkte Anzeigen an. Du änderst die Wahl in den iPhone-Einstellungen unter „Datenschutz & Sicherheit“ und „Tracking“.
 
 Wenn du zustimmst: Rechtsgrundlage ist deine Einwilligung (Art. 6 Abs. 1 lit. a DSGVO, § 25 Abs. 1 TDDDG).
 
-Wenn du ablehnst: Die kostenlose Fassung bleibt mit allen Funktionen nutzbar. Google kann dann noch eingeschränkte Anzeigen zeigen. Laut Google nutzen sie keine persönlichen Daten, um Anzeigen auszuwählen, und keine Kennung auf deinem Gerät für Funktionen wie Wiedererkennung. Google verwendet aber weiter deine Internet-Adresse, um die Anzeige zu übertragen, und kann Daten auf dem Gerät speichern, um Betrug und Fehlklicks zu erkennen. Rechtsgrundlage ist unser berechtigtes Interesse, die kostenlose Fassung zu bezahlen und Betrug zu verhindern (Art. 6 Abs. 1 lit. f DSGVO). Du kannst dem widersprechen: [info@deltatree.de](mailto:info@deltatree.de).
+Wenn du bei Google oder Apple ablehnst: Die kostenlose Fassung bleibt mit allen Funktionen nutzbar. Google kann dann noch eingeschränkte Anzeigen zeigen. Laut Google nutzen sie keine persönlichen Daten, um Anzeigen auszuwählen, und keine Kennung auf deinem Gerät für Funktionen wie Wiedererkennung. Google verwendet aber weiter deine Internet-Adresse, um die Anzeige zu übertragen, und kann Daten auf dem Gerät speichern, um Betrug und Fehlklicks zu erkennen. Rechtsgrundlage ist unser berechtigtes Interesse, die kostenlose Fassung zu bezahlen und Betrug zu verhindern (Art. 6 Abs. 1 lit. f DSGVO). Du kannst dem widersprechen: [info@deltatree.de](mailto:info@deltatree.de).
 
 Ganz ohne Werbung läuft Kontralo mit Kontralo Pro.
 
@@ -96,4 +98,4 @@ Du kannst Auskunft, Berichtigung, Löschung, Einschränkung und Übertragung dei
 
 ## Änderungen
 
-Ändert sich die App, passen wir diesen Text an. Stand: 26.12.2026
+Ändert sich die App, passen wir diesen Text an. Stand: 31.12.2026
