@@ -62,6 +62,11 @@ class Seiten(unittest.TestCase):
         for pfad in [u.removeprefix(SITE) for u in re.findall(r"<loc>([^<]+)", ruf("/sitemap.xml")[2])]:
             with self.subTest(pfad):
                 s, h, t = ruf(pfad, Accept="text/markdown")
+                if re.match(r"/apps/kritzelwelt/[a-z]{2}(-\w+)?/", pfad):
+                    # Sprachseiten gibt es nur als HTML; KI-Agenten bekommen die deutsche Fassung.
+                    self.assertEqual((s, h["Content-Type"]), (200, "text/html; charset=utf-8"))
+                    self.assertIn("<h1", t)
+                    continue
                 self.assertEqual((s, h["Content-Type"], h["Vary"]), (200, "text/markdown; charset=utf-8", "Accept"))
                 self.assertGreater(len(t), 200)
                 self.assertNotRegex(t, r"</?(div|span|p|a|svg)\b")
