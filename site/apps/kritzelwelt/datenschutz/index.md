@@ -55,12 +55,70 @@ Schreibt ihr uns eine E-Mail, erhalten wir eure Adresse und den Inhalt. Wir nutz
 
 ## Kinder
 
-Die App fragt weder Namen noch Alter ab. Vor dem Kauf und vor Links ins Internet steht eine Aufgabe für Erwachsene.
+Ihr müsst in der App weder euren Namen noch euer Alter eingeben. Wir erheben über die App keine personenbezogenen Daten, auch nicht von Kindern. Vor dem Kauf und vor Links ins Internet steht eine Aufgabe für Erwachsene.
+
+Kinder sollen uns nicht selbst schreiben. Bitte lasst das Eltern oder andere Sorgeberechtigte tun. Erkennen wir, dass ein Kind geschrieben hat, antworten wir höchstens einmal und löschen die Nachricht danach sofort.
+
+## Altersstufe
+
+In manchen Regionen verlangt das Gesetz, dass Apps eine Altersstufe abfragen, zum Beispiel in Teilen der USA. Nur dort fragt die App Apples System danach. Sie erhält eine Altersspanne, kein Geburtsdatum. Die App speichert diese Angabe nicht und gibt sie nicht weiter. Wir erhalten sie nicht. Alle können die App gleich nutzen.
 
 ## Eure Rechte
 
 Ihr könnt Auskunft, Berichtigung, Löschung, Einschränkung und Übertragung eurer Daten verlangen und der Verarbeitung widersprechen. Zeichnungen löscht ihr direkt in der App, denn wir haben sie nicht. Für E-Mails an uns genügt eine Nachricht. Ihr könnt euch bei einer Datenschutzbehörde beschweren, zum Beispiel bei der eures Wohnorts. Zuständig für uns ist der Landesbeauftragte für den Datenschutz und die Informationsfreiheit Baden-Württemberg, Lautenschlagerstraße 20, 70173 Stuttgart.
 
+## Andere Länder
+
+Diese Erklärung gilt in allen Ländern, in denen es die App gibt. Hat euer Land strengere Datenschutzregeln, gelten eure Rechte daraus zusätzlich. Wir verkaufen keine personenbezogenen Daten und geben keine für Werbung weiter.
+
 ## Änderungen
 
-Ändert sich die App, passen wir diesen Text an. Stand: 26.12.2026
+Ändert sich die App, passen wir diesen Text an. Stand: 01.01.2027
+
+Sprache: Deutsch
+
+- [Bahasa Indonesia](https://deltatree.de/apps/kritzelwelt/id/datenschutz/)
+- [Bahasa Melayu](https://deltatree.de/apps/kritzelwelt/ms/datenschutz/)
+- [Català](https://deltatree.de/apps/kritzelwelt/ca/datenschutz/)
+- [Dansk](https://deltatree.de/apps/kritzelwelt/da/datenschutz/)
+- [Deutsch](https://deltatree.de/apps/kritzelwelt/datenschutz/)
+- [English](https://deltatree.de/apps/kritzelwelt/en/datenschutz/)
+- [Español](https://deltatree.de/apps/kritzelwelt/es/datenschutz/)
+- [Français](https://deltatree.de/apps/kritzelwelt/fr/datenschutz/)
+- [Hrvatski](https://deltatree.de/apps/kritzelwelt/hr/datenschutz/)
+- [Italiano](https://deltatree.de/apps/kritzelwelt/it/datenschutz/)
+- [Magyar](https://deltatree.de/apps/kritzelwelt/hu/datenschutz/)
+- [Nederlands](https://deltatree.de/apps/kritzelwelt/nl/datenschutz/)
+- [Norsk bokmål](https://deltatree.de/apps/kritzelwelt/nb/datenschutz/)
+- [Polski](https://deltatree.de/apps/kritzelwelt/pl/datenschutz/)
+- [Português (Brasil)](https://deltatree.de/apps/kritzelwelt/pt-BR/datenschutz/)
+- [Português (Portugal)](https://deltatree.de/apps/kritzelwelt/pt-PT/datenschutz/)
+- [Română](https://deltatree.de/apps/kritzelwelt/ro/datenschutz/)
+- [Slovenčina](https://deltatree.de/apps/kritzelwelt/sk/datenschutz/)
+- [Slovenščina](https://deltatree.de/apps/kritzelwelt/sl/datenschutz/)
+- [Suomi](https://deltatree.de/apps/kritzelwelt/fi/datenschutz/)
+- [Svenska](https://deltatree.de/apps/kritzelwelt/sv/datenschutz/)
+- [Tiếng Việt](https://deltatree.de/apps/kritzelwelt/vi/datenschutz/)
+- [Türkçe](https://deltatree.de/apps/kritzelwelt/tr/datenschutz/)
+- [Čeština](https://deltatree.de/apps/kritzelwelt/cs/datenschutz/)
+- [Ελληνικά](https://deltatree.de/apps/kritzelwelt/el/datenschutz/)
+- [Русский](https://deltatree.de/apps/kritzelwelt/ru/datenschutz/)
+- [Українська](https://deltatree.de/apps/kritzelwelt/uk/datenschutz/)
+- [עברית](https://deltatree.de/apps/kritzelwelt/he/datenschutz/)
+- [اردو](https://deltatree.de/apps/kritzelwelt/ur/datenschutz/)
+- [العربية](https://deltatree.de/apps/kritzelwelt/ar/datenschutz/)
+- [मराठी](https://deltatree.de/apps/kritzelwelt/mr/datenschutz/)
+- [हिन्दी](https://deltatree.de/apps/kritzelwelt/hi/datenschutz/)
+- [বাংলা](https://deltatree.de/apps/kritzelwelt/bn/datenschutz/)
+- [ਪੰਜਾਬੀ](https://deltatree.de/apps/kritzelwelt/pa/datenschutz/)
+- [ગુજરાતી](https://deltatree.de/apps/kritzelwelt/gu/datenschutz/)
+- [ଓଡ଼ିଆ](https://deltatree.de/apps/kritzelwelt/or/datenschutz/)
+- [தமிழ்](https://deltatree.de/apps/kritzelwelt/ta/datenschutz/)
+- [తెలుగు](https://deltatree.de/apps/kritzelwelt/te/datenschutz/)
+- [ಕನ್ನಡ](https://deltatree.de/apps/kritzelwelt/kn/datenschutz/)
+- [മലയാളം](https://deltatree.de/apps/kritzelwelt/ml/datenschutz/)
+- [ไทย](https://deltatree.de/apps/kritzelwelt/th/datenschutz/)
+- [日本語](https://deltatree.de/apps/kritzelwelt/ja/datenschutz/)
+- [简体中文](https://deltatree.de/apps/kritzelwelt/zh-Hans/datenschutz/)
+- [繁體中文](https://deltatree.de/apps/kritzelwelt/zh-Hant/datenschutz/)
+- [한국어](https://deltatree.de/apps/kritzelwelt/ko/datenschutz/)

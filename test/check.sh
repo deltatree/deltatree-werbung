@@ -193,7 +193,13 @@ rm -f "$V"
 # 22–25: SEO und KI-Auffindbarkeit, an JEDER Seite (Vorbild LYS)
 B="http://127.0.0.1:$PORT"
 # 27.11.2026: AVV 1.0 mit Anlagen 1–4 (Marketing fce6369, AVV_SEITEN=1).
-for pfad in / /entwickler/ /plattform/ /website-mit-ki/ /website-mit-ki/website/ /website-mit-ki/visitenkarte/ /idee/ /preise/ /wechsel/ /impressum/ /agb/ /datenschutz/ /auftragsverarbeitung/ /auftragsverarbeitung/anlage-1/ /auftragsverarbeitung/anlage-2/ /auftragsverarbeitung/anlage-3/ /auftragsverarbeitung/anlage-4/ /widerruf/ /backups/ /ueber-uns/ /kontakt/ /ki-agenten/ /apps/ /apps/kritzelwelt/ /apps/kritzelwelt/datenschutz/ /apps/kritzelwelt/hilfe/ /apps/kontralo/ /apps/kontralo/datenschutz/ /apps/kontralo/hilfe/ /apps/zuverlieb/ /apps/zuverlieb/datenschutz/ /apps/zuverlieb/hilfe/ /visit; do
+# 01.01.2027: Kritzelwelt in 44 weiteren Sprachen, je drei Seiten.
+KW=""; for s in ar bn ca cs da el en es fi fr gu he hi hr hu id it ja kn ko ml mr ms nb nl or pa pl pt-BR pt-PT ro ru sk sl sv ta te th tr uk ur vi zh-Hans zh-Hant; do
+  KW="$KW /apps/kritzelwelt/$s/ /apps/kritzelwelt/$s/hilfe/ /apps/kritzelwelt/$s/datenschutz/"
+done
+for pfad in / /entwickler/ /plattform/ /website-mit-ki/ /website-mit-ki/website/ /website-mit-ki/visitenkarte/ /idee/ /preise/ /wechsel/ /impressum/ /agb/ /datenschutz/ /auftragsverarbeitung/ /auftragsverarbeitung/anlage-1/ /auftragsverarbeitung/anlage-2/ /auftragsverarbeitung/anlage-3/ /auftragsverarbeitung/anlage-4/ /widerruf/ /backups/ /ueber-uns/ /kontakt/ /ki-agenten/ /apps/ /apps/kritzelwelt/ /apps/kritzelwelt/datenschutz/ /apps/kritzelwelt/hilfe/ /apps/kontralo/ /apps/kontralo/datenschutz/ /apps/kontralo/hilfe/ /apps/zuverlieb/ /apps/zuverlieb/datenschutz/ /apps/zuverlieb/hilfe/ /visit $KW; do
+  # Sprachseiten: schlanker Rahmen ohne JSON-LD; Beschreibungen in CJK-Schriften sind kürzer als 50 Zeichen.
+  ld=1; kurz=50; case " $KW " in *" $pfad "*) ld=0; kurz=10;; esac
   S="/tmp/werbung-seo-$$.html"; code=$(curl -s -o "$S" -w '%{http_code}' "$B$pfad")
   [ "$code" = "200" ] || fail "$pfad liefert $code"
   regelp=$(curl -sI "$B$pfad" | tr -d '\r' | grep -i 'content-security-policy')
@@ -216,10 +222,10 @@ PY
   can=$(grep -oE '<link rel="?canonical"? href="[^"]*"' "$S" | sed -E 's/.*href="([^"]*)"/\1/')
   erwartet="https://deltatree.de$pfad"
   [ "$can" = "$erwartet" ] || fail "$pfad: canonical '$can' statt $erwartet"
-  [ "$(grep -o 'application/ld+json' "$S" | wc -l | tr -d ' ')" = "1" ] || fail "$pfad: nicht genau ein JSON-LD-Block"
+  [ "$(grep -o 'application/ld+json' "$S" | wc -l | tr -d ' ')" = "$ld" ] || fail "$pfad: nicht genau $ld JSON-LD-Block"
   [ "$pfad" != / ] || grep -q '"https://deltatree.de/#organization"' "$S" || fail "$pfad: Organisation ohne gemeinsame @id"
   [ "$(grep -o '<h1' "$S" | wc -l | tr -d ' ')" = "1" ] || fail "$pfad: nicht genau eine H1"
-  grep -Eq '<meta name="?description"? content="[^"]{50,}' "$S" || fail "$pfad: Beschreibung fehlt"
+  grep -Eq '<meta name="?description"? content="[^"]{'"$kurz"',}' "$S" || fail "$pfad: Beschreibung fehlt"
   grep -Eq 'property="?og:image"? content="https://' "$S" || fail "$pfad: og:image fehlt"
   grep -Eq 'property="?og:url"? content="'"$erwartet"'"' "$S" || fail "$pfad: og:url ungleich canonical"
   grep -Eq 'rel="?apple-touch-icon"?' "$S" || fail "$pfad: apple-touch-icon fehlt"
@@ -242,7 +248,9 @@ echo "$r" | grep -q '^Disallow: /$' && fail "robots.txt sperrt alles"
 echo "$r" | grep -A1 '^User-agent: \*$' | grep -q '^Content-Signal: ' || fail "Content-Signal nicht direkt unter User-agent: *"
 case "$(typ /sitemap.xml)" in "200 text/xml"*|"200 application/xml"*) : ;; *) fail "sitemap.xml: $(typ /sitemap.xml)";; esac
 locs=$(curl -s "$B/sitemap.xml" | grep -oE '<loc>[^<]+' | sed 's/<loc>//' | tr '\n' ' ')
-[ "$locs" = "https://deltatree.de/ https://deltatree.de/agb/ https://deltatree.de/apps/ https://deltatree.de/apps/kontralo/ https://deltatree.de/apps/kontralo/datenschutz/ https://deltatree.de/apps/kontralo/hilfe/ https://deltatree.de/apps/kritzelwelt/ https://deltatree.de/apps/kritzelwelt/datenschutz/ https://deltatree.de/apps/kritzelwelt/hilfe/ https://deltatree.de/apps/zuverlieb/ https://deltatree.de/apps/zuverlieb/datenschutz/ https://deltatree.de/apps/zuverlieb/hilfe/ https://deltatree.de/auftragsverarbeitung/ https://deltatree.de/auftragsverarbeitung/anlage-1/ https://deltatree.de/auftragsverarbeitung/anlage-2/ https://deltatree.de/auftragsverarbeitung/anlage-3/ https://deltatree.de/auftragsverarbeitung/anlage-4/ https://deltatree.de/backups/ https://deltatree.de/datenschutz/ https://deltatree.de/entwickler/ https://deltatree.de/idee/ https://deltatree.de/impressum/ https://deltatree.de/ki-agenten/ https://deltatree.de/kontakt/ https://deltatree.de/plattform/ https://deltatree.de/preise/ https://deltatree.de/ueber-uns/ https://deltatree.de/visit https://deltatree.de/website-mit-ki/ https://deltatree.de/website-mit-ki/visitenkarte/ https://deltatree.de/website-mit-ki/website/ https://deltatree.de/wechsel/ https://deltatree.de/widerruf/ " ] || fail "Sitemap ≠ Seitenliste: $locs"
+soll=$(for u in https://deltatree.de/ https://deltatree.de/agb/ https://deltatree.de/apps/ https://deltatree.de/apps/kontralo/ https://deltatree.de/apps/kontralo/datenschutz/ https://deltatree.de/apps/kontralo/hilfe/ https://deltatree.de/apps/kritzelwelt/ https://deltatree.de/apps/kritzelwelt/datenschutz/ https://deltatree.de/apps/kritzelwelt/hilfe/ https://deltatree.de/apps/zuverlieb/ https://deltatree.de/apps/zuverlieb/datenschutz/ https://deltatree.de/apps/zuverlieb/hilfe/ https://deltatree.de/auftragsverarbeitung/ https://deltatree.de/auftragsverarbeitung/anlage-1/ https://deltatree.de/auftragsverarbeitung/anlage-2/ https://deltatree.de/auftragsverarbeitung/anlage-3/ https://deltatree.de/auftragsverarbeitung/anlage-4/ https://deltatree.de/backups/ https://deltatree.de/datenschutz/ https://deltatree.de/entwickler/ https://deltatree.de/idee/ https://deltatree.de/impressum/ https://deltatree.de/ki-agenten/ https://deltatree.de/kontakt/ https://deltatree.de/plattform/ https://deltatree.de/preise/ https://deltatree.de/ueber-uns/ https://deltatree.de/visit https://deltatree.de/website-mit-ki/ https://deltatree.de/website-mit-ki/visitenkarte/ https://deltatree.de/website-mit-ki/website/ https://deltatree.de/wechsel/ https://deltatree.de/widerruf/; do echo "$u"; done; for k in $KW; do echo "https://deltatree.de$k"; done)
+soll=$(echo "$soll" | LC_ALL=C sort | tr '\n' ' '); locs=$(echo "$locs" | tr ' ' '\n' | grep . | LC_ALL=C sort | tr '\n' ' ')
+[ "$locs" = "$soll" ] || fail "Sitemap ≠ Seitenliste: $locs"
 case "$(typ /llms.txt)" in "200 text/markdown"*) : ;; *) fail "llms.txt: $(typ /llms.txt)";; esac
 curl -s "$B/llms.txt" | grep -q '^# DeltaTree' || fail "llms.txt ohne Überschrift"
 for f in /og.png /apple-touch-icon.png /favicon.ico; do case "$(typ $f)" in 200\ image/*) : ;; *) fail "$f: $(typ $f)";; esac; done

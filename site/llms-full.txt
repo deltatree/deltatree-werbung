@@ -575,7 +575,7 @@ Kontralo ist kein Medizinprodukt und kein Notfalldienst. Im Notfall wähle 112.
 
 Ihr malt. Kritzelwelt macht daraus eine Figur, die läuft, fliegt oder schwimmt. Malt einen Hund, einen Fisch oder etwas, das es noch nie gab. Schon spaziert eure Zeichnung durch eine Welt auf dem großen Bild.
 
-[Im App Store laden](https://apps.apple.com/de/app/kritzelwelt/id6852252493)
+[Im App Store laden](https://apps.apple.com/app/id6852252493)
 
 Für iPhone und iPad, in Deutschland, Österreich und der Schweiz. Die App für Apple TV folgt.
 
@@ -638,12 +638,60 @@ Gut zu wissen
 
 ## Eure Bilder bleiben bei euch.
 
-- **Bilder:** Zeichnungen und Fotos bleiben auf euren Geräten und in eurem WLAN. Das Erkennen läuft auf dem iPhone. Ihr braucht kein Konto.
+- **Bilder:** Zeichnungen und Fotos bleiben auf euren Geräten und in eurem WLAN. Wir erhalten sie nicht. Das Erkennen läuft auf eurem Gerät. Ihr braucht kein Konto.
 - **Kosten:** Kostenlos spielt ihr auf der Wiese, mit zwei Figuren gleichzeitig. „Alles freischalten“ öffnet alle zwölf Welten, das Erfinden und Umbauen, eigene Fotos als Welt und bis zu 30 Figuren gleichzeitig. Das ist ein einmaliger Kauf, kein Abo. Er gilt für die ganze Runde. Ihr findet ihn auf der Startseite der App unter „Für Erwachsene“. Den Kauf wickelt Apple ab. Eine Erstattung beantragt ihr bei Apple unter [reportaproblem.apple.com](https://reportaproblem.apple.com).
 - **Geräte:** Jeder Mitspieler braucht ein iPhone oder iPad mit der App. Alle Geräte müssen im selben WLAN sein.
-- **Apple Intelligence:** Freie Sätze und das beste Erkennen brauchen Apple Intelligence. Ohne sie rät die App nach der Form und versteht einfache Sätze.
+- **Apple Intelligence:** Freie Sätze und das beste Erkennen brauchen Apple Intelligence. Die gibt es nicht auf jedem Gerät, in jeder Sprache und Region. Ohne sie rät die App nach der Form und versteht einfache Sätze.
 
 [Hilfe und Kontakt](https://deltatree.de/apps/kritzelwelt/hilfe/) · [Datenschutzerklärung der App](https://deltatree.de/apps/kritzelwelt/datenschutz/)
+
+Sprache: Deutsch
+
+- [Bahasa Indonesia](https://deltatree.de/apps/kritzelwelt/id/)
+- [Bahasa Melayu](https://deltatree.de/apps/kritzelwelt/ms/)
+- [Català](https://deltatree.de/apps/kritzelwelt/ca/)
+- [Dansk](https://deltatree.de/apps/kritzelwelt/da/)
+- [Deutsch](https://deltatree.de/apps/kritzelwelt/)
+- [English](https://deltatree.de/apps/kritzelwelt/en/)
+- [Español](https://deltatree.de/apps/kritzelwelt/es/)
+- [Français](https://deltatree.de/apps/kritzelwelt/fr/)
+- [Hrvatski](https://deltatree.de/apps/kritzelwelt/hr/)
+- [Italiano](https://deltatree.de/apps/kritzelwelt/it/)
+- [Magyar](https://deltatree.de/apps/kritzelwelt/hu/)
+- [Nederlands](https://deltatree.de/apps/kritzelwelt/nl/)
+- [Norsk bokmål](https://deltatree.de/apps/kritzelwelt/nb/)
+- [Polski](https://deltatree.de/apps/kritzelwelt/pl/)
+- [Português (Brasil)](https://deltatree.de/apps/kritzelwelt/pt-BR/)
+- [Português (Portugal)](https://deltatree.de/apps/kritzelwelt/pt-PT/)
+- [Română](https://deltatree.de/apps/kritzelwelt/ro/)
+- [Slovenčina](https://deltatree.de/apps/kritzelwelt/sk/)
+- [Slovenščina](https://deltatree.de/apps/kritzelwelt/sl/)
+- [Suomi](https://deltatree.de/apps/kritzelwelt/fi/)
+- [Svenska](https://deltatree.de/apps/kritzelwelt/sv/)
+- [Tiếng Việt](https://deltatree.de/apps/kritzelwelt/vi/)
+- [Türkçe](https://deltatree.de/apps/kritzelwelt/tr/)
+- [Čeština](https://deltatree.de/apps/kritzelwelt/cs/)
+- [Ελληνικά](https://deltatree.de/apps/kritzelwelt/el/)
+- [Русский](https://deltatree.de/apps/kritzelwelt/ru/)
+- [Українська](https://deltatree.de/apps/kritzelwelt/uk/)
+- [עברית](https://deltatree.de/apps/kritzelwelt/he/)
+- [اردو](https://deltatree.de/apps/kritzelwelt/ur/)
+- [العربية](https://deltatree.de/apps/kritzelwelt/ar/)
+- [मराठी](https://deltatree.de/apps/kritzelwelt/mr/)
+- [हिन्दी](https://deltatree.de/apps/kritzelwelt/hi/)
+- [বাংলা](https://deltatree.de/apps/kritzelwelt/bn/)
+- [ਪੰਜਾਬੀ](https://deltatree.de/apps/kritzelwelt/pa/)
+- [ગુજરાતી](https://deltatree.de/apps/kritzelwelt/gu/)
+- [ଓଡ଼ିଆ](https://deltatree.de/apps/kritzelwelt/or/)
+- [தமிழ்](https://deltatree.de/apps/kritzelwelt/ta/)
+- [తెలుగు](https://deltatree.de/apps/kritzelwelt/te/)
+- [ಕನ್ನಡ](https://deltatree.de/apps/kritzelwelt/kn/)
+- [മലയാളം](https://deltatree.de/apps/kritzelwelt/ml/)
+- [ไทย](https://deltatree.de/apps/kritzelwelt/th/)
+- [日本語](https://deltatree.de/apps/kritzelwelt/ja/)
+- [简体中文](https://deltatree.de/apps/kritzelwelt/zh-Hans/)
+- [繁體中文](https://deltatree.de/apps/kritzelwelt/zh-Hant/)
+- [한국어](https://deltatree.de/apps/kritzelwelt/ko/)
 
 <!-- https://deltatree.de/apps/kritzelwelt/datenschutz/ -->
 
@@ -693,15 +741,73 @@ Schreibt ihr uns eine E-Mail, erhalten wir eure Adresse und den Inhalt. Wir nutz
 
 ## Kinder
 
-Die App fragt weder Namen noch Alter ab. Vor dem Kauf und vor Links ins Internet steht eine Aufgabe für Erwachsene.
+Ihr müsst in der App weder euren Namen noch euer Alter eingeben. Wir erheben über die App keine personenbezogenen Daten, auch nicht von Kindern. Vor dem Kauf und vor Links ins Internet steht eine Aufgabe für Erwachsene.
+
+Kinder sollen uns nicht selbst schreiben. Bitte lasst das Eltern oder andere Sorgeberechtigte tun. Erkennen wir, dass ein Kind geschrieben hat, antworten wir höchstens einmal und löschen die Nachricht danach sofort.
+
+## Altersstufe
+
+In manchen Regionen verlangt das Gesetz, dass Apps eine Altersstufe abfragen, zum Beispiel in Teilen der USA. Nur dort fragt die App Apples System danach. Sie erhält eine Altersspanne, kein Geburtsdatum. Die App speichert diese Angabe nicht und gibt sie nicht weiter. Wir erhalten sie nicht. Alle können die App gleich nutzen.
 
 ## Eure Rechte
 
 Ihr könnt Auskunft, Berichtigung, Löschung, Einschränkung und Übertragung eurer Daten verlangen und der Verarbeitung widersprechen. Zeichnungen löscht ihr direkt in der App, denn wir haben sie nicht. Für E-Mails an uns genügt eine Nachricht. Ihr könnt euch bei einer Datenschutzbehörde beschweren, zum Beispiel bei der eures Wohnorts. Zuständig für uns ist der Landesbeauftragte für den Datenschutz und die Informationsfreiheit Baden-Württemberg, Lautenschlagerstraße 20, 70173 Stuttgart.
 
+## Andere Länder
+
+Diese Erklärung gilt in allen Ländern, in denen es die App gibt. Hat euer Land strengere Datenschutzregeln, gelten eure Rechte daraus zusätzlich. Wir verkaufen keine personenbezogenen Daten und geben keine für Werbung weiter.
+
 ## Änderungen
 
-Ändert sich die App, passen wir diesen Text an. Stand: 26.12.2026
+Ändert sich die App, passen wir diesen Text an. Stand: 01.01.2027
+
+Sprache: Deutsch
+
+- [Bahasa Indonesia](https://deltatree.de/apps/kritzelwelt/id/datenschutz/)
+- [Bahasa Melayu](https://deltatree.de/apps/kritzelwelt/ms/datenschutz/)
+- [Català](https://deltatree.de/apps/kritzelwelt/ca/datenschutz/)
+- [Dansk](https://deltatree.de/apps/kritzelwelt/da/datenschutz/)
+- [Deutsch](https://deltatree.de/apps/kritzelwelt/datenschutz/)
+- [English](https://deltatree.de/apps/kritzelwelt/en/datenschutz/)
+- [Español](https://deltatree.de/apps/kritzelwelt/es/datenschutz/)
+- [Français](https://deltatree.de/apps/kritzelwelt/fr/datenschutz/)
+- [Hrvatski](https://deltatree.de/apps/kritzelwelt/hr/datenschutz/)
+- [Italiano](https://deltatree.de/apps/kritzelwelt/it/datenschutz/)
+- [Magyar](https://deltatree.de/apps/kritzelwelt/hu/datenschutz/)
+- [Nederlands](https://deltatree.de/apps/kritzelwelt/nl/datenschutz/)
+- [Norsk bokmål](https://deltatree.de/apps/kritzelwelt/nb/datenschutz/)
+- [Polski](https://deltatree.de/apps/kritzelwelt/pl/datenschutz/)
+- [Português (Brasil)](https://deltatree.de/apps/kritzelwelt/pt-BR/datenschutz/)
+- [Português (Portugal)](https://deltatree.de/apps/kritzelwelt/pt-PT/datenschutz/)
+- [Română](https://deltatree.de/apps/kritzelwelt/ro/datenschutz/)
+- [Slovenčina](https://deltatree.de/apps/kritzelwelt/sk/datenschutz/)
+- [Slovenščina](https://deltatree.de/apps/kritzelwelt/sl/datenschutz/)
+- [Suomi](https://deltatree.de/apps/kritzelwelt/fi/datenschutz/)
+- [Svenska](https://deltatree.de/apps/kritzelwelt/sv/datenschutz/)
+- [Tiếng Việt](https://deltatree.de/apps/kritzelwelt/vi/datenschutz/)
+- [Türkçe](https://deltatree.de/apps/kritzelwelt/tr/datenschutz/)
+- [Čeština](https://deltatree.de/apps/kritzelwelt/cs/datenschutz/)
+- [Ελληνικά](https://deltatree.de/apps/kritzelwelt/el/datenschutz/)
+- [Русский](https://deltatree.de/apps/kritzelwelt/ru/datenschutz/)
+- [Українська](https://deltatree.de/apps/kritzelwelt/uk/datenschutz/)
+- [עברית](https://deltatree.de/apps/kritzelwelt/he/datenschutz/)
+- [اردو](https://deltatree.de/apps/kritzelwelt/ur/datenschutz/)
+- [العربية](https://deltatree.de/apps/kritzelwelt/ar/datenschutz/)
+- [मराठी](https://deltatree.de/apps/kritzelwelt/mr/datenschutz/)
+- [हिन्दी](https://deltatree.de/apps/kritzelwelt/hi/datenschutz/)
+- [বাংলা](https://deltatree.de/apps/kritzelwelt/bn/datenschutz/)
+- [ਪੰਜਾਬੀ](https://deltatree.de/apps/kritzelwelt/pa/datenschutz/)
+- [ગુજરાતી](https://deltatree.de/apps/kritzelwelt/gu/datenschutz/)
+- [ଓଡ଼ିଆ](https://deltatree.de/apps/kritzelwelt/or/datenschutz/)
+- [தமிழ்](https://deltatree.de/apps/kritzelwelt/ta/datenschutz/)
+- [తెలుగు](https://deltatree.de/apps/kritzelwelt/te/datenschutz/)
+- [ಕನ್ನಡ](https://deltatree.de/apps/kritzelwelt/kn/datenschutz/)
+- [മലയാളം](https://deltatree.de/apps/kritzelwelt/ml/datenschutz/)
+- [ไทย](https://deltatree.de/apps/kritzelwelt/th/datenschutz/)
+- [日本語](https://deltatree.de/apps/kritzelwelt/ja/datenschutz/)
+- [简体中文](https://deltatree.de/apps/kritzelwelt/zh-Hans/datenschutz/)
+- [繁體中文](https://deltatree.de/apps/kritzelwelt/zh-Hant/datenschutz/)
+- [한국어](https://deltatree.de/apps/kritzelwelt/ko/datenschutz/)
 
 <!-- https://deltatree.de/apps/kritzelwelt/hilfe/ -->
 
@@ -732,13 +838,65 @@ Freie Sätze brauchen Apple Intelligence. Ohne sie helfen einfache Sätze, zum B
 
 - Kostenlos spielt ihr auf der Wiese, mit zwei Figuren gleichzeitig.
 - „Alles freischalten“ öffnet alle zwölf Welten, das Erfinden und Umbauen, eigene Fotos als Welt und bis zu 30 Figuren gleichzeitig. Das ist ein einmaliger Kauf, kein Abo. Er gilt für die ganze Runde. Ihr findet ihn auf der Startseite der App unter „Für Erwachsene“.
-- Den Kauf wickelt Apple ab. Eine Erstattung beantragt ihr bei Apple unter [reportaproblem.apple.com](https://reportaproblem.apple.com).
+- Den Kauf wickelt Apple ab. Für Widerruf und Erstattung wendet euch an Apple: [reportaproblem.apple.com](https://reportaproblem.apple.com). Eure gesetzlichen Rechte bleiben unberührt.
+
+## KI auf eurem Gerät
+
+Eine KI auf eurem Gerät hilft beim Erkennen der Zeichnungen und beim Bauen der Welten. Sie kann sich irren. Eure Bilder und Sätze schickt sie nicht ins Internet.
 
 ## Zeichnungen löschen
 
 Zeichnungen und Fotos liegen nur auf euren Geräten. Ihr löscht sie direkt in der App. Löscht ihr die App, sind sie auf diesem Gerät auch weg.
 
 Zurück zu [Kritzelwelt](https://deltatree.de/apps/kritzelwelt/)
+
+Sprache: Deutsch
+
+- [Bahasa Indonesia](https://deltatree.de/apps/kritzelwelt/id/hilfe/)
+- [Bahasa Melayu](https://deltatree.de/apps/kritzelwelt/ms/hilfe/)
+- [Català](https://deltatree.de/apps/kritzelwelt/ca/hilfe/)
+- [Dansk](https://deltatree.de/apps/kritzelwelt/da/hilfe/)
+- [Deutsch](https://deltatree.de/apps/kritzelwelt/hilfe/)
+- [English](https://deltatree.de/apps/kritzelwelt/en/hilfe/)
+- [Español](https://deltatree.de/apps/kritzelwelt/es/hilfe/)
+- [Français](https://deltatree.de/apps/kritzelwelt/fr/hilfe/)
+- [Hrvatski](https://deltatree.de/apps/kritzelwelt/hr/hilfe/)
+- [Italiano](https://deltatree.de/apps/kritzelwelt/it/hilfe/)
+- [Magyar](https://deltatree.de/apps/kritzelwelt/hu/hilfe/)
+- [Nederlands](https://deltatree.de/apps/kritzelwelt/nl/hilfe/)
+- [Norsk bokmål](https://deltatree.de/apps/kritzelwelt/nb/hilfe/)
+- [Polski](https://deltatree.de/apps/kritzelwelt/pl/hilfe/)
+- [Português (Brasil)](https://deltatree.de/apps/kritzelwelt/pt-BR/hilfe/)
+- [Português (Portugal)](https://deltatree.de/apps/kritzelwelt/pt-PT/hilfe/)
+- [Română](https://deltatree.de/apps/kritzelwelt/ro/hilfe/)
+- [Slovenčina](https://deltatree.de/apps/kritzelwelt/sk/hilfe/)
+- [Slovenščina](https://deltatree.de/apps/kritzelwelt/sl/hilfe/)
+- [Suomi](https://deltatree.de/apps/kritzelwelt/fi/hilfe/)
+- [Svenska](https://deltatree.de/apps/kritzelwelt/sv/hilfe/)
+- [Tiếng Việt](https://deltatree.de/apps/kritzelwelt/vi/hilfe/)
+- [Türkçe](https://deltatree.de/apps/kritzelwelt/tr/hilfe/)
+- [Čeština](https://deltatree.de/apps/kritzelwelt/cs/hilfe/)
+- [Ελληνικά](https://deltatree.de/apps/kritzelwelt/el/hilfe/)
+- [Русский](https://deltatree.de/apps/kritzelwelt/ru/hilfe/)
+- [Українська](https://deltatree.de/apps/kritzelwelt/uk/hilfe/)
+- [עברית](https://deltatree.de/apps/kritzelwelt/he/hilfe/)
+- [اردو](https://deltatree.de/apps/kritzelwelt/ur/hilfe/)
+- [العربية](https://deltatree.de/apps/kritzelwelt/ar/hilfe/)
+- [मराठी](https://deltatree.de/apps/kritzelwelt/mr/hilfe/)
+- [हिन्दी](https://deltatree.de/apps/kritzelwelt/hi/hilfe/)
+- [বাংলা](https://deltatree.de/apps/kritzelwelt/bn/hilfe/)
+- [ਪੰਜਾਬੀ](https://deltatree.de/apps/kritzelwelt/pa/hilfe/)
+- [ગુજરાતી](https://deltatree.de/apps/kritzelwelt/gu/hilfe/)
+- [ଓଡ଼ିଆ](https://deltatree.de/apps/kritzelwelt/or/hilfe/)
+- [தமிழ்](https://deltatree.de/apps/kritzelwelt/ta/hilfe/)
+- [తెలుగు](https://deltatree.de/apps/kritzelwelt/te/hilfe/)
+- [ಕನ್ನಡ](https://deltatree.de/apps/kritzelwelt/kn/hilfe/)
+- [മലയാളം](https://deltatree.de/apps/kritzelwelt/ml/hilfe/)
+- [ไทย](https://deltatree.de/apps/kritzelwelt/th/hilfe/)
+- [日本語](https://deltatree.de/apps/kritzelwelt/ja/hilfe/)
+- [简体中文](https://deltatree.de/apps/kritzelwelt/zh-Hans/hilfe/)
+- [繁體中文](https://deltatree.de/apps/kritzelwelt/zh-Hant/hilfe/)
+- [한국어](https://deltatree.de/apps/kritzelwelt/ko/hilfe/)
 
 <!-- https://deltatree.de/apps/zuverlieb/ -->
 
