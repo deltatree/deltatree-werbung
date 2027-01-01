@@ -15,7 +15,9 @@ agent:
 
 Ihr malt. Kritzelwelt macht daraus eine Figur, die läuft, fliegt oder schwimmt. Malt einen Hund, einen Fisch oder etwas, das es noch nie gab. Schon spaziert eure Zeichnung durch eine Welt auf dem großen Bild.
 
-Kritzelwelt ist noch nicht im App Store.
+[Im App Store laden](https://apps.apple.com/de/app/kritzelwelt/id6852252493)
+
+Für iPhone und iPad, in Deutschland, Österreich und der Schweiz. Die App für Apple TV folgt.
 
 ![Der gemalte Hund Bello läuft über die Wiese, daneben Katze, Vogel, Drache, Auto und ein Mädchen.](https://deltatree.de/assets/apps/kritzelwelt-lenken.webp)
 
@@ -29,7 +31,7 @@ So geht es
 
 ### Großes Bild starten
 
-Startet Kritzelwelt am Apple TV, iPad oder an einem Fernseher, den ihr mit dem iPhone verbindet. Scannt dann den Code am großen Bild.
+Startet Kritzelwelt am iPad oder an einem Fernseher, den ihr mit dem iPhone verbindet. Scannt dann den Code am großen Bild.
 
 2.
 
@@ -48,16 +50,19 @@ Das steckt drin
 ## Zwölf Welten und eure eigenen.
 
 - Aus der Zeichnung wird ein runder Körper, der sich bewegt.
-- Zwölf Welten, vom Wald bis zur Urzeit.
+- Zwölf Welten, vom Wald bis zur Urzeit. Sie gehen in jede Richtung immer weiter.
+- Erfindet eigene Welten mit einem Satz: „Winterland mit Schneemännern und rosa Himmel“.
+- Baut fertige Welten um: Himmel, Boden, Bäume, Häuser.
 - Macht aus einem eigenen Foto eine Welt.
 - Sagt euren Figuren, was sie tun sollen: „Der Hund soll sich hinlegen.“
 - Tag, Abend oder Nacht: Gestaltet Licht und Boden selbst.
+- Kein Fernseher da? Fliegt auf dem iPhone durch die Welten.
 
-![Drei Dinos vor einem Vulkan in der Urzeit-Welt.](https://deltatree.de/assets/apps/kritzelwelt-urzeit.webp)
+![Drei Dinos zwischen Palmen vor einem Vulkan.](https://deltatree.de/assets/apps/kritzelwelt-urzeit.webp)
 
 Dinos schlüpfen aus dem Ei.
 
-![Gemalte Figuren auf einem Planeten unter Sternen.](https://deltatree.de/assets/apps/kritzelwelt-weltraum.webp)
+![Gemalte Figuren zwischen bunten Kristallen unter Sternen.](https://deltatree.de/assets/apps/kritzelwelt-weltraum.webp)
 
 Ab ins All.
 
@@ -65,12 +70,16 @@ Ab ins All.
 
 Abend am Strand.
 
+![Gemalte Figuren auf dem Bauernhof.](https://deltatree.de/assets/apps/kritzelwelt-bauernhof.webp)
+
+Zu Besuch auf dem Bauernhof.
+
 Gut zu wissen
 
 ## Eure Bilder bleiben bei euch.
 
 - **Bilder:** Zeichnungen und Fotos bleiben auf euren Geräten und in eurem WLAN. Das Erkennen läuft auf dem iPhone. Ihr braucht kein Konto.
-- **Kosten:** Kostenlos spielt ihr auf der Wiese, mit zwei Figuren gleichzeitig. „Alles freischalten“ öffnet alle zwölf Welten, eigene Fotos als Welt und bis zu 30 Figuren. Das ist ein einmaliger Kauf, kein Abo. Er gilt für die ganze Runde. Ihr findet ihn auf der Startseite der App unter „Für Erwachsene“. Den Kauf wickelt Apple ab. Eine Erstattung beantragt ihr bei Apple unter [reportaproblem.apple.com](https://reportaproblem.apple.com).
+- **Kosten:** Kostenlos spielt ihr auf der Wiese, mit zwei Figuren gleichzeitig. „Alles freischalten“ öffnet alle zwölf Welten, das Erfinden und Umbauen, eigene Fotos als Welt und bis zu 30 Figuren gleichzeitig. Das ist ein einmaliger Kauf, kein Abo. Er gilt für die ganze Runde. Ihr findet ihn auf der Startseite der App unter „Für Erwachsene“. Den Kauf wickelt Apple ab. Eine Erstattung beantragt ihr bei Apple unter [reportaproblem.apple.com](https://reportaproblem.apple.com).
 - **Geräte:** Jeder Mitspieler braucht ein iPhone oder iPad mit der App. Alle Geräte müssen im selben WLAN sein.
 - **Apple Intelligence:** Freie Sätze und das beste Erkennen brauchen Apple Intelligence. Ohne sie rät die App nach der Form und versteht einfache Sätze.
 
