@@ -1,6 +1,6 @@
 ---
-title: "Kritzelwelt – eure Zeichnungen leben"
-description: "Malt etwas, macht ein Foto und schaut zu, wie es am Fernseher losläuft. Jeder lenkt seine eigene Figur mit dem iPhone. Eine App für die ganze Familie."
+title: "Kritzelwelt – beim Kindergeburtstag leben eure Zeichnungen"
+description: "Für Eltern: Beim Kindergeburtstag malen alle, ihr fotografiert. Dann laufen die Zeichnungen gemeinsam über Fernseher oder Beamer. Ein iPhone reicht."
 url: https://deltatree.de/apps/kritzelwelt/
 lang: de
 agent:
@@ -11,39 +11,47 @@ agent:
 
 [Apps](https://deltatree.de/apps/)
 
-# Kritzelwelt. Eure Zeichnungen leben.
+# Kritzelwelt. Der Kindergeburtstag, an dem die Bilder loslaufen.
 
-Ihr malt. Kritzelwelt macht daraus eine Figur, die läuft, fliegt oder schwimmt. Malt einen Hund, einen Fisch oder etwas, das es noch nie gab. Schon spaziert eure Zeichnung durch eine Welt auf dem großen Bild.
+Alle malen zusammen. Ihr fotografiert die Blätter mit einem iPhone. Schon laufen Hund, Drache und Auto gemeinsam über den Fernseher oder Beamer.
 
 [Im App Store laden](https://apps.apple.com/app/id6852252493)
 
 Für iPhone und iPad, in Deutschland, Österreich und der Schweiz. Die App für Apple TV folgt.
 
-![Der gemalte Hund Bello läuft über die Wiese, daneben Katze, Vogel, Drache, Auto und ein Mädchen.](https://deltatree.de/assets/apps/kritzelwelt-lenken.webp)
+![Unter einer Girlande liegen sechs gemalte Blätter. Ein Beamer zeigt dieselben Figuren groß an der Wand: Hund, Katze, Vogel, Drache, Auto und ein Mädchen.](https://deltatree.de/assets/apps/kritzelwelt-fest/de.webp)
 
-Bello ist dran.
+Erst auf dem Blatt, dann an der Wand.
 
-So geht es
+Für Eltern: So feiert ihr
 
-## Vom Blatt auf den Fernseher.
+## Alle malen. Ein iPhone reicht.
 
 1.
 
-### Großes Bild starten
+### Vorher ausprobieren
 
-Startet Kritzelwelt am iPad oder an einem Fernseher, den ihr mit dem iPhone verbindet. Scannt dann den Code am großen Bild.
+Testet euren Fernseher oder Beamer schon vor dem Fest. Das geht kostenlos auf der Wiese, mit zwei Figuren.
 
 2.
 
-### Malen
+### Großes Bild starten
 
-Fotografiert eure Zeichnung oder malt direkt auf dem iPhone.
+Verbindet den Fernseher oder Beamer mit dem iPhone. Ohne Kabel könnt ihr es später herumreichen. Oder nehmt ein iPad als großes Bild und scannt dort den Code mit dem iPhone.
 
 3.
 
-### Lenken
+### Malen und fotografieren
 
-Lenkt eure Figur. Alle kommen nacheinander dran.
+Jeder Gast malt eine Figur. Ihr fotografiert Blatt für Blatt. Nehmt nur die Zeichnung auf, keine Gesichter.
+
+4.
+
+### iPhone herumreichen
+
+Alle lenken ihre Figur nacheinander. Die anderen Figuren laufen solange von selbst weiter.
+
+Für das Fest braucht ihr „Alles freischalten“. Das ist ein einmaliger Kauf, kein Abo. Er gilt für die ganze Runde. Ein iPhone bringt dann bis zu 20 Figuren in die Welt.
 
 Das steckt drin
 
@@ -80,7 +88,7 @@ Gut zu wissen
 
 - **Bilder:** Zeichnungen und Fotos bleiben auf euren Geräten und in eurem WLAN. Wir erhalten sie nicht. Das Erkennen läuft auf eurem Gerät. Ihr braucht kein Konto.
 - **Kosten:** Kostenlos spielt ihr auf der Wiese, mit zwei Figuren gleichzeitig. „Alles freischalten“ öffnet alle zwölf Welten, das Erfinden und Umbauen, eigene Fotos als Welt und bis zu 30 Figuren gleichzeitig. Das ist ein einmaliger Kauf, kein Abo. Er gilt für die ganze Runde. Ihr findet ihn auf der Startseite der App unter „Für Erwachsene“. Den Kauf wickelt Apple ab. Eine Erstattung beantragt ihr bei Apple unter [reportaproblem.apple.com](https://reportaproblem.apple.com).
-- **Geräte:** Jeder Mitspieler braucht ein iPhone oder iPad mit der App. Alle Geräte müssen im selben WLAN sein.
+- **Geräte:** Ein iPhone genügt, wenn ihr es mit einem Fernseher oder Beamer verbindet. Ist ein anderes Gerät euer großes Bild, braucht ihr zum Lenken noch ein iPhone oder iPad. Wer mag, macht mit dem eigenen iPhone oder iPad mit. Alle Geräte müssen im selben WLAN sein.
 - **Apple Intelligence:** Freie Sätze und das beste Erkennen brauchen Apple Intelligence. Die gibt es nicht auf jedem Gerät, in jeder Sprache und Region. Ohne sie rät die App nach der Form und versteht einfache Sätze.
 
 [Hilfe und Kontakt](https://deltatree.de/apps/kritzelwelt/hilfe/) · [Datenschutzerklärung der App](https://deltatree.de/apps/kritzelwelt/datenschutz/)

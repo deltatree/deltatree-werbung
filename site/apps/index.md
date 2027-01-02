@@ -21,7 +21,7 @@ iPhone, iPad und Apple TV
 
 ## Kritzelwelt
 
-Eure Zeichnungen leben. Malt etwas, macht ein Foto und schaut zu, wie es am Fernseher losläuft.
+Für Eltern: Beim Kindergeburtstag malen alle, ihr fotografiert. Dann laufen die Zeichnungen gemeinsam über Fernseher oder Beamer. Ein iPhone reicht.
 
 Kritzelwelt ansehen →
 
